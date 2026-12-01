@@ -47,8 +47,8 @@ const CSS = `
 
 /* c：两格漫画，一格一个模式；没选中的那一格是灰的 */
 #menu.mn-c { background: var(--ink); }
-#menu.mn-c .mn-title { left: 0; right: 0; top: 0; height: calc(var(--u) * 15); font-size: calc(var(--u) * 10); line-height: calc(var(--u) * 11); text-align: center; letter-spacing: calc(var(--u) * 5); text-indent: calc(var(--u) * 5); background: var(--acc); }
-#menu.mn-c .mn-en { font-size: calc(var(--u) * 2.2); line-height: calc(var(--u) * 3); letter-spacing: calc(var(--u) * .9); text-indent: calc(var(--u) * .9); }
+#menu.mn-c .mn-title { left: 0; right: 0; top: 0; height: calc(var(--u) * 15); font-size: calc(var(--u) * 10); line-height: calc(var(--u) * 10.4); padding-top: calc(var(--u) * 1.7); text-align: center; letter-spacing: calc(var(--u) * 5); text-indent: calc(var(--u) * 5); background: var(--acc); }
+#menu.mn-c .mn-en { font-size: calc(var(--u) * 2.2); line-height: calc(var(--u) * 2.7); letter-spacing: calc(var(--u) * .9); text-indent: calc(var(--u) * .9); }
 #menu.mn-c .mn-item { top: calc(var(--u) * 16); bottom: calc(var(--u) * 5); border: 0; box-shadow: none; background: var(--ink); overflow: hidden; }
 #menu.mn-c .i0 { left: calc(var(--u) * 1); right: 44%; clip-path: polygon(0 0, 100% 0, 86% 100%, 0 100%); }
 #menu.mn-c .i1 { left: 48.8%; right: calc(var(--u) * 1); clip-path: polygon(15.4% 0, 100% 0, 100% 100%, 0 100%); }
@@ -80,8 +80,8 @@ const CSS = `
   #menu.mn-b .i0 { top: calc(50% + var(--u) * 9); }
   #menu.mn-b .i1 { top: calc(50% + var(--u) * 20.5); }
   #menu.mn-b .mn-hint { left: calc(var(--u) * 3); top: auto; bottom: calc(var(--u) * 2); }
-  #menu.mn-c .mn-en { font-size: calc(var(--u) * 1.7); line-height: calc(var(--u) * 2.6); letter-spacing: calc(var(--u) * .4); text-indent: calc(var(--u) * .4); }
-  #menu.mn-c .mn-title { height: calc(var(--u) * 12); font-size: calc(var(--u) * 7.6); line-height: calc(var(--u) * 8.8); letter-spacing: calc(var(--u) * 2); text-indent: calc(var(--u) * 2); }
+  #menu.mn-c .mn-en { font-size: calc(var(--u) * 1.7); line-height: calc(var(--u) * 2.4); letter-spacing: calc(var(--u) * .4); text-indent: calc(var(--u) * .4); }
+  #menu.mn-c .mn-title { height: calc(var(--u) * 12); font-size: calc(var(--u) * 7.6); line-height: calc(var(--u) * 8); padding-top: calc(var(--u) * 1.3); letter-spacing: calc(var(--u) * 2); text-indent: calc(var(--u) * 2); }
   #menu.mn-c .mn-item { left: calc(var(--u) * .8); right: calc(var(--u) * .8); }
   #menu.mn-c .i0 { top: calc(var(--u) * 13); bottom: calc(50% - var(--u) * 5); clip-path: polygon(0 0, 100% 0, 100% 88%, 0 100%); }
   #menu.mn-c .i1 { top: calc(50% + var(--u) * 2.6); bottom: calc(var(--u) * 5); clip-path: polygon(0 12%, 100% 0, 100% 100%, 0 100%); }
