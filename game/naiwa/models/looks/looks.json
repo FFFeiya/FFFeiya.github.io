@@ -1,0 +1,187 @@
+{
+ "units": "身高 = 1，脚底 y = 0，y 朝上，面朝 +z；骨盆在静止站姿的位置。camera_target 是建议的相机注视点（半身构图）",
+ "looks": {
+  "naiwa_drive": {
+   "file": "naiwa_drive.glb",
+   "character": "naiwa",
+   "description": "奶蛙开车：双手前伸扶方向盘，闭嘴，面无表情",
+   "pose": "drive",
+   "mouth": "closed",
+   "has_line_mouth": true,
+   "head_centre": [
+    0.0,
+    0.9044,
+    0.0083
+   ],
+   "camera_target": [
+    0,
+    0.6944,
+    0.05
+   ],
+   "props": [],
+   "triangles": 43760
+  },
+  "lutong_calm": {
+   "file": "lutong_calm.glb",
+   "character": "lutong",
+   "description": "Lutong 平静：戴 A 款细圆框眼镜，左手在肚子左前侧拿书，闭嘴",
+   "pose": "hold_book",
+   "mouth": "closed",
+   "has_line_mouth": true,
+   "head_centre": [
+    0.0,
+    0.9022,
+    0.0171
+   ],
+   "camera_target": [
+    0,
+    0.6922,
+    0.05
+   ],
+   "props": [
+    "prop_glasses_rim",
+    "prop_glasses_lens",
+    "prop_glasses_arm",
+    "prop_book_cover",
+    "prop_book_pages",
+    "prop_book_label"
+   ],
+   "triangles": 47416
+  },
+  "lutong_talk": {
+   "file": "lutong_talk.glb",
+   "character": "lutong",
+   "description": "Lutong 说话：同平静，小张嘴",
+   "pose": "hold_book",
+   "mouth": "small",
+   "has_line_mouth": false,
+   "head_centre": [
+    0.0,
+    0.9022,
+    0.0171
+   ],
+   "camera_target": [
+    0,
+    0.6922,
+    0.05
+   ],
+   "props": [
+    "prop_glasses_rim",
+    "prop_glasses_lens",
+    "prop_glasses_arm",
+    "prop_book_cover",
+    "prop_book_pages",
+    "prop_book_label"
+   ],
+   "triangles": 58194
+  },
+  "lutong_scream": {
+   "file": "lutong_scream.glb",
+   "character": "lutong",
+   "description": "Lutong 惊叫：大张嘴，A 款眼镜歪戴，左手举到脸旁，右手甩开，书飞在胸前",
+   "pose": "scream",
+   "mouth": "wide",
+   "has_line_mouth": false,
+   "head_centre": [
+    0.0,
+    0.9052,
+    -0.0853
+   ],
+   "camera_target": [
+    0,
+    0.6952,
+    0.05
+   ],
+   "props": [
+    "prop_glasses_rim",
+    "prop_glasses_lens",
+    "prop_glasses_arm",
+    "prop_book_cover",
+    "prop_book_pages",
+    "prop_book_label"
+   ],
+   "triangles": 61214
+  },
+  "lutong_relief": {
+   "file": "lutong_relief.glb",
+   "character": "lutong",
+   "description": "Lutong 松一口气：小张嘴，A 款眼镜略歪，左手贴胸口，书靠在肚子上",
+   "pose": "relief",
+   "mouth": "small",
+   "has_line_mouth": false,
+   "head_centre": [
+    0.0,
+    0.8908,
+    0.0667
+   ],
+   "camera_target": [
+    0,
+    0.6808,
+    0.05
+   ],
+   "props": [
+    "prop_glasses_rim",
+    "prop_glasses_lens",
+    "prop_glasses_arm",
+    "prop_book_cover",
+    "prop_book_pages",
+    "prop_book_label"
+   ],
+   "triangles": 58194
+  },
+  "lutong_calm_b": {
+   "file": "lutong_calm_b.glb",
+   "character": "lutong",
+   "description": "Lutong 平静：同上，换 B 款粗圆框眼镜",
+   "pose": "hold_book",
+   "mouth": "closed",
+   "has_line_mouth": true,
+   "head_centre": [
+    0.0,
+    0.9022,
+    0.0171
+   ],
+   "camera_target": [
+    0,
+    0.6922,
+    0.05
+   ],
+   "props": [
+    "prop_glasses_rim",
+    "prop_glasses_lens",
+    "prop_glasses_arm",
+    "prop_book_cover",
+    "prop_book_pages",
+    "prop_book_label"
+   ],
+   "triangles": 47204
+  },
+  "lutong_calm_c": {
+   "file": "lutong_calm_c.glb",
+   "character": "lutong",
+   "description": "Lutong 平静：同上，换 C 款护目镜",
+   "pose": "hold_book",
+   "mouth": "closed",
+   "has_line_mouth": true,
+   "head_centre": [
+    0.0,
+    0.9022,
+    0.0171
+   ],
+   "camera_target": [
+    0,
+    0.6922,
+    0.05
+   ],
+   "props": [
+    "prop_glasses_rim",
+    "prop_glasses_lens",
+    "prop_glasses_strap",
+    "prop_book_cover",
+    "prop_book_pages",
+    "prop_book_label"
+   ],
+   "triangles": 46880
+  }
+ }
+}

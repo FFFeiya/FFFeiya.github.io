@@ -1,0 +1,474 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<!-- INFRA：放到博客上以后不让搜索引擎收录；不要网站图标（省一个 404） -->
+<meta name="robots" content="noindex">
+<link rel="icon" href="data:,">
+<title>送机场</title>
+<style>
+  /* ---- 全局：系统字体（不下载）、墨色、强调黄（取自奶蛙 / 玩家车）、红只表示危险 ---- */
+  :root {
+    --ink: #111; --paper: #fbfaf4; --acc: #f2c62e; --red: #d8231a; --grey: #8a8a86;
+    --cn: "Microsoft YaHei UI", "Microsoft YaHei", "DengXian", "SimHei", "PingFang SC", sans-serif;
+    --num: Impact, "Bahnschrift", "Arial Black", "Microsoft YaHei UI", sans-serif;
+    --dots: radial-gradient(circle, rgba(17,17,17,.5) 27%, transparent 30%);
+    --dotsW: radial-gradient(circle, rgba(255,255,255,.35) 27%, transparent 30%);
+  }
+  html, body { margin: 0; height: 100%; overflow: hidden; background: #fff; font: 14px/1.4 var(--cn); color: var(--ink); }
+  #view { position: absolute; left: 0; top: 0; width: 100%; height: 100%; display: block; }
+  /* 叠加层：对白气泡、角色小窗（view.project() 把 3D 点换成这里的像素坐标） */
+  #overlay { position: absolute; inset: 0; pointer-events: none; }
+  /* D5 手感效果层（fx.js）：速度线、爆炸框、警灯边缘、冒烟；在 3D 画面之上、气泡和 HUD 之下 */
+  #fx { position: absolute; left: 0; top: 0; width: 100%; height: 100%; pointer-events: none; }
+  body.cards #fx, body.cpsolo #fx { display: none; }
+  /* D5 卡片图片（URL 参数 pic=，tools/make_pics.ps1 用）：只留 3D 画面；pic=tomorrow 时小窗铺满全屏 */
+  body.pic #hud, body.pic #fx, body.pic #bubble, body.pic #story, body.pic #err { display: none !important; }
+  body.pic #cockpit { display: none; }
+  body.picfull #cockpit { display: block; left: 0; top: 0; bottom: auto; width: 100vw; height: 100vh; aspect-ratio: auto; border: 0; box-shadow: none; }
+  body.picfull #view { display: none; }
+
+  /* ================= HUD（hud.js） ================= */
+  /* D9b：界面按窗口放大（main.js 设 --ui = min(宽/1280, 高/720)，限在 1~2.5）：#hud 和 #story 按 1/--ui 的大小排版，再整体 scale 回满屏
+     （「虚拟画布」：1920×1080 时里面的排版和 1280×720 一模一样）。里面用到 vw / vh 的地方都除了 --ui。3D 画面、#fx、角色小窗不放大 */
+  :root { --ui: 1; }
+  #hud { position: absolute; left: 0; top: 0; width: calc(100% / var(--ui)); height: calc(100% / var(--ui)); transform: scale(var(--ui)); transform-origin: 0 0; pointer-events: none; }
+  .title-mode .hud-top, .title-mode .hud-vio, .title-mode .hud-feed, .title-mode .hud-ticket { display: none; }
+  .hud-top { position: absolute; left: 14px; right: 14px; top: 10px; display: flex; gap: 14px; align-items: flex-start; }
+  /* 面板：墨线框 + 硬投影 + 往右斜 */
+  .h-panel { position: relative; box-sizing: border-box; height: 82px; background: var(--paper); border: 3px solid var(--ink); box-shadow: 5px 5px 0 var(--ink); transform: skewX(-7deg); padding: 2px 12px 4px; }
+  .h-panel > * { transform: skewX(7deg); }
+  .h-lab { font-size: 13px; font-weight: 700; letter-spacing: 1px; }
+  .h-sub { font-size: 12px; font-weight: 700; }
+
+  /* 时速：大数字 + 路牌式限速圆牌 */
+  .h-speed { width: 240px; padding-left: 14px; }
+  .h-speed .h-num { position: absolute; left: 12px; top: 19px; font: 56px/1 var(--num); letter-spacing: 1px; }
+  .h-speed .h-unit { position: absolute; left: 124px; top: 56px; font: 13px/1 var(--num); letter-spacing: 1px; }
+  .h-limit { position: absolute; right: 10px; top: 13px; width: 52px; height: 52px; box-sizing: border-box; border-radius: 50%; background: #fff; border: 7px solid var(--red); box-shadow: 0 0 0 2px var(--ink), 3px 3px 0 2px var(--ink); display: flex; align-items: center; justify-content: center; }
+  .h-limit span { font: 22px/1 var(--num); color: var(--ink); }
+  .h-spdtag { position: absolute; left: 6px; bottom: -14px; font-size: 13px; font-weight: 900; line-height: 20px; padding: 0 8px; background: var(--ink); color: #fff; }
+  .h-spdtag:empty { display: none; }
+  .h-speed.over { background: var(--acc) var(--dots); background-size: 5px 5px; }
+  .h-speed.over .h-num { color: var(--red); }
+  .h-speed.far { background: var(--red) var(--dotsW); background-size: 5px 5px; animation: jit .14s steps(2) infinite; }
+  .h-speed.far .h-num, .h-speed.far .h-unit, .h-speed.far .h-lab { color: #fff; }
+  .h-speed.far .h-spdtag { background: #fff; color: var(--red); border: 2px solid var(--ink); }
+  @keyframes jit { 0% { margin-left: 0; } 50% { margin-left: 2px; } 100% { margin-left: -1px; } }
+
+  /* 驾驶证：一张小卡，分数是一排格子，扣掉的打孔 */
+  .h-lic { width: 186px; background: var(--paper) linear-gradient(90deg, var(--acc) 0 10px, transparent 10px); padding-left: 18px; }
+  .h-lic .h-lab b { font: 15px/1 var(--num); letter-spacing: 1px; margin-left: 4px; }
+  .h-holes { display: flex; gap: 3px; margin: 5px 0 5px; }
+  .h-holes i { width: 11px; height: 17px; background: var(--ink); }
+  .h-holes i.punched { box-sizing: border-box; width: 11px; height: 11px; margin-top: 3px; border-radius: 50%; background: #fff; border: 2px solid var(--grey); }
+  .h-holes i.fresh { border-color: var(--red); background: var(--red); }
+  .h-lost { position: absolute; right: -16px; top: -14px; font: 34px/1 var(--num); color: #fff; background: var(--red); border: 3px solid var(--ink); padding: 1px 6px 3px; box-shadow: 3px 3px 0 var(--ink); transform: skewX(7deg) rotate(8deg); }
+  .h-lost:empty { display: none; }
+  .h-lic.hit { background: #fff var(--dots); background-size: 4px 4px; border-color: var(--red); animation: hitShake .35s steps(3) 2; }
+  @keyframes hitShake { 0% { left: 0; } 33% { left: -5px; } 66% { left: 4px; } 100% { left: 0; } }
+  .h-lic.dead { background: #ddd var(--dots); background-size: 4px 4px; }
+  .h-lic.dead .h-lab b { color: var(--red); }
+
+  /* 被盯上：一根条 + 警察开始跟车的刻度 */
+  .h-heat { width: 304px; }
+  .h-bar { position: relative; height: 18px; border: 3px solid var(--ink); background: #fff; margin: 6px 4px 4px 2px; }
+  .h-bar i { position: absolute; left: 0; top: 0; bottom: 0; background: repeating-linear-gradient(-45deg, var(--ink) 0 3px, #555 3px 6px); }
+  .h-heat.hot .h-bar i { background: repeating-linear-gradient(-45deg, var(--red) 0 4px, #9e130d 4px 7px); }
+  .h-bar b { position: absolute; top: -8px; bottom: -8px; width: 4px; margin-left: -2px; background: var(--red); border: 1px solid var(--ink); }
+  .h-bar b::after { content: '跟车'; position: absolute; top: 28px; left: -12px; font-size: 10px; font-weight: 700; color: var(--red); white-space: nowrap; }
+  .h-cop { position: absolute; right: 10px; top: 2px; font-size: 13px; font-weight: 900; }
+  .h-heat.cop-ahead .h-cop { background: var(--acc); padding: 0 6px; }
+  .h-heat.cop-tail .h-cop, .h-heat.cop-stop .h-cop { background: var(--red); color: #fff; padding: 0 6px; }
+  .h-heat.cop-tail, .h-heat.cop-stop { box-shadow: 5px 5px 0 var(--red); }
+
+  /* 停止值机：机场出发屏的一行 */
+  .h-board { position: relative; box-sizing: border-box; width: 300px; height: 82px; background: #161616; border: 3px solid var(--ink); box-shadow: 5px 5px 0 var(--acc); padding: 4px 10px; color: var(--acc); margin-left: auto; }
+  .h-brow { display: grid; grid-template-columns: 64px 1fr 100px; align-items: end; gap: 6px; }
+  .h-bhead { font-size: 11px; color: #bdbdb5; border-bottom: 1px solid #555; padding-bottom: 2px; }
+  .h-bhead span:last-child, .h-brow .h-dl { text-align: right; }
+  .h-fl { white-space: nowrap; font: 18px/1.8 var(--num); letter-spacing: 1px; color: #fff; }
+  .h-dest { font-size: 15px; font-weight: 700; color: #fff; line-height: 1.2; }
+  .h-dest i { display: block; white-space: nowrap; font-style: normal; font-size: 11px; color: #bdbdb5; font-weight: 400; }
+  .h-dl { font: 34px/1.25 var(--num); letter-spacing: 1px; background: repeating-linear-gradient(90deg, transparent 0 17px, rgba(0,0,0,.6) 17px 19px); }
+  .h-board.soon .h-dl { color: #ff6a3a; animation: blink 1s steps(2) infinite; }
+  .h-board.closed { box-shadow: 5px 5px 0 var(--red); }
+  .h-board.closed .h-dl { font: 900 17px/2.3 var(--cn); color: #fff; background: var(--red); text-align: center; letter-spacing: 1px; animation: blink 1.2s steps(2) infinite; }
+  .h-board.closed .h-brow { grid-template-columns: 62px 1fr 104px; }
+  @keyframes blink { 50% { opacity: .55; } }
+  /* D9a：出发屏下面一行「按规矩开：迟到 × 秒」 */
+  .h-lawful { position: absolute; left: -3px; right: -3px; top: calc(100% + 9px); background: var(--acc); color: var(--ink); border: 3px solid var(--ink); box-shadow: 4px 4px 0 var(--ink); font-size: 16px; font-weight: 900; line-height: 22px; padding: 0 10px; text-align: center; letter-spacing: 1px; white-space: nowrap; }
+  /* D9a：界面一块一块出现时弹一下（hud.js 设 data-pop，动画完就去掉） */
+  [data-pop="skew"] { animation: popSkew .6s cubic-bezier(.2,1.5,.4,1) both; }
+  [data-pop="flat"] { animation: popFlat .6s cubic-bezier(.2,1.5,.4,1) both; }
+  @keyframes popSkew { 0% { transform: skewX(-7deg) scale(1.7); opacity: 0; outline: 6px solid var(--acc); } 55% { transform: skewX(-7deg) scale(.94); opacity: 1; outline: 6px solid var(--acc); } 100% { transform: skewX(-7deg) scale(1); outline: 0 solid transparent; } }
+  @keyframes popFlat { 0% { transform: scale(1.7); opacity: 0; outline: 6px solid var(--acc); } 55% { transform: scale(.94); opacity: 1; outline: 6px solid var(--acc); } 100% { transform: scale(1); outline: 0 solid transparent; } }
+
+  /* FIXUI：狂飙表（hud.js 的 rush()）。一根速度表，右边那一段是狂飙值的条；三个方案 ru-a / ru-b / ru-c（URL rushui=） */
+  .hud-rush { position: absolute; left: 14px; top: 112px; width: 440px; height: 84px; box-sizing: border-box; background: var(--paper); border: 3px solid var(--ink); box-shadow: 5px 5px 0 var(--ink); transform: skewX(-7deg); display: none; }
+  .has-rush .hud-rush { display: block; }
+  .title-mode .hud-rush { display: none; }
+  .has-rush .hud-feed { top: 210px; }
+  .hud-rush > * { transform: skewX(7deg); }
+  .r-head { position: absolute; left: 12px; top: 1px; height: 22px; display: flex; align-items: center; gap: 6px; white-space: nowrap; }
+  .r-lab { font-size: 13px; font-weight: 700; letter-spacing: 1px; }
+  .r-tier { font-size: 13px; font-weight: 900; background: var(--ink); color: #fff; padding: 0 6px; line-height: 18px; }
+  .r-tier:empty, .r-plus:empty { display: none; }
+  .r-plus { font: 22px/22px var(--num); font-style: normal; color: var(--red); letter-spacing: 1px; }
+  .r-plus::after { content: ' km/h'; font: 700 11px/1 var(--cn); color: var(--ink); letter-spacing: 0; }
+  .r-plus.stamp { animation: rStamp .45s cubic-bezier(.2,1.6,.4,1) both; }
+  @keyframes rStamp { 0% { transform: scale(2.6) rotate(-8deg); } 60% { transform: scale(.9) rotate(0); } 100% { transform: scale(1); } }
+  .r-note { font-size: 11px; font-weight: 700; color: #555; }
+  .r-gauge { position: absolute; left: 12px; right: 18px; top: 44px; height: 16px; box-sizing: border-box; border: 3px solid var(--ink); background: #fff; --v: 0; --l: .5; --a: .7; --b: .7; }
+  .r-gauge > i { position: absolute; top: 0; bottom: 0; }
+  .g-lock { left: calc(var(--a) * 100%); right: 0; background: #e9e7dd var(--dots); background-size: 4px 4px; }
+  .g-zone { left: calc(var(--a) * 100%); width: calc((var(--b) - var(--a)) * 100%); background: repeating-linear-gradient(-45deg, var(--acc) 0 4px, #fff 4px 6px); }
+  .g-fill { left: 0; width: calc(var(--v) * 100%); top: 2px !important; bottom: 2px !important; background: var(--ink); }
+  .r-gauge b, .r-gauge s { position: absolute; left: calc(var(--p) * 100%); top: -3px; bottom: -3px; width: 0; text-decoration: none; }
+  .r-gauge u { position: absolute; text-decoration: none; white-space: nowrap; font-size: 10px; font-weight: 700; line-height: 12px; }
+  .g-lim { --p: var(--l); border-left: 3px solid var(--red); margin-left: -1px; top: -6px !important; }
+  .g-lim u { top: 23px; left: -12px; color: var(--red); }
+  .g-base { --p: var(--a); border-left: 3px solid var(--ink); margin-left: -1px; bottom: -6px !important; }
+  .g-base u { top: 23px; right: -4px; }
+  .g-tk { border-left: 2px solid var(--ink); margin-left: -1px; }
+  .g-tk u { top: 20px; right: -3px; color: #555; }
+  .g-top { --p: var(--b); border-left: 5px solid var(--ink); margin-left: -3px; top: -9px !important; bottom: -5px !important; transition: left .12s linear; }
+  .g-top u { bottom: 100%; right: -1px; margin-bottom: -6px; font-size: 14px !important; font-weight: 900 !important; line-height: 19px !important; padding: 0 7px; background: var(--ink); color: #fff; letter-spacing: 1px; }
+  /* 加速生效：整块变黄、极速旗变红；拉满：红底；正在掉：条闪 */
+  .hud-rush.on { background: var(--acc) var(--dots); background-size: 5px 5px; box-shadow: 5px 5px 0 var(--red); }
+  .hud-rush.on .r-note { color: var(--ink); }
+  .hud-rush.on .g-top { border-left-color: var(--red); }
+  .hud-rush.on .g-top u { background: var(--red); }
+  .hud-rush.on .g-tk u { color: var(--ink); }
+  .hud-rush.past .g-fill { background: repeating-linear-gradient(90deg, var(--ink) 0 6px, var(--red) 6px 9px); }
+  .hud-rush.full { background: var(--red) var(--dotsW); background-size: 5px 5px; box-shadow: 5px 5px 0 var(--ink); }
+  .hud-rush.full .r-lab, .hud-rush.full .r-note, .hud-rush.full .r-plus, .hud-rush.full .r-plus::after, .hud-rush.full .r-gauge u { color: #fff; }
+  .hud-rush.full .r-tier { background: #fff; color: var(--red); }
+  .hud-rush.full .g-top u { background: var(--ink); color: #fff; }
+  .hud-rush.full .g-zone { background: repeating-linear-gradient(-45deg, var(--acc) 0 4px, var(--red) 4px 6px); }
+  .hud-rush.drop .g-zone { animation: blink .5s steps(2) infinite; }
+  .r-bar { display: none; }
+  /* 方案 b：速度表和狂飙值分成两根条（狂飙值单独一根，左端标「加速」从这里起） */
+  .hud-rush.ru-b { height: 118px; }
+  .has-rush .hud-rush.ru-b ~ .hud-feed { top: 236px; }
+  .ru-b .g-tk, .ru-b .g-lock { display: none; }
+  .ru-b .r-bar { display: block; position: absolute; left: 12px; right: 18px; top: 78px; height: 14px; --k: 0; }
+  .ru-b .r-blab { position: absolute; left: 0; top: -1px; font-size: 11px; font-weight: 700; }
+  .ru-b .r-btrack { position: absolute; left: 46px; right: 0; top: 0; bottom: 0; box-sizing: border-box; border: 3px solid var(--ink); background: #fff; }
+  .ru-b .r-btrack > i { position: absolute; left: 0; top: 0; bottom: 0; width: calc(var(--k) * 100%); background: repeating-linear-gradient(-45deg, var(--red) 0 4px, #9e130d 4px 7px); }
+  .ru-b .r-btrack b, .ru-b .r-btrack s { position: absolute; left: calc(var(--p) * 100%); top: -3px; bottom: -3px; width: 0; border-left: 2px solid var(--ink); margin-left: -1px; text-decoration: none; }
+  .ru-b .r-btrack u { position: absolute; top: 15px; right: -3px; text-decoration: none; white-space: nowrap; font-size: 10px; font-weight: 700; line-height: 12px; }
+  .ru-b .r-start { --p: 0; border-left: 4px solid var(--red) !important; top: -7px !important; bottom: -7px !important; }
+  .ru-b .r-start u { left: -4px; right: auto !important; top: 21px !important; color: var(--red); }
+  .ru-b.full .r-blab, .ru-b.full .r-btrack u { color: #fff; }
+  .ru-b.full .r-btrack > i { background: var(--ink); }
+  /* 方案 c：竖着的表，贴在画面左边 */
+  .hud-rush.ru-c { top: 112px; width: 132px; height: 372px; transform: none; }
+  .hud-rush.ru-c > * { transform: none; }
+  .has-rush .hud-rush.ru-c ~ .hud-feed { top: 112px; left: 164px; }
+  .ru-c .r-head { left: 8px; right: 6px; top: 2px; height: auto; flex-wrap: wrap; gap: 2px 6px; white-space: normal; }
+  .ru-c .r-note { flex-basis: 100%; line-height: 13px; height: 26px; }
+  .ru-c .r-gauge { left: 10px; right: auto; width: 24px; top: 92px; bottom: 12px; height: auto; }
+  .ru-c .r-gauge > i { top: auto; left: 0; right: 0; width: auto; }
+  .ru-c .g-lock { bottom: calc(var(--a) * 100%); top: 0 !important; }
+  .ru-c .g-zone { bottom: calc(var(--a) * 100%); height: calc((var(--b) - var(--a)) * 100%); }
+  .ru-c .g-fill { bottom: 0 !important; top: auto !important; left: 3px !important; right: 3px !important; height: calc(var(--v) * 100%); }
+  .ru-c.past .g-fill { background: repeating-linear-gradient(0deg, var(--ink) 0 6px, var(--red) 6px 9px); }
+  .ru-c .r-gauge b, .ru-c .r-gauge s { left: -3px !important; right: -3px !important; top: auto !important; bottom: calc(var(--p) * 100%) !important; width: auto; height: 0; border-left: 0; margin-left: 0; border-top: 2px solid var(--ink); margin-bottom: -1px; }
+  .ru-c .g-lim { border-top: 3px solid var(--red) !important; right: -8px !important; }
+  .ru-c .g-base { border-top: 3px solid var(--ink) !important; right: -8px !important; }
+  .ru-c .g-top { border-top: 5px solid var(--ink) !important; left: -8px !important; right: -8px !important; margin-bottom: -3px !important; transition: bottom .12s linear; }
+  .ru-c.on .g-top { border-top-color: var(--red) !important; }
+  .ru-c .r-gauge u { left: 44px !important; right: auto !important; top: -7px !important; bottom: auto !important; margin: 0; }
+  .ru-c .g-top u { top: -11px !important; left: 40px !important; }
+  /* 方案 d：不加面板，并进时速那一格（底边一根细尺 + 大数字旁边的「+N」章） */
+  .hud-rush.ru-d { display: none !important; }
+  .h-ruler { position: absolute; left: -3px; right: -3px; bottom: -3px; height: 13px; box-sizing: border-box; border: 3px solid var(--ink); background: #fff; transform: none !important; --v: 0; --l: .5; --a: .7; --b: .7; }
+  .h-ruler > i { position: absolute; top: 0; bottom: 0; }
+  .h-ruler .g-zone { background: repeating-linear-gradient(-45deg, var(--acc) 0 4px, var(--red) 4px 6px); }
+  .h-ruler .g-fill { top: 0 !important; bottom: 0 !important; }
+  .h-ruler b { position: absolute; left: calc(var(--p) * 100%); top: -3px; bottom: -3px; width: 0; }
+  .h-ruler .g-lim { --p: var(--l); border-left: 4px solid var(--red); margin-left: -2px; top: -7px !important; }
+  .h-ruler .g-top { --p: var(--b); border-left: 6px solid var(--ink); margin-left: -3px; top: -10px !important; bottom: -8px !important; transition: left .12s linear; }
+  .h-ruler .g-top u { position: absolute; top: 100%; bottom: auto; right: -3px; margin: -2px 0 0; text-decoration: none; white-space: nowrap; font-size: 15px !important; font-weight: 900; line-height: 21px !important; padding: 0 8px; background: var(--ink); color: #fff; letter-spacing: 1px; transform: skewX(7deg); border: 2px solid var(--ink); }
+  .h-ruler .g-top u:empty { display: none; }
+  /* POSTHUD：方案 d 的时速格：km/h 挪到「时速」右边；数字小一号，夹在这两个字和细尺的刻度之间；「+N」在数字和圆牌之间 */
+  .rushui-d .h-speed .h-num { top: 17px; font-size: 47px; }
+  .rushui-d .h-speed .h-unit { left: 50px; top: 4px; }
+  .rushui-d .h-plus { left: 100px; top: 23px; font-size: 22px; line-height: 24px; letter-spacing: 0; padding: 0 3px; }   /* POSTHUD */
+  .rushui-d .h-spdtag { bottom: -24px; z-index: 3; }
+  .rushui-d .hud-feed { top: 128px; }
+  .h-plus { position: absolute; left: 121px; top: 9px; font: 24px/27px var(--num); font-style: normal; letter-spacing: 1px; color: #fff; background: var(--red); border: 3px solid var(--ink); padding: 0 4px; box-shadow: 3px 3px 0 var(--ink); transform: skewX(7deg) rotate(-6deg) !important; z-index: 2; }
+  .h-plus:empty { display: none; }
+  .h-plus.stamp { animation: sStamp .45s cubic-bezier(.2,1.6,.4,1) both; }
+  @keyframes sStamp { 0% { transform: skewX(7deg) rotate(-14deg) scale(2.6); } 60% { transform: skewX(7deg) rotate(-6deg) scale(.9); } 100% { transform: skewX(7deg) rotate(-6deg) scale(1); } }
+  .rush-on .h-speed { box-shadow: 5px 5px 0 var(--red); }
+  .rush-on .h-ruler .g-top { border-left-color: var(--red); }
+  .rush-full .h-plus { background: var(--acc); color: var(--ink); }
+  .rush-full .h-ruler .g-top u { background: var(--acc); color: var(--ink); }
+  .rush-drop .h-ruler .g-zone, .rush-drop .h-plus { animation: blink .5s steps(2) infinite; }
+
+  /* 下一个路口：真彩信号灯 + 倒计时（黑底，信号用真实颜色） */
+  .h-light { position: relative; box-sizing: border-box; width: 132px; height: 82px; background: var(--ink); border: 3px solid var(--ink); box-shadow: 5px 5px 0 var(--grey); transform: skewX(-7deg); color: #fff; }
+  .h-light > * { transform: skewX(7deg); }
+  .h-sig { position: absolute; left: 10px; top: 8px; width: 20px; padding: 3px 0; background: #2b2b2b; border: 2px solid #555; display: flex; flex-direction: column; align-items: center; gap: 3px; }
+  .h-sig i { width: 14px; height: 14px; border-radius: 50%; background: #3a3a3a; }
+  .ph-r .h-sig .r { background: #ff2a1a; } .ph-y .h-sig .y { background: #ffb400; } .ph-g .h-sig .g { background: #19c23c; }
+  .h-lnum { position: absolute; left: 42px; top: 4px; font: 48px/1 var(--num); }
+  .ph-r .h-lnum { color: #ff3b2a; } .ph-y .h-lnum { color: #ffb400; } .ph-g .h-lnum { color: #2ad04c; } .ph-none .h-lnum { color: #777; }
+  .h-ld { position: absolute; left: 42px; bottom: 4px; font-size: 12px; font-weight: 700; color: #ddd; white-space: nowrap; }
+
+  /* 正在犯的违章：橡皮图章，盖上去 */
+  .hud-vio { position: absolute; right: 30px; top: 140px; }   /* D9a：从 112 挪下来，给出发屏下面那一行让位 */
+  .h-stamp { display: none; }
+  .h-stamp.on { display: block; color: var(--red); border: 5px double var(--red); padding: 2px 12px 4px; font-size: 24px; font-weight: 900; letter-spacing: 2px; background: rgba(255,255,255,.84); transform: rotate(-5deg); animation: stampIn .22s cubic-bezier(.2,1.6,.4,1) both; }
+  @keyframes stampIn { 0% { transform: rotate(-5deg) scale(2.2); opacity: 0; } 100% { transform: rotate(-5deg) scale(1); opacity: 1; } }
+
+  /* 消息栏（导航报警察只在这里出现） */
+  .hud-feed { position: absolute; left: 14px; top: 112px; width: 290px; display: flex; flex-direction: column; gap: 5px; }
+  .hud-feed div { background: var(--paper); border: 2px solid var(--ink); border-left: 9px solid var(--ink); padding: 1px 8px 2px; font-size: 15px; font-weight: 700; transform: skewX(-7deg); box-shadow: 3px 3px 0 var(--ink); animation: feedIn .18s ease-out both; }
+  .hud-feed .f-crash, .hud-feed .f-ticket, .hud-feed .f-chase, .hud-feed .f-red, .hud-feed .f-out, .hud-feed .f-stopcmd, .hud-feed .f-unlic, .hud-feed .f-deadline { border-left-color: var(--red); color: var(--red); }
+  .hud-feed .f-intel, .hud-feed .f-nav { border-left-color: var(--acc); }
+  .hud-feed .f-tailok, .hud-feed .f-arrive { border-left-color: var(--acc); background: #fff8d8; }
+  .hud-feed .f-gain { border-left-color: var(--ink); background: var(--acc); }   /* D9a：「省了约 N 秒」 */
+
+  /* D9a：说明框（tips.js）：右下角，一次一条；警车标记跟着它在画面上的投影走 */
+  #tips { position: absolute; inset: 0; pointer-events: none; }
+  .title-mode #tips, body.cards #tips { display: none; }
+  .tip { position: absolute; right: 22px; bottom: 52px; width: 372px; box-sizing: border-box; background: var(--paper); border: 3px solid var(--ink); border-left: 12px solid var(--acc); box-shadow: 6px 6px 0 var(--ink); padding: 6px 14px 12px; display: none; transform: rotate(-1deg); }
+  .tip.on { display: block; animation: tipIn .32s cubic-bezier(.2,1.4,.4,1) both; }
+  .tip-h { font-size: 22px; font-weight: 900; letter-spacing: 1px; margin-left: -8px; }
+  .tip-b { font-size: 17px; font-weight: 700; line-height: 1.5; margin-top: 2px; }
+  .tip-bar { position: absolute; left: 0; bottom: 0; height: 4px; background: var(--ink); }
+  .tip-b .nw { white-space: nowrap; }   /* D9b：「按住 W」「按 A（或 ←）」不在中间断行 */
+  .tip-b .ar { display: inline-block; font: 900 24px/17px "Segoe UI Symbol", "Arial", sans-serif; vertical-align: -1px; padding: 0 1px; }   /* D9b：箭头放大 */
+  @keyframes tipIn { from { transform: translateX(70px) rotate(-1deg); opacity: 0; } }
+  .tip-mark { position: absolute; left: 0; top: 0; display: none; background: var(--red); color: #fff; font-size: 15px; font-weight: 900; padding: 1px 8px; border: 2px solid var(--ink); box-shadow: 3px 3px 0 var(--ink); white-space: nowrap; }
+  .tip-mark i { position: absolute; left: 50%; bottom: -13px; margin-left: -8px; border: 8px solid transparent; border-top: 10px solid var(--ink); border-bottom: 0; }
+  @keyframes feedIn { from { opacity: 0; margin-left: -30px; } }
+
+  /* 被拦下时的罚单：一张处罚单据 */
+  .hud-ticket { position: absolute; right: 30px; top: 196px; }
+  .h-sheet { position: relative; width: 252px; box-sizing: border-box; padding: 8px 14px 12px; background: #fdfbf2 repeating-linear-gradient(transparent 0 25px, #d9d6c8 25px 26px); background-position: 0 6px; border: 2px solid var(--ink); box-shadow: 6px 6px 0 var(--ink); transform: rotate(2.5deg); animation: sheetIn .3s ease-out both; }
+  .sh-h { font-size: 16px; font-weight: 900; border-bottom: 4px double var(--ink); padding-bottom: 3px; margin-bottom: 3px; letter-spacing: 1px; }
+  .sh-h small { float: right; font: 12px/24px var(--num); color: var(--grey); letter-spacing: 1px; }
+  .sh-r { display: flex; justify-content: space-between; font-size: 14px; line-height: 26px; }
+  .sh-r span { color: #555; } .sh-r b { font-size: 16px; }
+  .sh-f { font-size: 12px; color: #555; line-height: 26px; height: 52px; }
+  .sh-stamp { position: absolute; right: 16px; bottom: 8px; width: 66px; height: 66px; box-sizing: border-box; border: 3px solid var(--red); border-radius: 50%; color: var(--red); font-size: 14px; font-weight: 900; display: flex; align-items: center; justify-content: center; transform: rotate(-16deg); background: rgba(255,255,255,.35); box-shadow: inset 0 0 0 3px #fdfbf2, inset 0 0 0 4px var(--red); }
+  @keyframes sheetIn { from { transform: translateY(-40px) rotate(-6deg); opacity: 0; } }
+
+  /* 中间：倒计时 */
+  .hud-center { position: absolute; left: 50%; top: 36%; transform: translate(-50%, -50%); text-align: center; display: none; }
+  .hud-center .title { font-size: 44px; font-weight: 900; background: var(--paper); border: 3px solid var(--ink); padding: 6px 30px; box-shadow: 6px 6px 0 var(--ink); }
+  .hud-center .sub2 { font-size: 17px; margin-top: 6px; }
+  .hud-center .hint { font-size: 15px; margin-top: 10px; }
+  .hud-center .count { font: 170px/1 var(--num); color: var(--acc); -webkit-text-stroke: 5px var(--ink); text-shadow: 9px 9px 0 var(--ink); transform: rotate(-4deg); }
+
+  /* 右下角按键提示 */
+  .hud-keys { position: absolute; right: 12px; bottom: 10px; display: flex; gap: 8px; font-size: 12px; font-weight: 700; background: var(--paper); border: 2px solid var(--ink); padding: 2px 8px; box-shadow: 3px 3px 0 var(--ink); }
+  .hud-keys b { display: inline-block; background: var(--ink); color: #fff; padding: 0 4px; margin-right: 3px; font-family: var(--num); font-weight: 400; letter-spacing: 1px; }
+  .hud-keys em { font-style: normal; color: #fff; background: var(--red); padding: 0 3px; }
+
+  /* ================= 剧情层（story.js / dialogue.js）：角色小窗、对白气泡、卡片 ================= */
+  /* 角色小窗：左下角，宽 26%，16:9 */
+  #cockpit { position: absolute; left: 12px; bottom: 12px; width: 26vw; aspect-ratio: 16 / 9; box-sizing: border-box; border: 3px solid var(--ink); box-shadow: 5px 5px 0 var(--ink); background: #fff repeating-linear-gradient(45deg, transparent 0 10px, rgba(0,0,0,.07) 10px 12px); display: flex; align-items: center; justify-content: center; }
+  #cockpit .ph { text-align: center; font-size: 15px; color: #555; } #cockpit small { font-size: 11px; color: #888; }
+  #cockpit canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+  /* 测试参数 cpsolo=2：只看小窗，放大到 2 倍，贴左上角（截图用） */
+  body.cpsolo #view, body.cpsolo #hud, body.cpsolo #bubble { display: none !important; }
+  body.cpsolo #cockpit { left: 0; top: 0; bottom: auto; width: calc(52vw - 6px); box-shadow: none; }
+  /* 气泡：路通的话贴在小窗正上方，尾巴指向他的头（--tail 由 main.js 按头的位置设） */
+  /* D9b：气泡从左下角按 --ui 放大（贴着小窗的那条边不动；和小窗之间的空隙也跟着放大，尾巴不会扎进小窗） */
+  #bubble { transform: scale(var(--ui)); transform-origin: 0 100%; }
+  #bubble { position: absolute; left: 12px; bottom: calc(12px + 26vw * 9 / 16 + 20px * var(--ui)); max-width: min(460px, calc(42vw / var(--ui))); background: #fff; border: 3px solid var(--ink); padding: 6px 16px 8px; display: none; box-shadow: 5px 5px 0 var(--ink); }
+  #bubble::after { content: ''; position: absolute; left: var(--tail, 46px); bottom: -19px; border: 8px solid transparent; border-top: 11px solid var(--ink); border-left: 9px solid var(--ink); }
+  #bubble .who { position: absolute; left: 10px; top: -14px; background: var(--acc); color: var(--ink); border: 2px solid var(--ink); font-size: 13px; font-weight: 900; padding: 0 8px; line-height: 19px; }
+  #bubble .say { font-size: 23px; font-weight: 900; line-height: 1.35; padding-top: 4px; }
+  #bubble.honest .say { font-weight: 400; font-size: 21px; }
+  #bubble.scream { border-width: 4px; background: #fff var(--dots); background-size: 5px 5px; }
+  #bubble.scream .say { font-size: 28px; color: var(--red); letter-spacing: 1px; background: #fff; padding: 2px 6px 0; margin: 0 -6px; }
+  /* 导航：没有尾巴，左上角一个「导航」小牌 */
+  #bubble.sp-nav { background: var(--ink); box-shadow: 5px 5px 0 var(--grey); } #bubble.sp-nav::after { display: none; }
+  #bubble.sp-nav .say { color: #fff; font-size: 19px; font-weight: 700; } #bubble.sp-nav .who { background: #fff; color: var(--ink); font-size: 12px; }
+  /* 老费（交警）：屏幕上方居中，不贴小窗，没有尾巴 */
+  #bubble.sp-laofei { left: 50%; bottom: auto; top: calc(108px * var(--ui)); transform: translateX(-50%) rotate(-1.5deg) scale(var(--ui)); transform-origin: 50% 0; border-width: 4px; padding: 10px 26px 10px; }
+  #bubble.sp-laofei::after { display: none; }
+  #bubble.sp-laofei .who { background: var(--ink); color: #fff; left: -10px; top: -16px; font-size: 14px; padding: 1px 10px; }
+  #bubble.sp-laofei .say { font-size: 30px; }
+
+  /* 卡片（标题、开场、结尾、结算、失败） */
+  #story { position: absolute; left: 0; top: 0; width: calc(100% / var(--ui)); height: calc(100% / var(--ui)); transform: scale(var(--ui)); transform-origin: 0 0; display: none; align-items: center; justify-content: center; background: rgba(255,255,255,.66) radial-gradient(circle, rgba(17,17,17,.22) 27%, transparent 30%); background-size: 6px 6px; }
+  /* L2：夜里的段（登记表 tone: 'night'，第 2、8 段）卡片背后是暗的；main.js 按色调名给 body 加 tone-xxx，别的段不变 */
+  body.tone-night #story { background: rgba(10,14,32,.6) radial-gradient(circle, rgba(0,0,0,.35) 27%, transparent 30%); background-size: 8px 8px; }
+  #story.on { display: flex; }
+  body.cards #hud .hud-top, body.cards #hud .hud-vio, body.cards #hud .hud-feed, body.cards #hud .hud-ticket, body.cards #cockpit { display: none; }
+  #story .card { position: relative; background: var(--paper); border: 4px solid var(--ink); box-shadow: 10px 10px 0 var(--ink); width: min(760px, calc(90vw / var(--ui))); box-sizing: border-box; padding: 18px 28px 14px; transform: rotate(-.7deg); }
+  #story .card p { font-size: 22px; margin: 10px 0 0; line-height: 1.5; font-weight: 700; }
+  #story .card p.line { font-size: 24px; }
+  #story .card p.line b { background: var(--acc); padding: 0 6px; border: 2px solid var(--ink); margin-right: 4px; }
+  #story .hint { text-align: right; font-size: 13px; margin-top: 14px; }
+  #story .hint::before { content: '▶'; margin-right: 6px; }
+  #story .big { font-size: 56px; font-weight: 900; text-align: center; letter-spacing: 4px; }
+  #story .c-title { padding: 46px 28px 20px; transform: rotate(-1.5deg); }
+  #story .c-title .big { font-size: 72px; }
+  #story .c-title .big::after { content: ''; display: block; height: 16px; margin: -26px 12% 0; background: var(--acc); position: relative; z-index: -1; }
+  #story .c-open p { font-size: 24px; margin: 14px 0; border-left: 8px solid var(--acc); padding-left: 12px; }
+  /* 图片位：有 demo/pics/<id>.png 就盖住占位框 */
+  #story .pic { position: relative; width: min(100%, calc(48vh / var(--ui) * 16 / 9)); aspect-ratio: 16 / 9; margin: 0 auto; border: 3px solid var(--ink); background: #f2f2f2 repeating-linear-gradient(-45deg, transparent 0 12px, rgba(0,0,0,.06) 12px 14px); display: flex; align-items: center; justify-content: center; }
+  #story .pic .ph { text-align: center; color: #777; font-size: 15px; } #story .pic small { font-size: 12px; }
+  #story .pic img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+  #story .phone { margin: 12px auto 0; width: 300px; border: 3px solid var(--ink); border-radius: 18px; padding: 10px 14px 14px; background: #fff; box-shadow: 5px 5px 0 var(--ink); }
+  #story .phone .pt { font-size: 13px; color: #555; border-bottom: 1px solid #ccc; padding-bottom: 4px; text-align: center; }
+  #story .phone .pm { margin-top: 10px; display: inline-block; background: #e9e9e9; border-radius: 12px; padding: 8px 12px; font-size: 20px; }
+  /* D7 值机柜台的出发屏（counter 卡）：黑底、等宽数字，我们那班标黄、状态红底白字 */
+  #story .board { margin: 12px auto 0; width: 600px; max-width: 100%; background: var(--ink); color: #f4f1e4; border: 3px solid var(--ink); box-shadow: 6px 6px 0 var(--grey); padding: 8px 12px 10px; box-sizing: border-box; transform: rotate(.6deg); }
+  #story .board .bh { font-size: 17px; font-weight: 900; letter-spacing: 6px; border-bottom: 2px solid #f4f1e4; padding-bottom: 4px; }
+  #story .board table { width: 100%; border-collapse: collapse; margin-top: 4px; }
+  #story .board th { font-size: 13px; font-weight: 700; text-align: left; color: #b9b6aa; padding: 3px 6px; }
+  #story .board td { font-size: 20px; font-weight: 700; padding: 4px 6px; border-top: 1px dashed #555; font-family: var(--num), var(--cn); letter-spacing: 1px; }
+  #story .board td:nth-child(2), #story .board td:nth-child(4) { font-family: var(--cn); }
+  #story .board tr.me td { color: var(--acc); font-size: 24px; }
+  #story .board tr.me .st { background: var(--red); color: #fff; padding: 1px 8px; border: 2px solid #fff; font-weight: 900; }
+  #story .board .sign { margin: 10px auto 0; width: fit-content; background: var(--paper); color: var(--ink); border: 3px solid var(--red); padding: 2px 14px; font-size: 18px; font-weight: 900; letter-spacing: 3px; transform: rotate(-2deg); }
+  /* D7 订单（misread 卡）：白纸条，起飞时间用红圈圈出来 */
+  #story .slip { margin: 12px auto 0; width: 340px; background: #fff; border: 3px solid var(--ink); box-shadow: 5px 5px 0 var(--ink); padding: 10px 18px 14px; transform: rotate(-1.2deg); }
+  #story .slip .sh { font-size: 14px; color: #555; border-bottom: 2px solid var(--ink); padding-bottom: 4px; letter-spacing: 3px; }
+  #story .slip .sr { font-size: 19px; font-weight: 700; margin-top: 8px; }
+  #story .slip .sr.sm { font-size: 15px; color: #444; }
+  #story .slip .dep span { font-size: 15px; color: #444; margin-right: 12px; }
+  #story .slip .dep b { font-family: var(--num); font-weight: 400; font-size: 40px; letter-spacing: 1px; display: inline-block; padding: 0 14px; border: 4px solid var(--red); border-radius: 50%; transform: rotate(-4deg); }
+  #story .slip .sn { font-size: 13px; color: #666; margin-top: 6px; }
+  #story .c-result .fact { font-size: 19px; text-align: center; margin-top: 16px; }
+  /* 结算卡：三个数据块 + 罚单清单（处罚单据的样子） */
+  #story .c-result .big { font-size: 44px; }
+  #story .c-result .stats { display: flex; justify-content: center; gap: 14px; margin-top: 10px; }
+  #story .c-result .stats span { font-size: 18px; font-weight: 900; border: 3px solid var(--ink); padding: 2px 12px; box-shadow: 4px 4px 0 var(--ink); transform: skewX(-7deg); background: #fff; }
+  #story .c-result .stats span:nth-child(2) { background: var(--acc); }
+  /* D9b：违章当成绩（结算卡、失败卡）：黑底黄字一行 + 分项小字；「比导航预计的快 X 秒」 */
+  #story .score { width: fit-content; margin: 12px auto 0; background: var(--ink); color: var(--acc); border: 3px solid var(--ink); box-shadow: 5px 5px 0 var(--acc); padding: 2px 20px 4px; font-size: 30px; font-weight: 900; letter-spacing: 2px; transform: rotate(-1.2deg); white-space: nowrap; }
+  #story .score-sub { display: flex; flex-wrap: wrap; justify-content: center; gap: 2px 16px; margin-top: 10px; font-size: 15px; font-weight: 700; color: #333; }
+  #story .score-sub span { white-space: nowrap; }
+  #story .c-result .stats { margin-top: 14px; }
+  #story .c-result .nav { font-size: 21px; text-align: center; margin-top: 14px; }
+  #story .c-result .nav + .fact { margin-top: 6px; }
+  #story .c-fail .score { margin-top: 14px; }
+  #story .c-fail .pic { width: min(100%, calc(42vh / var(--ui) * 16 / 9)); }   /* D9b：失败卡多了成绩一行（和「跳过前段」一行），图小一点，720 高放得下 */
+  #story .c-fail .skip { margin-top: 10px; }
+  /* D9b：「T：从转折点开始（跳过前段）：关 / 开」（开到过转折点才有） */
+  #story .skip { width: fit-content; margin: 16px auto 0; font-size: 17px; font-weight: 700; border: 2px solid var(--ink); background: #fff; padding: 2px 12px 3px 6px; box-shadow: 3px 3px 0 var(--ink); white-space: nowrap; }
+  #story .skip b { display: inline-block; background: var(--ink); color: #fff; font: 15px/20px var(--num); padding: 0 6px; margin-right: 8px; letter-spacing: 1px; }
+  #story .skip span { display: inline-block; min-width: 1.4em; text-align: center; background: #ddd; padding: 0 6px; margin-left: 2px; font-weight: 900; }
+  #story .skip.on span { background: var(--acc); }
+  #story .c-title .skip { margin-top: 26px; }
+  /* MP：标题卡最下面一行进多人的链接（和「T：从转折点开始」那一行一个样子） */
+  #story .mplink { display: inline-block; margin-top: 10px; font-size: 15px; font-weight: 900; color: var(--ink); text-decoration: none; border: 2px solid var(--ink); background: #fff; padding: 1px 12px 2px; box-shadow: 3px 3px 0 var(--ink); white-space: nowrap; }
+  #story .mplink:hover { background: var(--acc); }
+  #story .mplink b { display: inline-block; font: 15px/20px var(--num); background: var(--ink); color: #fff; padding: 0 6px; margin-right: 8px; }   /* FIXUI：键帽 */
+  /* F1：标题卡上的选段、结算卡上的「继续：第 N 段」 */
+  #story .menu { margin: 14px auto 0; max-width: 900px; font-size: 15px; font-weight: 700; line-height: 1.9; text-align: center; }
+  #story .menu .lab { margin-right: 6px; }
+  #story .menu .lv { display: inline-block; margin: 0 4px; padding: 0 8px 0 0; border: 2px solid var(--ink); background: #fff; white-space: nowrap; }
+  #story .menu .lv b { display: inline-block; background: var(--ink); color: #fff; font: 14px/20px var(--num); padding: 0 6px; margin-right: 6px; }
+  #story .menu .lv.cur { background: var(--acc); }
+  #story .menu .lv-locked, #story .menu .lv-todo { opacity: 0.45; border-style: dashed; }
+  #story .next { margin-top: 12px; }
+  #story .tk-head { font-size: 17px; font-weight: 900; margin-top: 20px; background: var(--ink); color: #fff; padding: 3px 14px; letter-spacing: 2px; }
+  #story .tickets { margin: 0; padding: 6px 14px 8px 44px; font-size: 19px; line-height: 34px; max-height: calc(40vh / var(--ui)); overflow: hidden; background: #fdfbf2 repeating-linear-gradient(transparent 0 33px, #d9d6c8 33px 34px); background-position: 0 6px; border: 2px solid var(--ink); border-top: 0; font-weight: 700; }
+  #story .tickets li::marker { font-family: var(--num); font-weight: 400; }
+  #story .tickets .none { list-style: none; margin-left: -28px; color: #555; }
+  /* 失败卡：盖一个红章 */
+  #story .c-fail::after { content: '带走'; position: absolute; right: 26px; top: 26px; width: 96px; height: 96px; box-sizing: border-box; border: 5px solid var(--red); border-radius: 50%; color: var(--red); font-size: 30px; font-weight: 900; display: flex; align-items: center; justify-content: center; transform: rotate(-14deg); background: rgba(255,255,255,.6); box-shadow: inset 0 0 0 4px #fff, inset 0 0 0 6px var(--red); }
+
+  #err { position: absolute; left: 8px; top: 120px; max-width: 70%; color: #b00; background: #fff; border: 2px solid #b00; white-space: pre-wrap; display: none; padding: 4px 8px; font-size: 13px; }
+  #bench { position: absolute; left: 8px; bottom: 8px; background: #fff; border: 1px solid #111; padding: 2px 8px; display: none; }
+
+  /* INFRA：载入画面（loader.js 的 loadScreen 填进度；模型和声音都有结果了才收起）。纸底网点 + 墨线框 + 硬投影，和卡片一个路子 */
+  #loading { position: fixed; inset: 0; z-index: 80; display: flex; align-items: center; justify-content: center; background: var(--paper); background-image: var(--dots); background-size: 9px 9px; transition: opacity .3s; }
+  html.menu-on #loading { display: none; }   /* 主菜单（src/menu.js）出着的时候 */
+  #loading.gone { opacity: 0; pointer-events: none; }
+  #loading .ld-box { width: min(520px, 78vw); background: var(--paper); border: 4px solid var(--ink); box-shadow: 8px 8px 0 var(--ink); transform: skewX(-7deg); padding: 18px 26px 20px; }
+  #loading .ld-box > * { transform: skewX(7deg); }
+  #loading .ld-big { font-size: 34px; font-weight: 900; letter-spacing: 6px; }
+  #loading .ld-bar { height: 20px; margin: 12px 0 8px; border: 3px solid var(--ink); background: #fff; }
+  #loading .ld-fill { height: 100%; width: 0; background: var(--acc); border-right: 3px solid var(--ink); box-sizing: border-box; transition: width .15s; }
+  #loading .ld-text { font-size: 15px; font-weight: 700; }
+  #loading .ld-note { font-size: 14px; font-weight: 700; color: var(--red); min-height: 20px; margin-top: 4px; }
+</style>
+<script>
+// INFRA：入口脚本自己没下载下来（网络抖动）时：自动重新载入页面，最多 2 次（间隔递增）；还不行就在载入画面上说一句。main.js 跑起来以后清掉计数
+function naiwaBootFail() {
+  var n = 0; try { n = +sessionStorage.getItem('naiwaBoot') || 0; } catch (e) {}
+  var note = document.querySelector('#loading .ld-note');
+  if (n < 2) { try { sessionStorage.setItem('naiwaBoot', String(n + 1)); sessionStorage.setItem('naiwaStory', '1'); } catch (e) { n = 2; } }
+  if (n < 2) { if (note) note.textContent = '网络不稳，正在重试……'; setTimeout(function () { location.reload(); }, 700 * (n + 1)); }
+  else if (note) note.textContent = '游戏没下载下来（网络不稳）。刷新页面再试一次。';
+}
+</script>
+<script>window.NAIWA_STATIC = true;</script>
+<script type="importmap">
+{ "imports": { "three": "./lib/three/build/three.module.js", "three/addons/": "./lib/three/examples/jsm/" } }
+</script>
+<!-- 规则（原样加载，不改）：全局 CONFIG、Drive、Track -->
+<script>
+// FIXUI：规则脚本和入口模块由这里一个接一个地载入（原来是三个 <script src> 加一个模块标签：规则脚本有一个没下载下来，
+//   后面的脚本照样先跑，报「CONFIG is not defined」，再整页重载）。现在规则脚本没下载下来就地重试（0.4 / 1.2 / 3 秒，和 loader.js 一样），
+//   缺规则时后面的都不跑；重试完还不行，载入画面上说一句。规则都在了、页面也解析完了才插入口模块；
+//   入口模块自己失败还是 naiwaBootFail 整页重载（同一个模块地址浏览器不给重新下载）。
+function naiwaBoot(rules, entry) {
+  var waits = [400, 1200, 3000], i = 0, tries = 0, msg = null;
+  function show() { var n = document.querySelector('#loading .ld-note'); if (n && msg !== null) n.textContent = msg; }
+  function note(t) { msg = t; show(); }
+  document.addEventListener('DOMContentLoaded', show);
+  function go() { var m = document.createElement('script'); m.type = 'module'; m.src = entry; m.onerror = naiwaBootFail; document.body.appendChild(m); }
+  function next() {
+    if (i >= rules.length) { if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', go); else go(); return; }
+    var s = document.createElement('script'); s.src = rules[i];
+    s.onload = function () { i++; if (tries) note(''); tries = 0; next(); };
+    s.onerror = function () {
+      s.remove(); window.__bootRetries = (window.__bootRetries || 0) + 1;
+      if (tries < waits.length) { note('网络不稳，正在重试……'); setTimeout(next, waits[tries++]); }
+      else { window.__bootDead = true; note('游戏没下载下来（网络不稳）。刷新页面再试一次。'); }
+    };
+    document.head.appendChild(s);
+  }
+  next();
+}
+window.naiwaGo = function () { if (window.__went) return; window.__went = true; naiwaBoot(["./rules/config.js", "./rules/logic.js", "./rules/track.js"], "./src/main.js"); };
+// 主菜单（src/menu.js）：不带参数、或只带 menu=a|b|c（和分享软件自己加的参数）时先出菜单，选了剧情模式才载入游戏；
+//   带了别的任何参数、menu=0、或者载入到一半失败自动重载的（naiwaStory），直接进原来的流程。菜单自己没下载下来也直接进
+(function () {
+  var q = new URLSearchParams(location.search), direct = q.get('menu') === '0';
+  q.forEach(function (v, k) { if (!/^(menu|utm_\w+|fbclid|gclid|from|isappinstalled)$/.test(k)) direct = true; });
+  try { if (sessionStorage.getItem('naiwaStory')) direct = true; sessionStorage.removeItem('naiwaStory'); } catch (e) {}
+  if (direct) { window.naiwaGo(); return; }
+  document.documentElement.classList.add('menu-on');
+  document.addEventListener('DOMContentLoaded', function () {
+    var m = document.createElement('script'); m.type = 'module'; m.src = './src/menu.js';
+    // 没下载下来（onerror）或者跑到一半抛错（onload 时 __menu 还没有）：收掉菜单，直接进剧情
+    m.onerror = m.onload = function () {
+      if (window.__menu || !document.documentElement.classList.contains('menu-on')) return;
+      document.documentElement.classList.remove('menu-on');
+      ['menu', 'menu-css'].forEach(function (id) { var e = document.getElementById(id); if (e) e.remove(); });
+      window.naiwaGo();
+    };
+    document.body.appendChild(m);
+  });
+})();
+</script>
+</head>
+<body>
+<canvas id="view"></canvas>
+<canvas id="fx"></canvas>
+<div id="overlay"></div>
+<div id="hud"></div>
+<div id="story"></div>
+<div id="err"></div>
+<div id="bench"></div>
+<!-- D7 奶蛙大笑（laughcut.js 的 LaughCut）：整屏插入镜头，样式由模块自己设（position:fixed、z-index 60、不放时 display:none） -->
+<div id="laugh"></div>
+<!-- INFRA：载入画面（见上面的样式）。main.js 跑起来之前就显示；带测试参数时 main.js 一开始就把它拿掉 -->
+<div id="loading"><div class="ld-box"><div class="ld-big">载入中</div><div class="ld-bar"><div class="ld-fill"></div></div><div class="ld-text">正在准备……</div><div class="ld-note"></div></div></div>
+</body>
+</html>

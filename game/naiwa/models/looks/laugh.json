@@ -1,0 +1,1123 @@
+{
+ "units": "身高 = 1，脚底 y = 0，y 朝上，面朝 +z；骨盆在静止站姿的位置。camera_target 是建议的相机注视点（半身构图）；mouth_centre 是上下唇中点连线的中点，mouth_height 是两点距离（含前后差），mouth_height_rest_y 是静止时的竖直高度；head_tilt_deg 正 = 后仰",
+ "proportions": {
+  "reference": {
+   "第1行第1张（正面略偏）": {
+    "mouth_over_head_width": 0.66,
+    "mouth_height_over_width": 0.84
+   },
+   "第1行第5张": {
+    "mouth_over_head_width": 0.68,
+    "mouth_height_over_width": 1.11
+   },
+   "第2行第4张": {
+    "mouth_over_head_width": 0.63,
+    "mouth_height_over_width": 1.04
+   },
+   "第3行第1张（正面）": {
+    "mouth_over_head_width": 0.66,
+    "mouth_height_over_width": 0.78
+   },
+   "第3行第2张": {
+    "mouth_over_head_width": 0.65,
+    "mouth_height_over_width": 0.82
+   },
+   "第3行第3张": {
+    "mouth_over_head_width": 0.58,
+    "mouth_height_over_width": 0.89
+   }
+  },
+  "reference_mean": {
+   "mouth_over_head_width": 0.64,
+   "mouth_height_over_width": 0.91
+  },
+  "built": {
+   "wide": {
+    "mouth_over_head_width": 0.651,
+    "mouth_height_over_width": 0.894,
+    "mouth_over_eye_outer_width": 0.862,
+    "teeth": {
+     "teeth_upper": 8,
+     "teeth_lower": 8
+    }
+   },
+   "mid": {
+    "mouth_over_head_width": 0.638,
+    "mouth_height_over_width": 0.525,
+    "mouth_over_eye_outer_width": 0.845,
+    "teeth": {
+     "teeth_upper": 8,
+     "teeth_lower": 8
+    }
+   }
+  },
+  "head_width_at_y_0875": 0.2147,
+  "eye_outer_width": 0.1622,
+  "note": "参考值由人眼在放大的缩略图上读出，误差约 ±5%，角度各不相同；成品值量自静止姿势正面"
+ },
+ "looks": {
+  "naiwa_laugh_belly_open_wide": {
+   "file": "naiwa_laugh_belly_open_wide.glb",
+   "character": "naiwa",
+   "description": "奶蛙大笑：站立后仰捧腹，睁眼（原样），嘴全开",
+   "pose": "laugh_belly",
+   "mouth": "laugh_wide",
+   "eyes": "open",
+   "has_line_mouth": false,
+   "has_line_eyes": false,
+   "head_centre": [
+    0.0,
+    0.868,
+    -0.1974
+   ],
+   "camera_target": [
+    0,
+    0.658,
+    0.05
+   ],
+   "props": [],
+   "triangles": 52080,
+   "mouth_centre": [
+    0.0,
+    0.8685,
+    -0.0428
+   ],
+   "mouth_width": 0.1399,
+   "mouth_height": 0.1251,
+   "mouth_height_rest_y": 0.125,
+   "head_tilt_deg": 36.0,
+   "torso_tilt_deg": 16.0,
+   "head_turn_deg": 0.0,
+   "head_roll_deg": 0.0,
+   "cameras": {
+    "bust": {
+     "position": [
+      0.7343,
+      0.5123,
+      0.8913
+     ],
+     "target": [
+      0.0,
+      0.738,
+      -0.1574
+     ],
+     "vfov_deg": 28,
+     "aspect": "16:9",
+     "yaw_deg": 35,
+     "elev_deg": -10,
+     "distance": 1.3
+    },
+    "full": {
+     "position": [
+      1.5336,
+      0.1242,
+      2.2102
+     ],
+     "target": [
+      0.0,
+      0.5,
+      0.02
+     ],
+     "vfov_deg": 28,
+     "aspect": "16:9",
+     "yaw_deg": 35,
+     "elev_deg": -8,
+     "distance": 2.7
+    }
+   }
+  },
+  "naiwa_laugh_belly_open_mid": {
+   "file": "naiwa_laugh_belly_open_mid.glb",
+   "character": "naiwa",
+   "description": "奶蛙大笑：站立后仰捧腹，睁眼（原样），嘴半开",
+   "pose": "laugh_belly",
+   "mouth": "laugh_mid",
+   "eyes": "open",
+   "has_line_mouth": false,
+   "has_line_eyes": false,
+   "head_centre": [
+    0.0,
+    0.868,
+    -0.1974
+   ],
+   "camera_target": [
+    0,
+    0.658,
+    0.05
+   ],
+   "props": [],
+   "triangles": 50256,
+   "mouth_centre": [
+    0.0,
+    0.89,
+    -0.0583
+   ],
+   "mouth_width": 0.1371,
+   "mouth_height": 0.0722,
+   "mouth_height_rest_y": 0.072,
+   "head_tilt_deg": 36.0,
+   "torso_tilt_deg": 16.0,
+   "head_turn_deg": 0.0,
+   "head_roll_deg": 0.0,
+   "cameras": {
+    "bust": {
+     "position": [
+      0.7343,
+      0.5123,
+      0.8913
+     ],
+     "target": [
+      0.0,
+      0.738,
+      -0.1574
+     ],
+     "vfov_deg": 28,
+     "aspect": "16:9",
+     "yaw_deg": 35,
+     "elev_deg": -10,
+     "distance": 1.3
+    },
+    "full": {
+     "position": [
+      1.5336,
+      0.1242,
+      2.2102
+     ],
+     "target": [
+      0.0,
+      0.5,
+      0.02
+     ],
+     "vfov_deg": 28,
+     "aspect": "16:9",
+     "yaw_deg": 35,
+     "elev_deg": -8,
+     "distance": 2.7
+    }
+   }
+  },
+  "naiwa_laugh_belly_squint_wide": {
+   "file": "naiwa_laugh_belly_squint_wide.glb",
+   "character": "naiwa",
+   "description": "奶蛙大笑：站立后仰捧腹，眯成一道弯缝的眼，嘴全开",
+   "pose": "laugh_belly",
+   "mouth": "laugh_wide",
+   "eyes": "squint",
+   "has_line_mouth": false,
+   "has_line_eyes": true,
+   "head_centre": [
+    0.0,
+    0.868,
+    -0.1974
+   ],
+   "camera_target": [
+    0,
+    0.658,
+    0.05
+   ],
+   "props": [],
+   "triangles": 54816,
+   "mouth_centre": [
+    0.0,
+    0.8685,
+    -0.0428
+   ],
+   "mouth_width": 0.1399,
+   "mouth_height": 0.1251,
+   "mouth_height_rest_y": 0.125,
+   "head_tilt_deg": 36.0,
+   "torso_tilt_deg": 16.0,
+   "head_turn_deg": 0.0,
+   "head_roll_deg": 0.0,
+   "cameras": {
+    "bust": {
+     "position": [
+      0.7343,
+      0.5123,
+      0.8913
+     ],
+     "target": [
+      0.0,
+      0.738,
+      -0.1574
+     ],
+     "vfov_deg": 28,
+     "aspect": "16:9",
+     "yaw_deg": 35,
+     "elev_deg": -10,
+     "distance": 1.3
+    },
+    "full": {
+     "position": [
+      1.5336,
+      0.1242,
+      2.2102
+     ],
+     "target": [
+      0.0,
+      0.5,
+      0.02
+     ],
+     "vfov_deg": 28,
+     "aspect": "16:9",
+     "yaw_deg": 35,
+     "elev_deg": -8,
+     "distance": 2.7
+    }
+   }
+  },
+  "naiwa_laugh_belly_squint_mid": {
+   "file": "naiwa_laugh_belly_squint_mid.glb",
+   "character": "naiwa",
+   "description": "奶蛙大笑：站立后仰捧腹，眯成一道弯缝的眼，嘴半开",
+   "pose": "laugh_belly",
+   "mouth": "laugh_mid",
+   "eyes": "squint",
+   "has_line_mouth": false,
+   "has_line_eyes": true,
+   "head_centre": [
+    0.0,
+    0.868,
+    -0.1974
+   ],
+   "camera_target": [
+    0,
+    0.658,
+    0.05
+   ],
+   "props": [],
+   "triangles": 52992,
+   "mouth_centre": [
+    0.0,
+    0.89,
+    -0.0583
+   ],
+   "mouth_width": 0.1371,
+   "mouth_height": 0.0722,
+   "mouth_height_rest_y": 0.072,
+   "head_tilt_deg": 36.0,
+   "torso_tilt_deg": 16.0,
+   "head_turn_deg": 0.0,
+   "head_roll_deg": 0.0,
+   "cameras": {
+    "bust": {
+     "position": [
+      0.7343,
+      0.5123,
+      0.8913
+     ],
+     "target": [
+      0.0,
+      0.738,
+      -0.1574
+     ],
+     "vfov_deg": 28,
+     "aspect": "16:9",
+     "yaw_deg": 35,
+     "elev_deg": -10,
+     "distance": 1.3
+    },
+    "full": {
+     "position": [
+      1.5336,
+      0.1242,
+      2.2102
+     ],
+     "target": [
+      0.0,
+      0.5,
+      0.02
+     ],
+     "vfov_deg": 28,
+     "aspect": "16:9",
+     "yaw_deg": 35,
+     "elev_deg": -8,
+     "distance": 2.7
+    }
+   }
+  },
+  "naiwa_laugh_bend_squint_wide": {
+   "file": "naiwa_laugh_bend_squint_wide.glb",
+   "character": "naiwa",
+   "description": "奶蛙大笑：站立前弯捧腹、歪头，眯成一道弯缝的眼，嘴全开",
+   "pose": "laugh_bend",
+   "mouth": "laugh_wide",
+   "eyes": "squint",
+   "has_line_mouth": false,
+   "has_line_eyes": true,
+   "head_centre": [
+    0.0658,
+    0.8294,
+    0.1733
+   ],
+   "camera_target": [
+    0,
+    0.6194,
+    0.05
+   ],
+   "props": [],
+   "triangles": 54816,
+   "mouth_centre": [
+    0.0727,
+    0.7109,
+    0.2724
+   ],
+   "mouth_width": 0.1399,
+   "mouth_height": 0.1251,
+   "mouth_height_rest_y": 0.125,
+   "head_tilt_deg": -10.64,
+   "torso_tilt_deg": -32.0,
+   "head_turn_deg": 17.61,
+   "head_roll_deg": -14.43,
+   "cameras": {
+    "bust": {
+     "position": [
+      0.7343,
+      0.4736,
+      1.262
+     ],
+     "target": [
+      0.0,
+      0.6994,
+      0.2133
+     ],
+     "vfov_deg": 28,
+     "aspect": "16:9",
+     "yaw_deg": 35,
+     "elev_deg": -10,
+     "distance": 1.3
+    },
+    "full": {
+     "position": [
+      1.5336,
+      0.1242,
+      2.2102
+     ],
+     "target": [
+      0.0,
+      0.5,
+      0.02
+     ],
+     "vfov_deg": 28,
+     "aspect": "16:9",
+     "yaw_deg": 35,
+     "elev_deg": -8,
+     "distance": 2.7
+    }
+   }
+  },
+  "naiwa_laugh_bend_squint_mid": {
+   "file": "naiwa_laugh_bend_squint_mid.glb",
+   "character": "naiwa",
+   "description": "奶蛙大笑：站立前弯捧腹、歪头，眯成一道弯缝的眼，嘴半开",
+   "pose": "laugh_bend",
+   "mouth": "laugh_mid",
+   "eyes": "squint",
+   "has_line_mouth": false,
+   "has_line_eyes": true,
+   "head_centre": [
+    0.0658,
+    0.8294,
+    0.1733
+   ],
+   "camera_target": [
+    0,
+    0.6194,
+    0.05
+   ],
+   "props": [],
+   "triangles": 52992,
+   "mouth_centre": [
+    0.0813,
+    0.7355,
+    0.277
+   ],
+   "mouth_width": 0.1371,
+   "mouth_height": 0.0722,
+   "mouth_height_rest_y": 0.072,
+   "head_tilt_deg": -10.64,
+   "torso_tilt_deg": -32.0,
+   "head_turn_deg": 17.61,
+   "head_roll_deg": -14.43,
+   "cameras": {
+    "bust": {
+     "position": [
+      0.7343,
+      0.4736,
+      1.262
+     ],
+     "target": [
+      0.0,
+      0.6994,
+      0.2133
+     ],
+     "vfov_deg": 28,
+     "aspect": "16:9",
+     "yaw_deg": 35,
+     "elev_deg": -10,
+     "distance": 1.3
+    },
+    "full": {
+     "position": [
+      1.5336,
+      0.1242,
+      2.2102
+     ],
+     "target": [
+      0.0,
+      0.5,
+      0.02
+     ],
+     "vfov_deg": 28,
+     "aspect": "16:9",
+     "yaw_deg": 35,
+     "elev_deg": -8,
+     "distance": 2.7
+    }
+   }
+  },
+  "naiwa_laugh_bend_open_wide": {
+   "file": "naiwa_laugh_bend_open_wide.glb",
+   "character": "naiwa",
+   "description": "奶蛙大笑：站立前弯捧腹、歪头，睁眼（原样），嘴全开",
+   "pose": "laugh_bend",
+   "mouth": "laugh_wide",
+   "eyes": "open",
+   "has_line_mouth": false,
+   "has_line_eyes": false,
+   "head_centre": [
+    0.0658,
+    0.8294,
+    0.1733
+   ],
+   "camera_target": [
+    0,
+    0.6194,
+    0.05
+   ],
+   "props": [],
+   "triangles": 52080,
+   "mouth_centre": [
+    0.0727,
+    0.7109,
+    0.2724
+   ],
+   "mouth_width": 0.1399,
+   "mouth_height": 0.1251,
+   "mouth_height_rest_y": 0.125,
+   "head_tilt_deg": -10.64,
+   "torso_tilt_deg": -32.0,
+   "head_turn_deg": 17.61,
+   "head_roll_deg": -14.43,
+   "cameras": {
+    "bust": {
+     "position": [
+      0.7343,
+      0.4736,
+      1.262
+     ],
+     "target": [
+      0.0,
+      0.6994,
+      0.2133
+     ],
+     "vfov_deg": 28,
+     "aspect": "16:9",
+     "yaw_deg": 35,
+     "elev_deg": -10,
+     "distance": 1.3
+    },
+    "full": {
+     "position": [
+      1.5336,
+      0.1242,
+      2.2102
+     ],
+     "target": [
+      0.0,
+      0.5,
+      0.02
+     ],
+     "vfov_deg": 28,
+     "aspect": "16:9",
+     "yaw_deg": 35,
+     "elev_deg": -8,
+     "distance": 2.7
+    }
+   }
+  },
+  "naiwa_laugh_bend_open_mid": {
+   "file": "naiwa_laugh_bend_open_mid.glb",
+   "character": "naiwa",
+   "description": "奶蛙大笑：站立前弯捧腹、歪头，睁眼（原样），嘴半开",
+   "pose": "laugh_bend",
+   "mouth": "laugh_mid",
+   "eyes": "open",
+   "has_line_mouth": false,
+   "has_line_eyes": false,
+   "head_centre": [
+    0.0658,
+    0.8294,
+    0.1733
+   ],
+   "camera_target": [
+    0,
+    0.6194,
+    0.05
+   ],
+   "props": [],
+   "triangles": 50256,
+   "mouth_centre": [
+    0.0813,
+    0.7355,
+    0.277
+   ],
+   "mouth_width": 0.1371,
+   "mouth_height": 0.0722,
+   "mouth_height_rest_y": 0.072,
+   "head_tilt_deg": -10.64,
+   "torso_tilt_deg": -32.0,
+   "head_turn_deg": 17.61,
+   "head_roll_deg": -14.43,
+   "cameras": {
+    "bust": {
+     "position": [
+      0.7343,
+      0.4736,
+      1.262
+     ],
+     "target": [
+      0.0,
+      0.6994,
+      0.2133
+     ],
+     "vfov_deg": 28,
+     "aspect": "16:9",
+     "yaw_deg": 35,
+     "elev_deg": -10,
+     "distance": 1.3
+    },
+    "full": {
+     "position": [
+      1.5336,
+      0.1242,
+      2.2102
+     ],
+     "target": [
+      0.0,
+      0.5,
+      0.02
+     ],
+     "vfov_deg": 28,
+     "aspect": "16:9",
+     "yaw_deg": 35,
+     "elev_deg": -8,
+     "distance": 2.7
+    }
+   }
+  },
+  "naiwa_laugh_drive_squint_wide": {
+   "file": "naiwa_laugh_drive_squint_wide.glb",
+   "character": "naiwa",
+   "description": "奶蛙大笑：驾驶姿势、后仰，眯成一道弯缝的眼，嘴全开",
+   "pose": "laugh_drive",
+   "mouth": "laugh_wide",
+   "eyes": "squint",
+   "has_line_mouth": false,
+   "has_line_eyes": true,
+   "head_centre": [
+    0.0,
+    0.9024,
+    -0.0757
+   ],
+   "camera_target": [
+    0,
+    0.6924,
+    0.05
+   ],
+   "props": [],
+   "triangles": 54816,
+   "mouth_centre": [
+    0.0,
+    0.8787,
+    0.0771
+   ],
+   "mouth_width": 0.1399,
+   "mouth_height": 0.1251,
+   "mouth_height_rest_y": 0.125,
+   "head_tilt_deg": 27.0,
+   "torso_tilt_deg": -1.0,
+   "head_turn_deg": 0.0,
+   "head_roll_deg": 0.0,
+   "cameras": {
+    "bust": {
+     "position": [
+      0.7343,
+      0.5467,
+      1.0131
+     ],
+     "target": [
+      0.0,
+      0.7724,
+      -0.0357
+     ],
+     "vfov_deg": 28,
+     "aspect": "16:9",
+     "yaw_deg": 35,
+     "elev_deg": -10,
+     "distance": 1.3
+    },
+    "full": {
+     "position": [
+      1.5336,
+      0.1242,
+      2.2102
+     ],
+     "target": [
+      0.0,
+      0.5,
+      0.02
+     ],
+     "vfov_deg": 28,
+     "aspect": "16:9",
+     "yaw_deg": 35,
+     "elev_deg": -8,
+     "distance": 2.7
+    }
+   }
+  },
+  "naiwa_laugh_drive_open_wide": {
+   "file": "naiwa_laugh_drive_open_wide.glb",
+   "character": "naiwa",
+   "description": "奶蛙大笑：驾驶姿势、后仰，睁眼（原样），嘴全开",
+   "pose": "laugh_drive",
+   "mouth": "laugh_wide",
+   "eyes": "open",
+   "has_line_mouth": false,
+   "has_line_eyes": false,
+   "head_centre": [
+    0.0,
+    0.9024,
+    -0.0757
+   ],
+   "camera_target": [
+    0,
+    0.6924,
+    0.05
+   ],
+   "props": [],
+   "triangles": 52080,
+   "mouth_centre": [
+    0.0,
+    0.8787,
+    0.0771
+   ],
+   "mouth_width": 0.1399,
+   "mouth_height": 0.1251,
+   "mouth_height_rest_y": 0.125,
+   "head_tilt_deg": 27.0,
+   "torso_tilt_deg": -1.0,
+   "head_turn_deg": 0.0,
+   "head_roll_deg": 0.0,
+   "cameras": {
+    "bust": {
+     "position": [
+      0.7343,
+      0.5467,
+      1.0131
+     ],
+     "target": [
+      0.0,
+      0.7724,
+      -0.0357
+     ],
+     "vfov_deg": 28,
+     "aspect": "16:9",
+     "yaw_deg": 35,
+     "elev_deg": -10,
+     "distance": 1.3
+    },
+    "full": {
+     "position": [
+      1.5336,
+      0.1242,
+      2.2102
+     ],
+     "target": [
+      0.0,
+      0.5,
+      0.02
+     ],
+     "vfov_deg": 28,
+     "aspect": "16:9",
+     "yaw_deg": 35,
+     "elev_deg": -8,
+     "distance": 2.7
+    }
+   }
+  }
+ },
+ "poses": {
+  "belly": {
+   "joints": {
+    "root": [
+     -4,
+     0,
+     0
+    ],
+    "spine": [
+     -12,
+     0,
+     0
+    ],
+    "head": [
+     -20,
+     0,
+     0
+    ],
+    "thigh_l": [
+     -18,
+     0,
+     6
+    ],
+    "thigh_r": [
+     -18,
+     0,
+     -6
+    ],
+    "shin_l": [
+     36,
+     0,
+     0
+    ],
+    "shin_r": [
+     36,
+     0,
+     0
+    ],
+    "foot_l": [
+     -14,
+     0,
+     -6
+    ],
+    "foot_r": [
+     -14,
+     0,
+     6
+    ],
+    "upper_arm_l": [
+     -61.34,
+     -10.43,
+     -5.63
+    ],
+    "forearm_l": [
+     34.87,
+     -20.25,
+     -38.01
+    ],
+    "hand_l": [
+     -18.49,
+     -4.55,
+     9.88
+    ],
+    "upper_arm_r": [
+     -61.34,
+     10.43,
+     5.63
+    ],
+    "forearm_r": [
+     34.87,
+     20.25,
+     38.01
+    ],
+    "hand_r": [
+     -18.49,
+     4.55,
+     -9.88
+    ]
+   },
+   "translate": {
+    "upper_arm_l": [
+     -0.016,
+     0.018,
+     0.036
+    ],
+    "forearm_l": [
+     0.0054,
+     -0.014,
+     0.0032
+    ],
+    "hand_l": [
+     -0.0003,
+     -0.0105,
+     0.0041
+    ],
+    "upper_arm_r": [
+     0.016,
+     0.018,
+     0.036
+    ],
+    "forearm_r": [
+     -0.0054,
+     -0.014,
+     0.0032
+    ],
+    "hand_r": [
+     0.0003,
+     -0.0105,
+     0.0041
+    ],
+    "root": [
+     0,
+     -0.00989,
+     0
+    ]
+   },
+   "slit": true
+  },
+  "bend": {
+   "joints": {
+    "root": [
+     8,
+     0,
+     0
+    ],
+    "spine": [
+     24,
+     0,
+     0
+    ],
+    "head": [
+     -18,
+     14,
+     -22
+    ],
+    "thigh_l": [
+     -28,
+     0,
+     6
+    ],
+    "thigh_r": [
+     -28,
+     0,
+     -6
+    ],
+    "shin_l": [
+     40,
+     0,
+     0
+    ],
+    "shin_r": [
+     40,
+     0,
+     0
+    ],
+    "foot_l": [
+     -20,
+     0,
+     -6
+    ],
+    "foot_r": [
+     -20,
+     0,
+     6
+    ],
+    "upper_arm_l": [
+     -72.19,
+     -5.92,
+     -9.05
+    ],
+    "forearm_l": [
+     7.22,
+     -47.13,
+     -50.9
+    ],
+    "hand_l": [
+     -1.14,
+     14.68,
+     -0.33
+    ],
+    "upper_arm_r": [
+     -72.19,
+     5.92,
+     9.05
+    ],
+    "forearm_r": [
+     7.22,
+     47.13,
+     50.9
+    ],
+    "hand_r": [
+     -1.14,
+     -14.68,
+     0.33
+    ]
+   },
+   "translate": {
+    "root": [
+     0,
+     -0.0127,
+     -0.03
+    ],
+    "upper_arm_l": [
+     -0.016,
+     0.018,
+     0.036
+    ],
+    "forearm_l": [
+     0.0054,
+     -0.014,
+     0.0032
+    ],
+    "hand_l": [
+     -0.0003,
+     -0.0105,
+     0.0041
+    ],
+    "upper_arm_r": [
+     0.016,
+     0.018,
+     0.036
+    ],
+    "forearm_r": [
+     -0.0054,
+     -0.014,
+     0.0032
+    ],
+    "hand_r": [
+     0.0003,
+     -0.0105,
+     0.0041
+    ]
+   },
+   "slit": true
+  },
+  "drive": {
+   "desc": "开车坐姿：双臂前伸扶方向盘（肚子高度），大腿向前、小腿垂下",
+   "slit": true,
+   "joints": {
+    "spine": [
+     1,
+     0,
+     0
+    ],
+    "thigh_l": [
+     -68,
+     14,
+     0
+    ],
+    "thigh_r": [
+     -68,
+     -14,
+     0
+    ],
+    "shin_l": [
+     68,
+     0,
+     0
+    ],
+    "shin_r": [
+     68,
+     0,
+     0
+    ],
+    "upper_arm_l": [
+     -56.9,
+     -6.15,
+     -0.73
+    ],
+    "forearm_l": [
+     14.48,
+     -13.27,
+     -23.71
+    ],
+    "hand_l": [
+     -36.71,
+     -4.63,
+     16.19
+    ],
+    "upper_arm_r": [
+     -56.9,
+     6.15,
+     0.73
+    ],
+    "forearm_r": [
+     14.48,
+     13.27,
+     23.71
+    ],
+    "hand_r": [
+     -36.71,
+     4.63,
+     -16.19
+    ],
+    "head": [
+     -28,
+     0,
+     0
+    ]
+   },
+   "translate": {
+    "thigh_l": [
+     0.0,
+     0.0,
+     0.02
+    ],
+    "thigh_r": [
+     0.0,
+     0.0,
+     0.02
+    ],
+    "upper_arm_l": [
+     -0.004,
+     -0.004,
+     0.015
+    ],
+    "upper_arm_r": [
+     0.004,
+     -0.004,
+     0.015
+    ],
+    "forearm_l": [
+     0.0044,
+     -0.0112,
+     0.0026
+    ],
+    "hand_l": [
+     -0.0002,
+     -0.0084,
+     0.0033
+    ],
+    "forearm_r": [
+     -0.0044,
+     -0.0112,
+     0.0026
+    ],
+    "hand_r": [
+     0.0002,
+     -0.0084,
+     0.0033
+    ]
+   },
+   "reach": {
+    "hand_l": {
+     "target": [
+      0.14,
+      0.52,
+      0.25
+     ],
+     "reached": [
+      0.1444,
+      0.5232,
+      0.246
+     ],
+     "miss": 0.0067,
+     "palm_off_deg": 40.6,
+     "fingers_off_deg": 31.0,
+     "cost": 3.61
+    },
+    "hand_r": "mirror of hand_l"
+   }
+  }
+ }
+}

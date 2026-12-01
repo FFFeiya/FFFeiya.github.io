@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<!-- MP8：放到博客上以后不让搜索引擎收录；不要网站图标（省一个 404） -->
+<meta name="robots" content="noindex">
+<link rel="icon" href="data:,">
+<title>送机场 · 多人</title>
+<!-- HUD 和画面的样式在 index.html 里，app.js 载入时原样拿过来；这里只放多人自己的（大厅、名次、名字牌、载入画面） -->
+<link rel="stylesheet" href="src/mp/client/mp.css">
+<script>
+// MP8：入口脚本自己没下载下来（网络抖动）时自动重新载入页面，最多 2 次；还不行就在载入画面上说一句（和 index.html 的一样）
+function naiwaBootFail() {
+  var n = 0; try { n = +sessionStorage.getItem('naiwaBoot') || 0; } catch (e) {}
+  var note = document.querySelector('#loading .ld-note');
+  if (n < 2) { try { sessionStorage.setItem('naiwaBoot', String(n + 1)); } catch (e) { n = 2; } }
+  if (n < 2) { if (note) note.textContent = '网络不稳，正在重试……'; setTimeout(function () { location.reload(); }, 700 * (n + 1)); }
+  else if (note) note.textContent = '游戏没下载下来（网络不稳）。刷新页面再试一次。';
+}
+</script>
+<script>window.NAIWA_STATIC = true;</script>
+<script type="importmap">
+{ "imports": { "three": "./lib/three/build/three.module.js", "three/addons/": "./lib/three/examples/jsm/" } }
+</script>
+<!-- 规则（原样加载，不改）：全局 CONFIG、Drive、Track -->
+<script>
+// FIXUI：规则脚本和入口模块由这里一个接一个地载入（原来是三个 <script src> 加一个模块标签：规则脚本有一个没下载下来，
+//   后面的脚本照样先跑，报「CONFIG is not defined」，再整页重载）。现在规则脚本没下载下来就地重试（0.4 / 1.2 / 3 秒，和 loader.js 一样），
+//   缺规则时后面的都不跑；重试完还不行，载入画面上说一句。规则都在了、页面也解析完了才插入口模块；
+//   入口模块自己失败还是 naiwaBootFail 整页重载（同一个模块地址浏览器不给重新下载）。
+function naiwaBoot(rules, entry) {
+  var waits = [400, 1200, 3000], i = 0, tries = 0, msg = null;
+  function show() { var n = document.querySelector('#loading .ld-note'); if (n && msg !== null) n.textContent = msg; }
+  function note(t) { msg = t; show(); }
+  document.addEventListener('DOMContentLoaded', show);
+  function go() { var m = document.createElement('script'); m.type = 'module'; m.src = entry; m.onerror = naiwaBootFail; document.body.appendChild(m); }
+  function next() {
+    if (i >= rules.length) { if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', go); else go(); return; }
+    var s = document.createElement('script'); s.src = rules[i];
+    s.onload = function () { i++; if (tries) note(''); tries = 0; next(); };
+    s.onerror = function () {
+      s.remove(); window.__bootRetries = (window.__bootRetries || 0) + 1;
+      if (tries < waits.length) { note('网络不稳，正在重试……'); setTimeout(next, waits[tries++]); }
+      else { window.__bootDead = true; note('游戏没下载下来（网络不稳）。刷新页面再试一次。'); }
+    };
+    document.head.appendChild(s);
+  }
+  next();
+}
+naiwaBoot(["./rules/config.js", "./rules/logic.js", "./rules/track.js"], "./src/mp/client/app.js");
+</script>
+</head>
+<body class="mp">
+<canvas id="view"></canvas>
+<div id="tags"></div>
+<div id="hud" style="display:none"></div>
+<div id="mphud" style="display:none"></div>
+<div id="taunt" style="display:none"></div>
+<div id="lobby"></div>
+<div id="res"></div>
+<div id="err"></div>
+<!-- MP8：载入画面（loader.js 的 loadScreen 填进度）。app.js 跑起来之前就显示（那时是「正在准备……」） -->
+<div id="loading"><div class="ld-box"><div class="ld-big">载入中</div><div class="ld-bar"><div class="ld-fill"></div></div><div class="ld-text">正在准备……</div><div class="ld-note"></div></div></div>
+</body>
+</html>

@@ -1,0 +1,397 @@
+{
+ "model_settings": {
+  "model": "ACE-Step 1.5 acestep-v15-turbo (DiT only, planner LM not loaded)",
+  "weights_revision": "19671f406d603126926c1b7e2adc169acbcade22",
+  "code_commit": "ca1e85fe9430179831e6bc6be790c332190a3866",
+  "steps": 8,
+  "shift": 3.0,
+  "dtype": "bfloat16",
+  "lyrics": "[Instrumental]",
+  "instrumental": true,
+  "timesignature": "4",
+  "sample_rate_model": 48000,
+  "guidance": "none (turbo)"
+ },
+ "files": {
+  "lounge_1.ogg": {
+   "duration_s": 73.1429,
+   "bpm": 105.0,
+   "loop_start_s": 0.0,
+   "loop_end_s": 73.1429,
+   "loop_samples": 3225600,
+   "bars": 32,
+   "source": "lounge_1_s107",
+   "source_offset_s": 10.412,
+   "loop_similarity": 0.636,
+   "downbeat_margin": 1.39,
+   "window_bpm": [
+    105.0,
+    105.4,
+    104.55,
+    105.5,
+    104.8,
+    104.9,
+    105.5,
+    104.7,
+    105.35
+   ],
+   "glide_voiced": [
+    0.235,
+    0.605
+   ],
+   "raw_clip": 0,
+   "check": {
+    "decoded_samples": 3225600,
+    "expected_samples": 3225600,
+    "lufs": -15.99,
+    "true_peak_db": -1.58,
+    "limiter_db": -0.36,
+    "wrap_step": 0.0072,
+    "step_p999": 0.1791,
+    "hf_5ms_at_wrap_pct": 14.0,
+    "rms_first1s_vs_last1s_db": 1.44,
+    "rms_50ms_jump_db": 8.58
+   },
+   "caption": "Instrumental only, no vocals. Easy listening elevator music, light bossa nova, vibraphone playing a simple cheerful melody, brushed drums, soft upright bass, quiet nylon guitar chords, 1970s in-store background music, polite, unbothered, steady tempo, dry cheap recording",
+   "seed": 107,
+   "key": "C major",
+   "gen_seconds": 3.45
+  },
+  "lounge_2.ogg": {
+   "duration_s": 78.3673,
+   "bpm": 98.0,
+   "loop_start_s": 0.0,
+   "loop_end_s": 78.3673,
+   "loop_samples": 3456000,
+   "bars": 32,
+   "source": "lounge_2_s111",
+   "source_offset_s": 14.619,
+   "loop_similarity": 0.672,
+   "downbeat_margin": 1.131,
+   "window_bpm": [
+    97.95,
+    97.8,
+    98.0,
+    97.85,
+    97.7,
+    97.65,
+    97.9,
+    98.25,
+    97.95
+   ],
+   "glide_voiced": [
+    0.168,
+    0.621
+   ],
+   "raw_clip": 0,
+   "check": {
+    "decoded_samples": 3456000,
+    "expected_samples": 3456000,
+    "lufs": -15.98,
+    "true_peak_db": -1.97,
+    "limiter_db": 0.0,
+    "wrap_step": 0.0026,
+    "step_p999": 0.1502,
+    "hf_5ms_at_wrap_pct": 4.7,
+    "rms_first1s_vs_last1s_db": 1.78,
+    "rms_50ms_jump_db": 0.27
+   },
+   "caption": "Instrumental only, no vocals. Lift music, easy listening, electric piano lead melody, soft electric bass, brushed snare and shaker, warm string pad, late 1970s supermarket background music, sunny, bland, completely relaxed, steady tempo",
+   "seed": 111,
+   "key": "F major",
+   "gen_seconds": 2.04
+  },
+  "lounge_3.ogg": {
+   "duration_s": 68.5656,
+   "bpm": 112.01,
+   "loop_start_s": 0.0,
+   "loop_end_s": 68.5656,
+   "loop_samples": 3023744,
+   "bars": 32,
+   "source": "lounge_3_s111",
+   "source_offset_s": 9.576,
+   "loop_similarity": 0.74,
+   "downbeat_margin": 1.111,
+   "window_bpm": [
+    112.2,
+    112.05,
+    111.95,
+    112.05,
+    112.0,
+    112.0,
+    111.8,
+    111.9,
+    111.8
+   ],
+   "glide_voiced": [
+    0.162,
+    0.71
+   ],
+   "raw_clip": 0,
+   "check": {
+    "decoded_samples": 3023744,
+    "expected_samples": 3023744,
+    "lufs": -15.97,
+    "true_peak_db": -1.59,
+    "limiter_db": 0.0,
+    "wrap_step": 0.005,
+    "step_p999": 0.1227,
+    "hf_5ms_at_wrap_pct": 65.8,
+    "rms_first1s_vs_last1s_db": -3.25,
+    "rms_50ms_jump_db": 10.41
+   },
+   "caption": "Instrumental only, no vocals. Light bossa nova lounge, vibraphone and electric piano trading a catchy polite melody, rim click, brushes, soft upright bass, 1960s cocktail lounge, cheerful, slightly cheap sounding, steady tempo",
+   "seed": 111,
+   "key": "G major",
+   "gen_seconds": 2.07
+  },
+  "busy_1.ogg": {
+   "duration_s": 61.9355,
+   "bpm": 124.0,
+   "loop_start_s": 0.0,
+   "loop_end_s": 61.9355,
+   "loop_samples": 2731355,
+   "bars": 32,
+   "source": "busy_1_s107",
+   "source_offset_s": 8.692,
+   "loop_similarity": 0.791,
+   "downbeat_margin": 1.186,
+   "window_bpm": [
+    123.95,
+    124.25,
+    123.85,
+    124.05,
+    124.15,
+    124.1,
+    124.05,
+    124.0,
+    124.1
+   ],
+   "glide_voiced": [
+    0.245,
+    0.483
+   ],
+   "raw_clip": 0,
+   "check": {
+    "decoded_samples": 2731355,
+    "expected_samples": 2731355,
+    "lufs": -15.99,
+    "true_peak_db": -2.88,
+    "limiter_db": 0.0,
+    "wrap_step": 0.0036,
+    "step_p999": 0.2018,
+    "hf_5ms_at_wrap_pct": 70.3,
+    "rms_first1s_vs_last1s_db": -0.25,
+    "rms_50ms_jump_db": 21.86
+   },
+   "caption": "Instrumental only, no vocals. Brisk easy listening lounge jazz, combo organ lead melody with vibraphone, walking upright bass, brushed swing drums, light guitar comping, 1960s television game show background, polite, perky, steady tempo",
+   "seed": 107,
+   "key": "C major",
+   "gen_seconds": 2.03
+  },
+  "busy_2.ogg": {
+   "duration_s": 65.4545,
+   "bpm": 132.0,
+   "loop_start_s": 0.0,
+   "loop_end_s": 65.4545,
+   "loop_samples": 2886545,
+   "bars": 36,
+   "source": "busy_2_s113",
+   "source_offset_s": 19.592,
+   "loop_similarity": 0.548,
+   "downbeat_margin": 1.209,
+   "window_bpm": [
+    131.95,
+    132.05,
+    132.05,
+    132.05,
+    132.1,
+    131.9,
+    131.95,
+    131.95
+   ],
+   "glide_voiced": [
+    0.187,
+    0.6
+   ],
+   "raw_clip": 0,
+   "check": {
+    "decoded_samples": 2886545,
+    "expected_samples": 2886545,
+    "lufs": -15.98,
+    "true_peak_db": -2.62,
+    "limiter_db": 0.0,
+    "wrap_step": 0.001,
+    "step_p999": 0.1712,
+    "hf_5ms_at_wrap_pct": 22.3,
+    "rms_first1s_vs_last1s_db": 1.21,
+    "rms_50ms_jump_db": 5.07
+   },
+   "caption": "Instrumental only, no vocals. Fast bossa nova lounge, flute lead melody, electric piano, busy walking bass, brushed drums and shaker, small organ chords, 1970s in-store music, cheerful, polite, full arrangement, steady tempo",
+   "seed": 113,
+   "key": "F major",
+   "gen_seconds": 1.83
+  },
+  "piano_1.ogg": {
+   "duration_s": 20.38,
+   "bpm": 66,
+   "bpm_note": "requested, not verified",
+   "loop_start_s": null,
+   "loop_end_s": null,
+   "source": "piano_1_s116",
+   "glide_voiced": [
+    0.213,
+    0.867
+   ],
+   "check": {
+    "decoded_samples": 898758,
+    "expected_samples": 898758,
+    "lufs": -15.93,
+    "true_peak_db": -1.35,
+    "limiter_db": -3.36
+   },
+   "caption": "Instrumental only, no vocals. Solo upright piano, very plain slow quiet phrase, sparse single notes and simple chords, a little wistful but warm, soft felt, no drums, no strings, short piece with a gentle natural ending, silence at the end",
+   "seed": 116,
+   "key": "C major",
+   "gen_seconds": 0.89
+  },
+  "piano_2.ogg": {
+   "duration_s": 22.82,
+   "bpm": 60,
+   "bpm_note": "requested, not verified",
+   "loop_start_s": null,
+   "loop_end_s": null,
+   "source": "piano_2_s110",
+   "glide_voiced": [
+    0.391,
+    0.891
+   ],
+   "check": {
+    "decoded_samples": 1006362,
+    "expected_samples": 1006362,
+    "lufs": -15.96,
+    "true_peak_db": -1.32,
+    "limiter_db": -2.91
+   },
+   "caption": "Instrumental only, no vocals. Solo piano, simple slow melody in the right hand with sparse left hand notes, quiet, plain, calm, slightly nostalgic, undramatic, short piece that comes to rest on a final soft chord and fades into silence",
+   "seed": 110,
+   "key": "F major",
+   "gen_seconds": 0.91
+  },
+  "piano_3.ogg": {
+   "duration_s": 19.06,
+   "bpm": 72,
+   "bpm_note": "requested, not verified",
+   "loop_start_s": null,
+   "loop_end_s": null,
+   "source": "piano_3_s116",
+   "glide_voiced": [
+    0.211,
+    0.787
+   ],
+   "check": {
+    "decoded_samples": 840546,
+    "expected_samples": 840546,
+    "lufs": -15.97,
+    "true_peak_db": -1.28,
+    "limiter_db": -2.5
+   },
+   "caption": "Instrumental only, no vocals. Solo piano, short unhurried phrase, quiet close recording, gentle, modest, thoughtful, few notes, lots of space, resolves on a final held chord that rings out, no other instruments",
+   "seed": 116,
+   "key": "G major",
+   "gen_seconds": 0.9
+  },
+  "ident_1.ogg": {
+   "duration_s": 2.95,
+   "bpm": 120,
+   "bpm_note": "requested, not verified",
+   "loop_start_s": null,
+   "loop_end_s": null,
+   "source": "ident_a_s111",
+   "cut_s": [
+    11.6,
+    14.549999999999999
+   ],
+   "check": {
+    "decoded_samples": 130095,
+    "expected_samples": 130095,
+    "lufs": -15.99,
+    "true_peak_db": -4.73,
+    "limiter_db": 0.0
+   },
+   "caption": "Instrumental only, no vocals. Bright cheesy radio station jingle, short brass stabs and vibraphone run ending in one final chord, orchestral hit, 1970s local radio ident, very short, stops dead then silence",
+   "seed": 111,
+   "key": "C major",
+   "gen_seconds": 0.82
+  },
+  "ident_2.ogg": {
+   "duration_s": 3.47,
+   "bpm": 120,
+   "bpm_note": "requested, not verified",
+   "loop_start_s": null,
+   "loop_end_s": null,
+   "source": "ident_a_s104",
+   "cut_s": [
+    4.04,
+    7.51
+   ],
+   "check": {
+    "decoded_samples": 153027,
+    "expected_samples": 153027,
+    "lufs": -16.01,
+    "true_peak_db": -2.05,
+    "limiter_db": 0.0
+   },
+   "caption": "Instrumental only, no vocals. Bright cheesy radio station jingle, short brass stabs and vibraphone run ending in one final chord, orchestral hit, 1970s local radio ident, very short, stops dead then silence",
+   "seed": 104,
+   "key": "C major",
+   "gen_seconds": 0.84
+  },
+  "ident_3.ogg": {
+   "duration_s": 2.97,
+   "bpm": 128,
+   "bpm_note": "requested, not verified",
+   "loop_start_s": null,
+   "loop_end_s": null,
+   "source": "ident_b_s106",
+   "cut_s": [
+    14.98,
+    17.950000000000003
+   ],
+   "check": {
+    "decoded_samples": 130977,
+    "expected_samples": 130977,
+    "lufs": -15.99,
+    "true_peak_db": -1.5,
+    "limiter_db": 0.0
+   },
+   "caption": "Instrumental only, no vocals. Cheerful radio station ident, electric organ and glockenspiel sting, bouncy short fanfare, final chord with cymbal, 1960s broadcast, stops, silence between stings",
+   "seed": 106,
+   "key": "F major",
+   "gen_seconds": 0.89
+  },
+  "ident_4.ogg": {
+   "duration_s": 3.33,
+   "bpm": 128,
+   "bpm_note": "requested, not verified",
+   "loop_start_s": null,
+   "loop_end_s": null,
+   "source": "ident_b_s107",
+   "cut_s": [
+    6.48,
+    9.81
+   ],
+   "check": {
+    "decoded_samples": 146853,
+    "expected_samples": 146853,
+    "lufs": -15.98,
+    "true_peak_db": -1.43,
+    "limiter_db": -2.44
+   },
+   "caption": "Instrumental only, no vocals. Cheerful radio station ident, electric organ and glockenspiel sting, bouncy short fanfare, final chord with cymbal, 1960s broadcast, stops, silence between stings",
+   "seed": 107,
+   "key": "F major",
+   "gen_seconds": 0.85
+  }
+ }
+}

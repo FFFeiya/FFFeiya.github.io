@@ -1,0 +1,1009 @@
+{
+ "units": "身高 = 1，脚底 y = 0，面朝 +z；scale = 路上的身高（米）",
+ "figures": {
+  "smoker": {
+   "scale": 1.42,
+   "desc": "抽烟的大叔：棉帽（护耳）、藏青棉袄",
+   "nodes": {
+    "smoker__line_mouth_smoker": [
+     "ink",
+     "#111111"
+    ],
+    "smoker__acc_hat_smoker": [
+     "kiosk",
+     "#4f6a4a"
+    ],
+    "smoker__acc_hat_front_smoker": [
+     "dark",
+     "#5a4030"
+    ],
+    "smoker__acc_hat_ear1_smoker": [
+     "dark",
+     "#5a4030"
+    ],
+    "smoker__acc_hat_ear-1_smoker": [
+     "dark",
+     "#5a4030"
+    ],
+    "smoker__acc_coat_smoker": [
+     "kiosk",
+     "#34466b"
+    ],
+    "smoker__acc_coat_edge_smoker": [
+     "dark",
+     "#1d2740"
+    ],
+    "smoker__acc_collar_smoker": [
+     "kiosk",
+     "#34466b"
+    ],
+    "smoker__acc_pocket1_smoker": [
+     "dark",
+     "#1d2740"
+    ],
+    "smoker__acc_pocket-1_smoker": [
+     "dark",
+     "#1d2740"
+    ],
+    "smoker__acc_buttons_smoker": [
+     "ink",
+     "#1c1c20"
+    ],
+    "smoker__prop_cig_smoker": [
+     "belly",
+     "#f7f4ea"
+    ],
+    "smoker__prop_cig_tip_smoker": [
+     "glow",
+     "#ff7a2a"
+    ]
+   },
+   "body": "#c9974f",
+   "tris": 10843
+  },
+  "aunt": {
+   "scale": 1.42,
+   "desc": "嗑瓜子的大婶：红底白点头巾、紫棉袄、一碗瓜子",
+   "nodes": {
+    "aunt__line_mouth_aunt": [
+     "ink",
+     "#111111"
+    ],
+    "aunt__acc_kerchief_aunt": [
+     "kiosk",
+     "#c8384a"
+    ],
+    "aunt__acc_kerchief_dot_aunt": [
+     "belly",
+     "#f6e7c8"
+    ],
+    "aunt__acc_kerchief_knot_aunt": [
+     "kiosk",
+     "#c8384a"
+    ],
+    "aunt__acc_coat_aunt": [
+     "kiosk",
+     "#8a5a94"
+    ],
+    "aunt__acc_quilt0_aunt": [
+     "dark",
+     "#4a2c52"
+    ],
+    "aunt__acc_quilt1_aunt": [
+     "dark",
+     "#4a2c52"
+    ],
+    "aunt__acc_quilt2_aunt": [
+     "dark",
+     "#4a2c52"
+    ],
+    "aunt__acc_quilt3_aunt": [
+     "dark",
+     "#4a2c52"
+    ],
+    "aunt__acc_coat_edge_aunt": [
+     "dark",
+     "#4a2c52"
+    ],
+    "aunt__acc_collar_aunt": [
+     "kiosk",
+     "#8a5a94"
+    ],
+    "aunt__acc_pocket1_aunt": [
+     "dark",
+     "#4a2c52"
+    ],
+    "aunt__acc_pocket-1_aunt": [
+     "dark",
+     "#4a2c52"
+    ],
+    "aunt__acc_buttons_aunt": [
+     "ink",
+     "#1c1c20"
+    ],
+    "aunt__prop_bowl_aunt": [
+     "belly",
+     "#f1efe6"
+    ],
+    "aunt__prop_seeds_aunt": [
+     "dark",
+     "#3a3230"
+    ]
+   },
+   "body": "#e6c46a",
+   "tris": 12739
+  },
+  "auntwave": {
+   "scale": 1.42,
+   "desc": "嗑瓜子的大婶：红底白点头巾、紫棉袄、一碗瓜子",
+   "nodes": {
+    "auntwave__line_mouth_auntwave": [
+     "ink",
+     "#111111"
+    ],
+    "auntwave__acc_kerchief_auntwave": [
+     "kiosk",
+     "#c8384a"
+    ],
+    "auntwave__acc_kerchief_dot_auntwave": [
+     "belly",
+     "#f6e7c8"
+    ],
+    "auntwave__acc_kerchief_knot_auntwave": [
+     "kiosk",
+     "#c8384a"
+    ],
+    "auntwave__acc_coat_auntwave": [
+     "kiosk",
+     "#8a5a94"
+    ],
+    "auntwave__acc_quilt0_auntwave": [
+     "dark",
+     "#4a2c52"
+    ],
+    "auntwave__acc_quilt1_auntwave": [
+     "dark",
+     "#4a2c52"
+    ],
+    "auntwave__acc_quilt2_auntwave": [
+     "dark",
+     "#4a2c52"
+    ],
+    "auntwave__acc_quilt3_auntwave": [
+     "dark",
+     "#4a2c52"
+    ],
+    "auntwave__acc_coat_edge_auntwave": [
+     "dark",
+     "#4a2c52"
+    ],
+    "auntwave__acc_collar_auntwave": [
+     "kiosk",
+     "#8a5a94"
+    ],
+    "auntwave__acc_pocket1_auntwave": [
+     "dark",
+     "#4a2c52"
+    ],
+    "auntwave__acc_pocket-1_auntwave": [
+     "dark",
+     "#4a2c52"
+    ],
+    "auntwave__acc_buttons_auntwave": [
+     "ink",
+     "#1c1c20"
+    ]
+   },
+   "body": "#e6c46a",
+   "tris": 12249
+  },
+  "granny": {
+   "scale": 1.25,
+   "desc": "老奶奶：灰白发髻、深色长棉袄、红围巾、拐杖",
+   "nodes": {
+    "granny__line_mouth_granny": [
+     "ink",
+     "#111111"
+    ],
+    "granny__acc_hair_granny": [
+     "belly",
+     "#c9c6c0"
+    ],
+    "granny__acc_bun_granny": [
+     "belly",
+     "#c9c6c0"
+    ],
+    "granny__acc_coat_granny": [
+     "kiosk",
+     "#5a4a52"
+    ],
+    "granny__acc_coat_edge_granny": [
+     "dark",
+     "#30262c"
+    ],
+    "granny__acc_collar_granny": [
+     "kiosk",
+     "#5a4a52"
+    ],
+    "granny__acc_pocket1_granny": [
+     "dark",
+     "#30262c"
+    ],
+    "granny__acc_pocket-1_granny": [
+     "dark",
+     "#30262c"
+    ],
+    "granny__acc_buttons_granny": [
+     "ink",
+     "#1c1c20"
+    ],
+    "granny__acc_scarf_granny": [
+     "kiosk",
+     "#b0564a"
+    ],
+    "granny__acc_scarf_end_granny": [
+     "kiosk",
+     "#b0564a"
+    ],
+    "granny__acc_scarf_mark_granny": [
+     "belly",
+     "#f1e3c0"
+    ],
+    "granny__prop_stick_granny": [
+     "dark",
+     "#6e4a2c"
+    ]
+   },
+   "body": "#d9bd8c",
+   "tris": 11457
+  },
+  "kidA": {
+   "scale": 0.95,
+   "desc": "放鞭炮的小孩：虎头帽、红棉袄、一根香",
+   "nodes": {
+    "kidA__line_mouth_kidA": [
+     "ink",
+     "#111111"
+    ],
+    "kidA__acc_tiger_kidA": [
+     "kiosk",
+     "#e8822a"
+    ],
+    "kidA__acc_tiger_ear1_kidA": [
+     "kiosk",
+     "#e8822a"
+    ],
+    "kidA__acc_tiger_in1_kidA": [
+     "belly",
+     "#f7ead0"
+    ],
+    "kidA__acc_tiger_ear-1_kidA": [
+     "kiosk",
+     "#e8822a"
+    ],
+    "kidA__acc_tiger_in-1_kidA": [
+     "belly",
+     "#f7ead0"
+    ],
+    "kidA__acc_tiger_stripe_kidA": [
+     "ink",
+     "#1c1c20"
+    ],
+    "kidA__acc_coat_kidA": [
+     "kiosk",
+     "#d2463e"
+    ],
+    "kidA__acc_quilt0_kidA": [
+     "dark",
+     "#8a1f1c"
+    ],
+    "kidA__acc_quilt1_kidA": [
+     "dark",
+     "#8a1f1c"
+    ],
+    "kidA__acc_quilt2_kidA": [
+     "dark",
+     "#8a1f1c"
+    ],
+    "kidA__acc_coat_edge_kidA": [
+     "dark",
+     "#8a1f1c"
+    ],
+    "kidA__acc_collar_kidA": [
+     "kiosk",
+     "#d2463e"
+    ],
+    "kidA__acc_pocket1_kidA": [
+     "dark",
+     "#8a1f1c"
+    ],
+    "kidA__acc_pocket-1_kidA": [
+     "dark",
+     "#8a1f1c"
+    ],
+    "kidA__acc_buttons_kidA": [
+     "ink",
+     "#1c1c20"
+    ],
+    "kidA__prop_stickf_kidA": [
+     "dark",
+     "#8a3a2c"
+    ],
+    "kidA__prop_spark_kidA": [
+     "glow",
+     "#ffcc40"
+    ]
+   },
+   "body": "#f0cf4a",
+   "tris": 13108
+  },
+  "kidB": {
+   "scale": 0.9,
+   "desc": "捂耳朵的小孩：绿毛线帽、蓝棉袄、红围巾",
+   "nodes": {
+    "kidB__line_mouth_kidB": [
+     "ink",
+     "#111111"
+    ],
+    "kidB__acc_beanie_kidB": [
+     "kiosk",
+     "#3f8a6a"
+    ],
+    "kidB__acc_beanie_rim_kidB": [
+     "belly",
+     "#f1e3c0"
+    ],
+    "kidB__acc_beanie_pom_kidB": [
+     "belly",
+     "#f1e3c0"
+    ],
+    "kidB__acc_coat_kidB": [
+     "kiosk",
+     "#3f6ea8"
+    ],
+    "kidB__acc_quilt0_kidB": [
+     "dark",
+     "#1f3a60"
+    ],
+    "kidB__acc_quilt1_kidB": [
+     "dark",
+     "#1f3a60"
+    ],
+    "kidB__acc_quilt2_kidB": [
+     "dark",
+     "#1f3a60"
+    ],
+    "kidB__acc_coat_edge_kidB": [
+     "dark",
+     "#1f3a60"
+    ],
+    "kidB__acc_collar_kidB": [
+     "kiosk",
+     "#3f6ea8"
+    ],
+    "kidB__acc_pocket1_kidB": [
+     "dark",
+     "#1f3a60"
+    ],
+    "kidB__acc_pocket-1_kidB": [
+     "dark",
+     "#1f3a60"
+    ],
+    "kidB__acc_buttons_kidB": [
+     "ink",
+     "#1c1c20"
+    ],
+    "kidB__acc_scarf_kidB": [
+     "kiosk",
+     "#d2463e"
+    ],
+    "kidB__acc_scarf_end_kidB": [
+     "kiosk",
+     "#d2463e"
+    ],
+    "kidB__acc_scarf_mark_kidB": [
+     "belly",
+     "#f1e3c0"
+    ]
+   },
+   "body": "#e8d27a",
+   "tris": 12797
+  },
+  "uncle": {
+   "scale": 1.5,
+   "desc": "看热闹的大叔：褐毛线帽、卡其棉袄，背着手",
+   "nodes": {
+    "uncle__line_mouth_uncle": [
+     "ink",
+     "#111111"
+    ],
+    "uncle__acc_beanie_uncle": [
+     "kiosk",
+     "#6a4a3a"
+    ],
+    "uncle__acc_beanie_rim_uncle": [
+     "belly",
+     "#8a6a50"
+    ],
+    "uncle__acc_beanie_pom_uncle": [
+     "belly",
+     "#8a6a50"
+    ],
+    "uncle__acc_coat_uncle": [
+     "kiosk",
+     "#7a6a4a"
+    ],
+    "uncle__acc_quilt0_uncle": [
+     "dark",
+     "#463a26"
+    ],
+    "uncle__acc_quilt1_uncle": [
+     "dark",
+     "#463a26"
+    ],
+    "uncle__acc_quilt2_uncle": [
+     "dark",
+     "#463a26"
+    ],
+    "uncle__acc_coat_edge_uncle": [
+     "dark",
+     "#463a26"
+    ],
+    "uncle__acc_collar_uncle": [
+     "kiosk",
+     "#7a6a4a"
+    ],
+    "uncle__acc_pocket1_uncle": [
+     "dark",
+     "#463a26"
+    ],
+    "uncle__acc_pocket-1_uncle": [
+     "dark",
+     "#463a26"
+    ],
+    "uncle__acc_buttons_uncle": [
+     "ink",
+     "#1c1c20"
+    ]
+   },
+   "body": "#cfa05a",
+   "tris": 11529
+  },
+  "unclecr": {
+   "scale": 1.45,
+   "desc": "看热闹的大叔：褐毛线帽、卡其棉袄，背着手",
+   "nodes": {
+    "unclecr__line_mouth_unclecr": [
+     "ink",
+     "#111111"
+    ],
+    "unclecr__acc_beanie_unclecr": [
+     "kiosk",
+     "#6a4a3a"
+    ],
+    "unclecr__acc_beanie_rim_unclecr": [
+     "belly",
+     "#8a6a50"
+    ],
+    "unclecr__acc_beanie_pom_unclecr": [
+     "belly",
+     "#8a6a50"
+    ],
+    "unclecr__acc_coat_unclecr": [
+     "kiosk",
+     "#7a6a4a"
+    ],
+    "unclecr__acc_quilt0_unclecr": [
+     "dark",
+     "#463a26"
+    ],
+    "unclecr__acc_quilt1_unclecr": [
+     "dark",
+     "#463a26"
+    ],
+    "unclecr__acc_quilt2_unclecr": [
+     "dark",
+     "#463a26"
+    ],
+    "unclecr__acc_coat_edge_unclecr": [
+     "dark",
+     "#463a26"
+    ],
+    "unclecr__acc_collar_unclecr": [
+     "kiosk",
+     "#7a6a4a"
+    ],
+    "unclecr__acc_pocket1_unclecr": [
+     "dark",
+     "#463a26"
+    ],
+    "unclecr__acc_pocket-1_unclecr": [
+     "dark",
+     "#463a26"
+    ],
+    "unclecr__acc_buttons_unclecr": [
+     "ink",
+     "#1c1c20"
+    ],
+    "unclecr__prop_cracker_unclecr": [
+     "kiosk",
+     "#d8322a"
+    ],
+    "unclecr__prop_cracker_fuse_unclecr": [
+     "ink",
+     "#1c1c20"
+    ]
+   },
+   "body": "#cfa05a",
+   "tris": 11974
+  },
+  "shop": {
+   "scale": 1.42,
+   "desc": "小卖部老板：红毛线帽、青灰棉袄、红围裙，招手",
+   "nodes": {
+    "shop__line_mouth_shop": [
+     "ink",
+     "#111111"
+    ],
+    "shop__acc_beanie_shop": [
+     "kiosk",
+     "#b0343a"
+    ],
+    "shop__acc_beanie_rim_shop": [
+     "belly",
+     "#f1e3c0"
+    ],
+    "shop__acc_beanie_pom_shop": [
+     "belly",
+     "#f1e3c0"
+    ],
+    "shop__acc_coat_shop": [
+     "kiosk",
+     "#4f7a86"
+    ],
+    "shop__acc_coat_edge_shop": [
+     "dark",
+     "#27424a"
+    ],
+    "shop__acc_collar_shop": [
+     "kiosk",
+     "#4f7a86"
+    ],
+    "shop__acc_pocket1_shop": [
+     "dark",
+     "#27424a"
+    ],
+    "shop__acc_pocket-1_shop": [
+     "dark",
+     "#27424a"
+    ],
+    "shop__acc_buttons_shop": [
+     "ink",
+     "#1c1c20"
+    ],
+    "shop__acc_apron_shop": [
+     "kiosk",
+     "#d2463e"
+    ],
+    "shop__acc_apron_pocket_shop": [
+     "belly",
+     "#f6e7c8"
+    ],
+    "shop__acc_apron_hem_shop": [
+     "belly",
+     "#f6e7c8"
+    ],
+    "shop__acc_apron_strap1_shop": [
+     "kiosk",
+     "#d2463e"
+    ],
+    "shop__acc_apron_strap-1_shop": [
+     "kiosk",
+     "#d2463e"
+    ],
+    "shop__acc_apron_belt_shop": [
+     "kiosk",
+     "#d2463e"
+    ]
+   },
+   "body": "#dcb45c",
+   "tris": 12593
+  },
+  "herder": {
+   "scale": 1.42,
+   "desc": "放鹅的人：草帽、军绿棉袄、毛巾、一根系红布条的竹竿",
+   "nodes": {
+    "herder__line_mouth_herder": [
+     "ink",
+     "#111111"
+    ],
+    "herder__acc_straw_herder": [
+     "kiosk",
+     "#e0c684"
+    ],
+    "herder__acc_straw_band_herder": [
+     "dark",
+     "#8a3a2c"
+    ],
+    "herder__line_straw_herder": [
+     "ink",
+     "#111111"
+    ],
+    "herder__acc_coat_herder": [
+     "kiosk",
+     "#6f7a52"
+    ],
+    "herder__acc_coat_edge_herder": [
+     "dark",
+     "#3a4028"
+    ],
+    "herder__acc_collar_herder": [
+     "kiosk",
+     "#6f7a52"
+    ],
+    "herder__acc_pocket1_herder": [
+     "dark",
+     "#3a4028"
+    ],
+    "herder__acc_pocket-1_herder": [
+     "dark",
+     "#3a4028"
+    ],
+    "herder__acc_buttons_herder": [
+     "ink",
+     "#1c1c20"
+    ],
+    "herder__acc_towel_herder": [
+     "belly",
+     "#f1efe6"
+    ],
+    "herder__acc_towel_end0_herder": [
+     "belly",
+     "#f1efe6"
+    ],
+    "herder__acc_towel_mark0_herder": [
+     "dark",
+     "#b8402f"
+    ],
+    "herder__acc_towel_end1_herder": [
+     "belly",
+     "#f1efe6"
+    ],
+    "herder__acc_towel_mark1_herder": [
+     "dark",
+     "#b8402f"
+    ],
+    "herder__prop_pole_herder": [
+     "kiosk",
+     "#c9b06a"
+    ],
+    "herder__prop_pole_flag_herder": [
+     "kiosk",
+     "#d8322a"
+    ]
+   },
+   "body": "#b98a4c",
+   "tris": 13855
+  },
+  "guard": {
+   "scale": 1.5,
+   "desc": "看栏杆的：棉帽、军大衣（毛领）、手电",
+   "nodes": {
+    "guard__line_mouth_guard": [
+     "ink",
+     "#111111"
+    ],
+    "guard__acc_hat_guard": [
+     "kiosk",
+     "#4a5a3a"
+    ],
+    "guard__acc_hat_front_guard": [
+     "dark",
+     "#6a5238"
+    ],
+    "guard__acc_hat_ear1_guard": [
+     "dark",
+     "#6a5238"
+    ],
+    "guard__acc_hat_ear-1_guard": [
+     "dark",
+     "#6a5238"
+    ],
+    "guard__acc_coat_guard": [
+     "kiosk",
+     "#56683f"
+    ],
+    "guard__acc_coat_edge_guard": [
+     "dark",
+     "#2c381f"
+    ],
+    "guard__acc_collar_guard": [
+     "belly",
+     "#6a5238"
+    ],
+    "guard__acc_pocket1_guard": [
+     "dark",
+     "#2c381f"
+    ],
+    "guard__acc_pocket-1_guard": [
+     "dark",
+     "#2c381f"
+    ],
+    "guard__acc_buttons_guard": [
+     "ink",
+     "#1c1c20"
+    ],
+    "guard__prop_torch_guard": [
+     "dark",
+     "#22252c"
+    ],
+    "guard__prop_torch_ring_guard": [
+     "belly",
+     "#c9ced6"
+    ],
+    "guard__prop_torch_lens_guard": [
+     "glow",
+     "#fff3c4"
+    ]
+   },
+   "body": "#d2a04a",
+   "tris": 10891
+  },
+  "mama8": {
+   "scale": 1.4,
+   "desc": "路通他妈：小卷发、蓝棉袄、红围裙（米色口袋），右手举着汤勺",
+   "nodes": {
+    "mama8__line_mouth_mama8": [
+     "ink",
+     "#111111"
+    ],
+    "mama8__acc_perm_mama8": [
+     "dark",
+     "#3a2a26"
+    ],
+    "mama8__acc_coat_mama8": [
+     "kiosk",
+     "#4f6fa0"
+    ],
+    "mama8__acc_quilt0_mama8": [
+     "dark",
+     "#26365a"
+    ],
+    "mama8__acc_quilt1_mama8": [
+     "dark",
+     "#26365a"
+    ],
+    "mama8__acc_quilt2_mama8": [
+     "dark",
+     "#26365a"
+    ],
+    "mama8__acc_quilt3_mama8": [
+     "dark",
+     "#26365a"
+    ],
+    "mama8__acc_coat_edge_mama8": [
+     "dark",
+     "#26365a"
+    ],
+    "mama8__acc_collar_mama8": [
+     "kiosk",
+     "#4f6fa0"
+    ],
+    "mama8__acc_pocket1_mama8": [
+     "dark",
+     "#26365a"
+    ],
+    "mama8__acc_pocket-1_mama8": [
+     "dark",
+     "#26365a"
+    ],
+    "mama8__acc_buttons_mama8": [
+     "ink",
+     "#1c1c20"
+    ],
+    "mama8__acc_apron_mama8": [
+     "kiosk",
+     "#d2463e"
+    ],
+    "mama8__acc_apron_pocket_mama8": [
+     "belly",
+     "#f6e7c8"
+    ],
+    "mama8__acc_apron_hem_mama8": [
+     "belly",
+     "#f6e7c8"
+    ],
+    "mama8__acc_apron_strap1_mama8": [
+     "kiosk",
+     "#d2463e"
+    ],
+    "mama8__acc_apron_strap-1_mama8": [
+     "kiosk",
+     "#d2463e"
+    ],
+    "mama8__acc_apron_belt_mama8": [
+     "kiosk",
+     "#d2463e"
+    ],
+    "mama8__prop_ladle_mama8": [
+     "dark",
+     "#6e4a2c"
+    ],
+    "mama8__prop_ladle_cup_mama8": [
+     "belly",
+     "#cfd6da"
+    ]
+   },
+   "body": "#dcd889",
+   "tris": 14454
+  },
+  "dogsit": {
+   "scale": 1.25,
+   "desc": "黄狗：立耳、红项圈",
+   "nodes": {
+    "dogsit__body_dog": [
+     "kiosk",
+     "#c98b4a"
+    ],
+    "dogsit__legs_dog": [
+     "kiosk",
+     "#c98b4a"
+    ],
+    "dogsit__paws_dog": [
+     "belly",
+     "#f3e3c4"
+    ],
+    "dogsit__tail_dog": [
+     "belly",
+     "#f3e3c4"
+    ],
+    "dogsit__head_dog": [
+     "kiosk",
+     "#c98b4a"
+    ],
+    "dogsit__muzzle_dog": [
+     "belly",
+     "#f3e3c4"
+    ],
+    "dogsit__ears_dog": [
+     "dark",
+     "#5a3a20"
+    ],
+    "dogsit__nose_dog": [
+     "ink",
+     "#111111"
+    ],
+    "dogsit__iris1_dog": [
+     "iris",
+     "#60aa5c"
+    ],
+    "dogsit__pupil1_dog": [
+     "ink",
+     "#111111"
+    ],
+    "dogsit__iris-1_dog": [
+     "iris",
+     "#60aa5c"
+    ],
+    "dogsit__pupil-1_dog": [
+     "ink",
+     "#111111"
+    ],
+    "dogsit__line_mouth_dog": [
+     "ink",
+     "#111111"
+    ],
+    "dogsit__collar_dog": [
+     "kiosk",
+     "#d8322a"
+    ]
+   },
+   "body": null,
+   "tris": 4464
+  },
+  "dog": {
+   "scale": 1.25,
+   "desc": "黄狗：立耳、红项圈",
+   "nodes": {
+    "dog__body_dog": [
+     "kiosk",
+     "#c98b4a"
+    ],
+    "dog__legs_dog": [
+     "kiosk",
+     "#c98b4a"
+    ],
+    "dog__paws_dog": [
+     "belly",
+     "#f3e3c4"
+    ],
+    "dog__tail_dog": [
+     "belly",
+     "#f3e3c4"
+    ],
+    "dog__head_dog": [
+     "kiosk",
+     "#c98b4a"
+    ],
+    "dog__muzzle_dog": [
+     "belly",
+     "#f3e3c4"
+    ],
+    "dog__ears_dog": [
+     "dark",
+     "#5a3a20"
+    ],
+    "dog__nose_dog": [
+     "ink",
+     "#111111"
+    ],
+    "dog__iris1_dog": [
+     "iris",
+     "#60aa5c"
+    ],
+    "dog__pupil1_dog": [
+     "ink",
+     "#111111"
+    ],
+    "dog__iris-1_dog": [
+     "iris",
+     "#60aa5c"
+    ],
+    "dog__pupil-1_dog": [
+     "ink",
+     "#111111"
+    ],
+    "dog__line_mouth_dog": [
+     "ink",
+     "#111111"
+    ],
+    "dog__collar_dog": [
+     "kiosk",
+     "#d8322a"
+    ]
+   },
+   "body": null,
+   "tris": 4560
+  },
+  "goose": {
+   "scale": 1.55,
+   "desc": "鹅（art/story_t 的那只，减面）",
+   "nodes": {
+    "goose__goose_body_goose": [
+     "belly",
+     "#f7f5ec"
+    ],
+    "goose__goose_wing1_goose": [
+     "belly",
+     "#e6e2d4"
+    ],
+    "goose__goose_eye1_goose": [
+     "ink",
+     "#111111"
+    ],
+    "goose__goose_wing-1_goose": [
+     "belly",
+     "#e6e2d4"
+    ],
+    "goose__goose_eye-1_goose": [
+     "ink",
+     "#111111"
+    ],
+    "goose__goose_beak_goose": [
+     "kiosk",
+     "#ee8a2a"
+    ],
+    "goose__goose_knob_goose": [
+     "kiosk",
+     "#ee8a2a"
+    ],
+    "goose__goose_legs_goose": [
+     "kiosk",
+     "#ee8a2a"
+    ]
+   },
+   "body": null,
+   "tris": 2411
+  }
+ }
+}

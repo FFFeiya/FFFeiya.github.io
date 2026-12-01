@@ -1,0 +1,4676 @@
+{
+ "units": "身高 = 1，脚底 y = 0，面朝 +z；nodes：节点名 → [分区, 颜色, 自发光, 背光处保持本色]，bodies：身体节点 → 身体色（顶点色的分区同 looks.json）",
+ "looks": {
+  "laofei_stand": {
+   "file": "laofei_stand.glb",
+   "character": "laofei",
+   "description": "交警老费：大盖帽（银边、黄帽徽、黑帽檐）、荧光黄绿反光背心（两横两竖银条）；身体颜色偏深橙",
+   "pose": "stand",
+   "pose_desc": "站着，两臂自然下垂",
+   "props": [],
+   "nodes": {
+    "line_mouth_laofei": [
+     "ink",
+     "#111111",
+     0,
+     0
+    ],
+    "acc_cap_band_laofei": [
+     "dark",
+     "#1a2342",
+     0,
+     0.6
+    ],
+    "acc_cap_crown_laofei": [
+     "kiosk",
+     "#26335c",
+     0,
+     0.8
+    ],
+    "acc_cap_trim_laofei": [
+     "belly",
+     "#e9edf2",
+     0,
+     0.8
+    ],
+    "acc_cap_visor_laofei": [
+     "ink",
+     "#14161c",
+     0,
+     0
+    ],
+    "acc_cap_badge_laofei": [
+     "belly",
+     "#f2d25a",
+     0,
+     1
+    ],
+    "acc_vest_laofei": [
+     "belly",
+     "#c3e83c",
+     0,
+     0.5
+    ],
+    "acc_vest_stripe0_laofei": [
+     "belly",
+     "#e9edf2",
+     0,
+     0.6
+    ],
+    "acc_vest_stripe1_laofei": [
+     "belly",
+     "#e9edf2",
+     0,
+     0.6
+    ],
+    "acc_vest_strap0_laofei": [
+     "belly",
+     "#e9edf2",
+     0,
+     0.6
+    ],
+    "acc_vest_strap1_laofei": [
+     "belly",
+     "#e9edf2",
+     0,
+     0.6
+    ]
+   },
+   "bodies": {
+    "body_laofei": "#d99a3a"
+   }
+  },
+  "laofei_torch": {
+   "file": "laofei_torch.glb",
+   "character": "laofei",
+   "description": "交警老费：大盖帽（银边、黄帽徽、黑帽檐）、荧光黄绿反光背心（两横两竖银条）；身体颜色偏深橙",
+   "pose": "torch",
+   "pose_desc": "右手平举向前（拿手电）",
+   "props": [
+    "torch"
+   ],
+   "nodes": {
+    "line_mouth_laofei": [
+     "ink",
+     "#111111",
+     0,
+     0
+    ],
+    "acc_cap_band_laofei": [
+     "dark",
+     "#1a2342",
+     0,
+     0.6
+    ],
+    "acc_cap_crown_laofei": [
+     "kiosk",
+     "#26335c",
+     0,
+     0.8
+    ],
+    "acc_cap_trim_laofei": [
+     "belly",
+     "#e9edf2",
+     0,
+     0.8
+    ],
+    "acc_cap_visor_laofei": [
+     "ink",
+     "#14161c",
+     0,
+     0
+    ],
+    "acc_cap_badge_laofei": [
+     "belly",
+     "#f2d25a",
+     0,
+     1
+    ],
+    "acc_vest_laofei": [
+     "belly",
+     "#c3e83c",
+     0,
+     0.5
+    ],
+    "acc_vest_stripe0_laofei": [
+     "belly",
+     "#e9edf2",
+     0,
+     0.6
+    ],
+    "acc_vest_stripe1_laofei": [
+     "belly",
+     "#e9edf2",
+     0,
+     0.6
+    ],
+    "acc_vest_strap0_laofei": [
+     "belly",
+     "#e9edf2",
+     0,
+     0.6
+    ],
+    "acc_vest_strap1_laofei": [
+     "belly",
+     "#e9edf2",
+     0,
+     0.6
+    ],
+    "prop_torch_laofei": [
+     "dark",
+     "#22252c",
+     0,
+     0
+    ],
+    "prop_torch_ring_laofei": [
+     "belly",
+     "#c9ced6",
+     0,
+     0
+    ],
+    "prop_torch_lens_laofei": [
+     "glow",
+     "#fff3c4",
+     1,
+     0
+    ]
+   },
+   "bodies": {
+    "body_laofei": "#d99a3a"
+   }
+  },
+  "laofei_ticket": {
+   "file": "laofei_ticket.glb",
+   "character": "laofei",
+   "description": "交警老费：大盖帽（银边、黄帽徽、黑帽檐）、荧光黄绿反光背心（两横两竖银条）；身体颜色偏深橙",
+   "pose": "ticket",
+   "pose_desc": "左手端着本子，右手拿笔，低头看",
+   "props": [
+    "ticket"
+   ],
+   "nodes": {
+    "line_mouth_laofei": [
+     "ink",
+     "#111111",
+     0,
+     0
+    ],
+    "acc_cap_band_laofei": [
+     "dark",
+     "#1a2342",
+     0,
+     0.6
+    ],
+    "acc_cap_crown_laofei": [
+     "kiosk",
+     "#26335c",
+     0,
+     0.8
+    ],
+    "acc_cap_trim_laofei": [
+     "belly",
+     "#e9edf2",
+     0,
+     0.8
+    ],
+    "acc_cap_visor_laofei": [
+     "ink",
+     "#14161c",
+     0,
+     0
+    ],
+    "acc_cap_badge_laofei": [
+     "belly",
+     "#f2d25a",
+     0,
+     1
+    ],
+    "acc_vest_laofei": [
+     "belly",
+     "#c3e83c",
+     0,
+     0.5
+    ],
+    "acc_vest_stripe0_laofei": [
+     "belly",
+     "#e9edf2",
+     0,
+     0.6
+    ],
+    "acc_vest_stripe1_laofei": [
+     "belly",
+     "#e9edf2",
+     0,
+     0.6
+    ],
+    "acc_vest_strap0_laofei": [
+     "belly",
+     "#e9edf2",
+     0,
+     0.6
+    ],
+    "acc_vest_strap1_laofei": [
+     "belly",
+     "#e9edf2",
+     0,
+     0.6
+    ],
+    "prop_pad_laofei": [
+     "dark",
+     "#20315e",
+     0,
+     0
+    ],
+    "prop_pad_paper_laofei": [
+     "belly",
+     "#fbf8ea",
+     0,
+     0.8
+    ],
+    "line_pad_laofei": [
+     "ink",
+     "#111111",
+     0,
+     0
+    ],
+    "prop_pad_clip_laofei": [
+     "belly",
+     "#aeb6c0",
+     0,
+     0
+    ],
+    "prop_pen_laofei": [
+     "ink",
+     "#a8251e",
+     0,
+     0
+    ]
+   },
+   "bodies": {
+    "body_laofei": "#d99a3a"
+   }
+  },
+  "laofei_noodle": {
+   "file": "laofei_noodle.glb",
+   "character": "laofei",
+   "description": "交警老费：大盖帽（银边、黄帽徽、黑帽檐）、荧光黄绿反光背心（两横两竖银条）；身体颜色偏深橙",
+   "pose": "noodle",
+   "pose_desc": "双手在身前捧着面桶，低头",
+   "props": [
+    "noodle"
+   ],
+   "nodes": {
+    "line_mouth_laofei": [
+     "ink",
+     "#111111",
+     0,
+     0
+    ],
+    "acc_cap_band_laofei": [
+     "dark",
+     "#1a2342",
+     0,
+     0.6
+    ],
+    "acc_cap_crown_laofei": [
+     "kiosk",
+     "#26335c",
+     0,
+     0.8
+    ],
+    "acc_cap_trim_laofei": [
+     "belly",
+     "#e9edf2",
+     0,
+     0.8
+    ],
+    "acc_cap_visor_laofei": [
+     "ink",
+     "#14161c",
+     0,
+     0
+    ],
+    "acc_cap_badge_laofei": [
+     "belly",
+     "#f2d25a",
+     0,
+     1
+    ],
+    "acc_vest_laofei": [
+     "belly",
+     "#c3e83c",
+     0,
+     0.5
+    ],
+    "acc_vest_stripe0_laofei": [
+     "belly",
+     "#e9edf2",
+     0,
+     0.6
+    ],
+    "acc_vest_stripe1_laofei": [
+     "belly",
+     "#e9edf2",
+     0,
+     0.6
+    ],
+    "acc_vest_strap0_laofei": [
+     "belly",
+     "#e9edf2",
+     0,
+     0.6
+    ],
+    "acc_vest_strap1_laofei": [
+     "belly",
+     "#e9edf2",
+     0,
+     0.6
+    ],
+    "prop_bowl_laofei": [
+     "kiosk",
+     "#c8372c",
+     0,
+     0.7
+    ],
+    "prop_bowl_band_laofei": [
+     "belly",
+     "#f8eccb",
+     0,
+     0.8
+    ],
+    "prop_bowl_soup_laofei": [
+     "glow",
+     "#e0a24a",
+     0.2,
+     0
+    ],
+    "prop_bowl_noodle_laofei": [
+     "belly",
+     "#f6dd8e",
+     0,
+     0.8
+    ],
+    "prop_fork_laofei": [
+     "belly",
+     "#f4f4ee",
+     0,
+     0.8
+    ]
+   },
+   "bodies": {
+    "body_laofei": "#d99a3a"
+   }
+  },
+  "daye_stand": {
+   "file": "daye_stand.glb",
+   "character": "daye",
+   "description": "带路大爷：宽檐草帽（红帽带）、脖子上搭白毛巾；身体晒成棕色",
+   "pose": "stand",
+   "pose_desc": "站着，两臂自然下垂",
+   "props": [],
+   "nodes": {
+    "line_mouth_daye": [
+     "ink",
+     "#111111",
+     0,
+     0
+    ],
+    "acc_straw_daye": [
+     "kiosk",
+     "#e0c684",
+     0,
+     0.6
+    ],
+    "acc_straw_band_daye": [
+     "dark",
+     "#8a3a2c",
+     0,
+     0.6
+    ],
+    "line_straw_daye": [
+     "ink",
+     "#111111",
+     0,
+     0
+    ],
+    "acc_towel_daye": [
+     "belly",
+     "#f1efe6",
+     0,
+     0.6
+    ],
+    "acc_towel_end0_daye": [
+     "belly",
+     "#f1efe6",
+     0,
+     0.6
+    ],
+    "acc_towel_mark0_daye": [
+     "dark",
+     "#b8402f",
+     0,
+     0
+    ],
+    "acc_towel_end1_daye": [
+     "belly",
+     "#f1efe6",
+     0,
+     0.6
+    ],
+    "acc_towel_mark1_daye": [
+     "dark",
+     "#b8402f",
+     0,
+     0
+    ]
+   },
+   "bodies": {
+    "body_daye": "#c08a4c"
+   }
+  },
+  "daye_wave": {
+   "file": "daye_wave.glb",
+   "character": "daye",
+   "description": "带路大爷：宽檐草帽（红帽带）、脖子上搭白毛巾；身体晒成棕色",
+   "pose": "wave",
+   "pose_desc": "右手举起挥手",
+   "props": [],
+   "nodes": {
+    "line_mouth_daye": [
+     "ink",
+     "#111111",
+     0,
+     0
+    ],
+    "acc_straw_daye": [
+     "kiosk",
+     "#e0c684",
+     0,
+     0.6
+    ],
+    "acc_straw_band_daye": [
+     "dark",
+     "#8a3a2c",
+     0,
+     0.6
+    ],
+    "line_straw_daye": [
+     "ink",
+     "#111111",
+     0,
+     0
+    ],
+    "acc_towel_daye": [
+     "belly",
+     "#f1efe6",
+     0,
+     0.6
+    ],
+    "acc_towel_end0_daye": [
+     "belly",
+     "#f1efe6",
+     0,
+     0.6
+    ],
+    "acc_towel_mark0_daye": [
+     "dark",
+     "#b8402f",
+     0,
+     0
+    ],
+    "acc_towel_end1_daye": [
+     "belly",
+     "#f1efe6",
+     0,
+     0.6
+    ],
+    "acc_towel_mark1_daye": [
+     "dark",
+     "#b8402f",
+     0,
+     0
+    ]
+   },
+   "bodies": {
+    "body_daye": "#c08a4c"
+   }
+  },
+  "catman_bag": {
+   "file": "catman_bag.glb",
+   "character": "catman",
+   "description": "抱猫的人：蓝毛线帽（毛球）、蓝围巾，抱着猫包",
+   "pose": "front",
+   "pose_desc": "双手在身前捧着东西，直视",
+   "props": [
+    "catbag"
+   ],
+   "nodes": {
+    "line_mouth_catman": [
+     "ink",
+     "#111111",
+     0,
+     0
+    ],
+    "acc_beanie_catman": [
+     "kiosk",
+     "#3f6ea8",
+     0,
+     0.7
+    ],
+    "acc_beanie_rim_catman": [
+     "belly",
+     "#f1e3c0",
+     0,
+     0.7
+    ],
+    "acc_beanie_pom_catman": [
+     "belly",
+     "#f1e3c0",
+     0,
+     0.7
+    ],
+    "acc_scarf_catman": [
+     "kiosk",
+     "#3f6ea8",
+     0,
+     0.7
+    ],
+    "acc_scarf_end_catman": [
+     "kiosk",
+     "#3f6ea8",
+     0,
+     0.7
+    ],
+    "acc_scarf_mark0_catman": [
+     "belly",
+     "#f1e3c0",
+     0,
+     0
+    ],
+    "acc_scarf_mark1_catman": [
+     "belly",
+     "#f1e3c0",
+     0,
+     0
+    ],
+    "prop_bag_catman": [
+     "kiosk",
+     "#4f8a86",
+     0,
+     0.7
+    ],
+    "prop_bag_rim_catman": [
+     "dark",
+     "#24383a",
+     0,
+     0
+    ],
+    "prop_bag_net_catman": [
+     "ink",
+     "#111111",
+     0,
+     0
+    ],
+    "prop_bag_hole_catman": [
+     "dark",
+     "#2b3a3c",
+     0,
+     0
+    ],
+    "prop_bag_strap_catman": [
+     "dark",
+     "#24383a",
+     0,
+     0
+    ],
+    "prop_bell_catman": [
+     "glow",
+     "#f2d25a",
+     0.3,
+     0
+    ],
+    "bagcat_head_catman": [
+     "kiosk",
+     "#e39a3c",
+     0,
+     0.9
+    ],
+    "bagcat_ears_catman": [
+     "kiosk",
+     "#e39a3c",
+     0,
+     0.9
+    ],
+    "bagcat_muzzle_catman": [
+     "belly",
+     "#f7ead0",
+     0,
+     0.9
+    ],
+    "bagcat_stripes_catman": [
+     "dark",
+     "#8a4f1c",
+     0,
+     0
+    ],
+    "bagcat_iris1_catman": [
+     "iris",
+     "#60aa5c",
+     0,
+     0
+    ],
+    "bagcat_pupil1_catman": [
+     "ink",
+     "#111111",
+     0,
+     0
+    ],
+    "bagcat_iris-1_catman": [
+     "iris",
+     "#60aa5c",
+     0,
+     0
+    ],
+    "bagcat_pupil-1_catman": [
+     "ink",
+     "#111111",
+     0,
+     0
+    ],
+    "bagcat_nose_catman": [
+     "ink",
+     "#111111",
+     0,
+     0
+    ],
+    "bagcat_line_mouth_catman": [
+     "ink",
+     "#111111",
+     0,
+     0
+    ],
+    "bagcat_whiskers_catman": [
+     "ink",
+     "#111111",
+     0,
+     0
+    ]
+   },
+   "bodies": {
+    "body_catman": "#e9b98c"
+   }
+  },
+  "catman_stand": {
+   "file": "catman_stand.glb",
+   "character": "catman",
+   "description": "抱猫的人：蓝毛线帽（毛球）、蓝围巾，抱着猫包",
+   "pose": "stand",
+   "pose_desc": "站着，两臂自然下垂",
+   "props": [],
+   "nodes": {
+    "line_mouth_catman": [
+     "ink",
+     "#111111",
+     0,
+     0
+    ],
+    "acc_beanie_catman": [
+     "kiosk",
+     "#3f6ea8",
+     0,
+     0.7
+    ],
+    "acc_beanie_rim_catman": [
+     "belly",
+     "#f1e3c0",
+     0,
+     0.7
+    ],
+    "acc_beanie_pom_catman": [
+     "belly",
+     "#f1e3c0",
+     0,
+     0.7
+    ],
+    "acc_scarf_catman": [
+     "kiosk",
+     "#3f6ea8",
+     0,
+     0.7
+    ],
+    "acc_scarf_end_catman": [
+     "kiosk",
+     "#3f6ea8",
+     0,
+     0.7
+    ],
+    "acc_scarf_mark0_catman": [
+     "belly",
+     "#f1e3c0",
+     0,
+     0
+    ],
+    "acc_scarf_mark1_catman": [
+     "belly",
+     "#f1e3c0",
+     0,
+     0
+    ]
+   },
+   "bodies": {
+    "body_catman": "#e9b98c"
+   }
+  },
+  "doctor_stand": {
+   "file": "doctor_stand.glb",
+   "character": "doctor",
+   "description": "医生：浅蓝口罩、白大褂、听诊器；身体浅黄绿",
+   "pose": "stand",
+   "pose_desc": "站着，两臂自然下垂",
+   "props": [],
+   "nodes": {
+    "acc_coat_doctor": [
+     "belly",
+     "#f4f6f4",
+     0,
+     0.8
+    ],
+    "acc_coat_pocket_doctor": [
+     "belly",
+     "#dfe6e6",
+     0,
+     0.8
+    ],
+    "acc_steth_doctor": [
+     "ink",
+     "#1c1c20",
+     0,
+     0
+    ],
+    "acc_steth_disc_doctor": [
+     "belly",
+     "#cfd6da",
+     0,
+     0
+    ],
+    "acc_mask_doctor": [
+     "belly",
+     "#a9d6e0",
+     0,
+     0.9
+    ],
+    "acc_mask_fold0_doctor": [
+     "ink",
+     "#30484e",
+     0,
+     0
+    ],
+    "acc_mask_fold1_doctor": [
+     "ink",
+     "#30484e",
+     0,
+     0
+    ],
+    "acc_mask_ear1_doctor": [
+     "ink",
+     "#e8f0f0",
+     0,
+     0
+    ],
+    "acc_mask_ear-1_doctor": [
+     "ink",
+     "#e8f0f0",
+     0,
+     0
+    ]
+   },
+   "bodies": {
+    "body_doctor": "#cfd89a"
+   }
+  },
+  "doctor_nomask": {
+   "file": "doctor_nomask.glb",
+   "character": "doctor",
+   "description": "医生：浅蓝口罩、白大褂、听诊器；身体浅黄绿",
+   "pose": "stand",
+   "pose_desc": "站着，两臂自然下垂",
+   "props": [],
+   "nodes": {
+    "line_mouth_doctor": [
+     "ink",
+     "#111111",
+     0,
+     0
+    ],
+    "acc_coat_doctor": [
+     "belly",
+     "#f4f6f4",
+     0,
+     0.8
+    ],
+    "acc_coat_pocket_doctor": [
+     "belly",
+     "#dfe6e6",
+     0,
+     0.8
+    ],
+    "acc_steth_doctor": [
+     "ink",
+     "#1c1c20",
+     0,
+     0
+    ],
+    "acc_steth_disc_doctor": [
+     "belly",
+     "#cfd6da",
+     0,
+     0
+    ],
+    "acc_mask_doctor": [
+     "belly",
+     "#a9d6e0",
+     0,
+     0.9
+    ],
+    "acc_mask_fold0_doctor": [
+     "ink",
+     "#30484e",
+     0,
+     0
+    ],
+    "acc_mask_fold1_doctor": [
+     "ink",
+     "#30484e",
+     0,
+     0
+    ]
+   },
+   "bodies": {
+    "body_doctor": "#cfd89a"
+   }
+  },
+  "mama_stand": {
+   "file": "mama_stand.glb",
+   "character": "mama",
+   "description": "路通他妈：小卷发、红围裙（米色口袋）；身体颜色和路通一样",
+   "pose": "stand",
+   "pose_desc": "站着，两臂自然下垂",
+   "props": [],
+   "nodes": {
+    "line_mouth_mama": [
+     "ink",
+     "#111111",
+     0,
+     0
+    ],
+    "acc_perm_mama": [
+     "dark",
+     "#3a2a26",
+     0,
+     0.5
+    ],
+    "acc_apron_mama": [
+     "kiosk",
+     "#d2463e",
+     0,
+     0.8
+    ],
+    "acc_apron_pocket_mama": [
+     "belly",
+     "#f6e7c8",
+     0,
+     0.8
+    ],
+    "acc_apron_hem_mama": [
+     "belly",
+     "#f6e7c8",
+     0,
+     0.8
+    ],
+    "acc_apron_strap1_mama": [
+     "kiosk",
+     "#d2463e",
+     0,
+     0.8
+    ],
+    "acc_apron_strap-1_mama": [
+     "kiosk",
+     "#d2463e",
+     0,
+     0.8
+    ],
+    "acc_apron_belt_mama": [
+     "kiosk",
+     "#d2463e",
+     0,
+     0.8
+    ]
+   },
+   "bodies": {
+    "body_mama": "#dcd889"
+   }
+  },
+  "mama_wave": {
+   "file": "mama_wave.glb",
+   "character": "mama",
+   "description": "路通他妈：小卷发、红围裙（米色口袋）；身体颜色和路通一样",
+   "pose": "wave",
+   "pose_desc": "右手举起挥手",
+   "props": [],
+   "nodes": {
+    "line_mouth_mama": [
+     "ink",
+     "#111111",
+     0,
+     0
+    ],
+    "acc_perm_mama": [
+     "dark",
+     "#3a2a26",
+     0,
+     0.5
+    ],
+    "acc_apron_mama": [
+     "kiosk",
+     "#d2463e",
+     0,
+     0.8
+    ],
+    "acc_apron_pocket_mama": [
+     "belly",
+     "#f6e7c8",
+     0,
+     0.8
+    ],
+    "acc_apron_hem_mama": [
+     "belly",
+     "#f6e7c8",
+     0,
+     0.8
+    ],
+    "acc_apron_strap1_mama": [
+     "kiosk",
+     "#d2463e",
+     0,
+     0.8
+    ],
+    "acc_apron_strap-1_mama": [
+     "kiosk",
+     "#d2463e",
+     0,
+     0.8
+    ],
+    "acc_apron_belt_mama": [
+     "kiosk",
+     "#d2463e",
+     0,
+     0.8
+    ]
+   },
+   "bodies": {
+    "body_mama": "#dcd889"
+   }
+  },
+  "mama_front": {
+   "file": "mama_front.glb",
+   "character": "mama",
+   "description": "路通他妈：小卷发、红围裙（米色口袋）；身体颜色和路通一样",
+   "pose": "front",
+   "pose_desc": "双手在身前捧着东西，直视",
+   "props": [],
+   "nodes": {
+    "line_mouth_mama": [
+     "ink",
+     "#111111",
+     0,
+     0
+    ],
+    "acc_perm_mama": [
+     "dark",
+     "#3a2a26",
+     0,
+     0.5
+    ],
+    "acc_apron_mama": [
+     "kiosk",
+     "#d2463e",
+     0,
+     0.8
+    ],
+    "acc_apron_pocket_mama": [
+     "belly",
+     "#f6e7c8",
+     0,
+     0.8
+    ],
+    "acc_apron_hem_mama": [
+     "belly",
+     "#f6e7c8",
+     0,
+     0.8
+    ],
+    "acc_apron_strap1_mama": [
+     "kiosk",
+     "#d2463e",
+     0,
+     0.8
+    ],
+    "acc_apron_strap-1_mama": [
+     "kiosk",
+     "#d2463e",
+     0,
+     0.8
+    ],
+    "acc_apron_belt_mama": [
+     "kiosk",
+     "#d2463e",
+     0,
+     0.8
+    ]
+   },
+   "bodies": {
+    "body_mama": "#dcd889"
+   }
+  },
+  "naiwa_noodle": {
+   "file": "naiwa_noodle.glb",
+   "character": "naiwa",
+   "description": "奶蛙",
+   "pose": "noodle",
+   "pose_desc": "双手在身前捧着面桶，低头",
+   "props": [
+    "noodle"
+   ],
+   "nodes": {
+    "line_mouth_naiwa": [
+     "ink",
+     "#111111",
+     0,
+     0
+    ],
+    "prop_bowl_naiwa": [
+     "kiosk",
+     "#c8372c",
+     0,
+     0.7
+    ],
+    "prop_bowl_band_naiwa": [
+     "belly",
+     "#f8eccb",
+     0,
+     0.8
+    ],
+    "prop_bowl_soup_naiwa": [
+     "glow",
+     "#e0a24a",
+     0.2,
+     0
+    ],
+    "prop_bowl_noodle_naiwa": [
+     "belly",
+     "#f6dd8e",
+     0,
+     0.8
+    ],
+    "prop_fork_naiwa": [
+     "belly",
+     "#f4f4ee",
+     0,
+     0.8
+    ]
+   },
+   "bodies": {
+    "body_naiwa": "#f2c62e"
+   }
+  },
+  "naiwa_sit": {
+   "file": "naiwa_sit.glb",
+   "character": "naiwa",
+   "description": "奶蛙",
+   "pose": "sit_naiwa",
+   "pose_desc": "场景C 奶蛙：坐在花坛边沿，腰背笔直，两脚悬在地面上方一点，手放在大腿上，目光水平",
+   "props": [],
+   "nodes": {
+    "line_mouth_naiwa": [
+     "ink",
+     "#111111",
+     0,
+     0
+    ]
+   },
+   "bodies": {
+    "body_naiwa": "#f2c62e"
+   }
+  },
+  "naiwa_push": {
+   "file": "naiwa_push.glb",
+   "character": "naiwa",
+   "description": "奶蛙",
+   "pose": "push",
+   "pose_desc": "身子前倾，双手向前推，两脚前后分开",
+   "props": [],
+   "nodes": {
+    "line_mouth_naiwa": [
+     "ink",
+     "#111111",
+     0,
+     0
+    ]
+   },
+   "bodies": {
+    "body_naiwa": "#f2c62e"
+   }
+  },
+  "naiwa_lookup": {
+   "file": "naiwa_lookup.glb",
+   "character": "naiwa",
+   "description": "奶蛙",
+   "pose": "lookup",
+   "pose_desc": "站着仰头看天",
+   "props": [],
+   "nodes": {
+    "line_mouth_naiwa": [
+     "ink",
+     "#111111",
+     0,
+     0
+    ]
+   },
+   "bodies": {
+    "body_naiwa": "#f2c62e"
+   }
+  },
+  "naiwa_led": {
+   "file": "naiwa_led.glb",
+   "character": "naiwa",
+   "description": "奶蛙",
+   "pose": "led",
+   "pose_desc": "双手背在身后",
+   "props": [],
+   "nodes": {
+    "line_mouth_naiwa": [
+     "ink",
+     "#111111",
+     0,
+     0
+    ]
+   },
+   "bodies": {
+    "body_naiwa": "#f2c62e"
+   }
+  },
+  "naiwa_walk": {
+   "file": "naiwa_walk.glb",
+   "character": "naiwa",
+   "description": "奶蛙",
+   "pose": "walk",
+   "pose_desc": "迈步走",
+   "props": [],
+   "nodes": {
+    "line_mouth_naiwa": [
+     "ink",
+     "#111111",
+     0,
+     0
+    ]
+   },
+   "bodies": {
+    "body_naiwa": "#f2c62e"
+   }
+  },
+  "lutong_noodle": {
+   "file": "lutong_noodle.glb",
+   "character": "lutong",
+   "description": "路通：细圆框眼镜",
+   "pose": "noodle",
+   "pose_desc": "双手在身前捧着面桶，低头",
+   "props": [
+    "noodle"
+   ],
+   "nodes": {
+    "line_mouth_lutong": [
+     "ink",
+     "#111111",
+     0,
+     0
+    ],
+    "prop_glasses_rim_lutong": [
+     "ink",
+     "#18181a",
+     0,
+     0
+    ],
+    "prop_glasses_arm_lutong": [
+     "ink",
+     "#18181a",
+     0,
+     0
+    ],
+    "prop_bowl_lutong": [
+     "kiosk",
+     "#c8372c",
+     0,
+     0.7
+    ],
+    "prop_bowl_band_lutong": [
+     "belly",
+     "#f8eccb",
+     0,
+     0.8
+    ],
+    "prop_bowl_soup_lutong": [
+     "glow",
+     "#e0a24a",
+     0.2,
+     0
+    ],
+    "prop_bowl_noodle_lutong": [
+     "belly",
+     "#f6dd8e",
+     0,
+     0.8
+    ],
+    "prop_fork_lutong": [
+     "belly",
+     "#f4f4ee",
+     0,
+     0.8
+    ]
+   },
+   "bodies": {
+    "body_lutong": "#dcd889"
+   }
+  },
+  "lutong_sit": {
+   "file": "lutong_sit.glb",
+   "character": "lutong",
+   "description": "路通：细圆框眼镜",
+   "pose": "sit_lutong",
+   "pose_desc": "场景C Lutong：坐在放倒的行李箱上，驼背，肩下沉，低头，腿向前伸，手放在大腿上",
+   "props": [],
+   "nodes": {
+    "line_mouth_lutong": [
+     "ink",
+     "#111111",
+     0,
+     0
+    ],
+    "prop_glasses_rim_lutong": [
+     "ink",
+     "#18181a",
+     0,
+     0
+    ],
+    "prop_glasses_arm_lutong": [
+     "ink",
+     "#18181a",
+     0,
+     0
+    ]
+   },
+   "bodies": {
+    "body_lutong": "#dcd889"
+   }
+  },
+  "lutong_phone": {
+   "file": "lutong_phone.glb",
+   "character": "lutong",
+   "description": "路通：细圆框眼镜",
+   "pose": "phone",
+   "pose_desc": "右手把手机举到嘴边",
+   "props": [
+    "phone"
+   ],
+   "nodes": {
+    "line_mouth_lutong": [
+     "ink",
+     "#111111",
+     0,
+     0
+    ],
+    "prop_glasses_rim_lutong": [
+     "ink",
+     "#18181a",
+     0,
+     0
+    ],
+    "prop_glasses_arm_lutong": [
+     "ink",
+     "#18181a",
+     0,
+     0
+    ],
+    "prop_phone_lutong": [
+     "dark",
+     "#1b1d24",
+     0,
+     0
+    ],
+    "prop_phone_screen_lutong": [
+     "glow",
+     "#cfe8ff",
+     1,
+     0
+    ]
+   },
+   "bodies": {
+    "body_lutong": "#dcd889"
+   }
+  },
+  "lutong_push": {
+   "file": "lutong_push.glb",
+   "character": "lutong",
+   "description": "路通：细圆框眼镜",
+   "pose": "push",
+   "pose_desc": "身子前倾，双手向前推，两脚前后分开",
+   "props": [],
+   "nodes": {
+    "line_mouth_lutong": [
+     "ink",
+     "#111111",
+     0,
+     0
+    ],
+    "prop_glasses_rim_lutong": [
+     "ink",
+     "#18181a",
+     0,
+     0
+    ],
+    "prop_glasses_arm_lutong": [
+     "ink",
+     "#18181a",
+     0,
+     0
+    ]
+   },
+   "bodies": {
+    "body_lutong": "#dcd889"
+   }
+  },
+  "lutong_lookup": {
+   "file": "lutong_lookup.glb",
+   "character": "lutong",
+   "description": "路通：细圆框眼镜",
+   "pose": "lookup",
+   "pose_desc": "站着仰头看天",
+   "props": [],
+   "nodes": {
+    "line_mouth_lutong": [
+     "ink",
+     "#111111",
+     0,
+     0
+    ],
+    "prop_glasses_rim_lutong": [
+     "ink",
+     "#18181a",
+     0,
+     0
+    ],
+    "prop_glasses_arm_lutong": [
+     "ink",
+     "#18181a",
+     0,
+     0
+    ]
+   },
+   "bodies": {
+    "body_lutong": "#dcd889"
+   }
+  },
+  "lutong_wave": {
+   "file": "lutong_wave.glb",
+   "character": "lutong",
+   "description": "路通：细圆框眼镜",
+   "pose": "wave",
+   "pose_desc": "右手举起挥手",
+   "props": [],
+   "nodes": {
+    "line_mouth_lutong": [
+     "ink",
+     "#111111",
+     0,
+     0
+    ],
+    "prop_glasses_rim_lutong": [
+     "ink",
+     "#18181a",
+     0,
+     0
+    ],
+    "prop_glasses_arm_lutong": [
+     "ink",
+     "#18181a",
+     0,
+     0
+    ]
+   },
+   "bodies": {
+    "body_lutong": "#dcd889"
+   }
+  },
+  "cat": {
+   "file": "cat.glb",
+   "character": "cat",
+   "description": "猫：橘色，坐着，和奶蛙一样的绿眼睛、平嘴线",
+   "pose": "",
+   "pose_desc": "",
+   "props": [],
+   "nodes": {
+    "cat_body_cat": [
+     "kiosk",
+     "#e39a3c",
+     0,
+     0.9
+    ],
+    "cat_chest_cat": [
+     "belly",
+     "#f7ead0",
+     0,
+     0.9
+    ],
+    "cat_paws_cat": [
+     "belly",
+     "#f7ead0",
+     0,
+     0.9
+    ],
+    "cat_tail_cat": [
+     "kiosk",
+     "#e39a3c",
+     0,
+     0.9
+    ],
+    "cat_head_cat": [
+     "kiosk",
+     "#e39a3c",
+     0,
+     0.9
+    ],
+    "cat_ears_cat": [
+     "kiosk",
+     "#e39a3c",
+     0,
+     0.9
+    ],
+    "cat_muzzle_cat": [
+     "belly",
+     "#f7ead0",
+     0,
+     0.9
+    ],
+    "cat_stripes_cat": [
+     "dark",
+     "#8a4f1c",
+     0,
+     0
+    ],
+    "cat_iris1_cat": [
+     "iris",
+     "#60aa5c",
+     0,
+     0
+    ],
+    "cat_pupil1_cat": [
+     "ink",
+     "#111111",
+     0,
+     0
+    ],
+    "cat_iris-1_cat": [
+     "iris",
+     "#60aa5c",
+     0,
+     0
+    ],
+    "cat_pupil-1_cat": [
+     "ink",
+     "#111111",
+     0,
+     0
+    ],
+    "cat_nose_cat": [
+     "ink",
+     "#111111",
+     0,
+     0
+    ],
+    "cat_line_mouth_cat": [
+     "ink",
+     "#111111",
+     0,
+     0
+    ],
+    "cat_whiskers_cat": [
+     "ink",
+     "#111111",
+     0,
+     0
+    ]
+   },
+   "bodies": {}
+  },
+  "goose": {
+   "file": "goose.glb",
+   "character": "goose",
+   "description": "鹅：白，橙嘴橙脚",
+   "pose": "",
+   "pose_desc": "",
+   "props": [],
+   "nodes": {
+    "goose_body_goose": [
+     "belly",
+     "#f7f5ec",
+     0,
+     0.8
+    ],
+    "goose_wing1_goose": [
+     "belly",
+     "#e6e2d4",
+     0,
+     0.8
+    ],
+    "goose_eye1_goose": [
+     "ink",
+     "#111111",
+     0,
+     0
+    ],
+    "goose_wing-1_goose": [
+     "belly",
+     "#e6e2d4",
+     0,
+     0.8
+    ],
+    "goose_eye-1_goose": [
+     "ink",
+     "#111111",
+     0,
+     0
+    ],
+    "goose_beak_goose": [
+     "kiosk",
+     "#ee8a2a",
+     0,
+     0.7
+    ],
+    "goose_knob_goose": [
+     "kiosk",
+     "#ee8a2a",
+     0,
+     0.7
+    ],
+    "goose_legs_goose": [
+     "kiosk",
+     "#ee8a2a",
+     0,
+     0.7
+    ]
+   },
+   "bodies": {}
+  },
+  "sheep": {
+   "file": "sheep.glb",
+   "character": "sheep",
+   "description": "羊：卷毛白身、深褐脸和腿",
+   "pose": "",
+   "pose_desc": "",
+   "props": [],
+   "nodes": {
+    "sheep_wool_sheep": [
+     "belly",
+     "#f2ecdc",
+     0,
+     0.7
+    ],
+    "sheep_head_sheep": [
+     "dark",
+     "#4a3d38",
+     0,
+     0.4
+    ],
+    "sheep_top_sheep": [
+     "belly",
+     "#f2ecdc",
+     0,
+     0.7
+    ],
+    "sheep_ears_sheep": [
+     "dark",
+     "#4a3d38",
+     0,
+     0
+    ],
+    "sheep_legs_sheep": [
+     "dark",
+     "#4a3d38",
+     0,
+     0
+    ],
+    "sheep_iris1_sheep": [
+     "belly",
+     "#f4f0de",
+     0,
+     1
+    ],
+    "sheep_pupil1_sheep": [
+     "ink",
+     "#111111",
+     0,
+     0
+    ],
+    "sheep_iris-1_sheep": [
+     "belly",
+     "#f4f0de",
+     0,
+     1
+    ],
+    "sheep_pupil-1_sheep": [
+     "ink",
+     "#111111",
+     0,
+     0
+    ],
+    "line_sheep_mouth_sheep": [
+     "ink",
+     "#111111",
+     0,
+     0
+    ]
+   },
+   "bodies": {}
+  },
+  "daye_trike": {
+   "file": "daye_trike.glb",
+   "character": "daye_trike",
+   "description": "带路大爷骑货运三轮",
+   "pose": "",
+   "pose_desc": "",
+   "props": [],
+   "nodes": {
+    "trike_tyre_trike": [
+     "ink",
+     "#1c1c1e",
+     0,
+     0
+    ],
+    "trike_spoke_trike": [
+     "ink",
+     "#333333",
+     0,
+     0
+    ],
+    "trike_frame_trike": [
+     "kiosk",
+     "#3a6b8c",
+     0,
+     0
+    ],
+    "trike_seat_trike": [
+     "dark",
+     "#2a2a2c",
+     0,
+     0
+    ],
+    "trike_box_trike": [
+     "kiosk",
+     "#7f8f5a",
+     0,
+     0
+    ],
+    "trike_sack_trike": [
+     "kiosk",
+     "#c9b68a",
+     0,
+     0
+    ],
+    "line_mouth_daye": [
+     "ink",
+     "#111111",
+     0,
+     0
+    ],
+    "acc_straw_daye": [
+     "kiosk",
+     "#e0c684",
+     0,
+     0.6
+    ],
+    "acc_straw_band_daye": [
+     "dark",
+     "#8a3a2c",
+     0,
+     0.6
+    ],
+    "line_straw_daye": [
+     "ink",
+     "#111111",
+     0,
+     0
+    ],
+    "acc_towel_daye": [
+     "belly",
+     "#f1efe6",
+     0,
+     0.6
+    ],
+    "acc_towel_end0_daye": [
+     "belly",
+     "#f1efe6",
+     0,
+     0.6
+    ],
+    "acc_towel_mark0_daye": [
+     "dark",
+     "#b8402f",
+     0,
+     0
+    ],
+    "acc_towel_end1_daye": [
+     "belly",
+     "#f1efe6",
+     0,
+     0.6
+    ],
+    "acc_towel_mark1_daye": [
+     "dark",
+     "#b8402f",
+     0,
+     0
+    ]
+   },
+   "bodies": {
+    "body_daye": "#c08a4c"
+   }
+  },
+  "sheep_lo": {
+   "file": "sheep_lo.glb",
+   "character": "sheep",
+   "description": "羊低模（羊群用）：羊：卷毛白身、深褐脸和腿",
+   "pose": "",
+   "pose_desc": "",
+   "props": [],
+   "nodes": {
+    "sheep_wool_sheep": [
+     "belly",
+     "#f2ecdc",
+     0,
+     0.7
+    ],
+    "sheep_head_sheep": [
+     "dark",
+     "#4a3d38",
+     0,
+     0.4
+    ],
+    "sheep_top_sheep": [
+     "belly",
+     "#f2ecdc",
+     0,
+     0.7
+    ],
+    "sheep_ears_sheep": [
+     "dark",
+     "#4a3d38",
+     0,
+     0
+    ],
+    "sheep_legs_sheep": [
+     "dark",
+     "#4a3d38",
+     0,
+     0
+    ],
+    "sheep_iris1_sheep": [
+     "belly",
+     "#f4f0de",
+     0,
+     1
+    ],
+    "sheep_pupil1_sheep": [
+     "ink",
+     "#111111",
+     0,
+     0
+    ],
+    "sheep_iris-1_sheep": [
+     "belly",
+     "#f4f0de",
+     0,
+     1
+    ],
+    "sheep_pupil-1_sheep": [
+     "ink",
+     "#111111",
+     0,
+     0
+    ],
+    "line_sheep_mouth_sheep": [
+     "ink",
+     "#111111",
+     0,
+     0
+    ]
+   },
+   "bodies": {}
+  },
+  "lutong_wave_lo": {
+   "file": "lutong_wave_lo.glb",
+   "character": "lutong",
+   "description": "低模（远景用）：路通：细圆框眼镜",
+   "pose": "wave",
+   "pose_desc": "右手举起挥手",
+   "props": [],
+   "nodes": {
+    "line_mouth_lutong": [
+     "ink",
+     "#111111",
+     0,
+     0
+    ],
+    "prop_glasses_rim_lutong": [
+     "ink",
+     "#18181a",
+     0,
+     0
+    ],
+    "prop_glasses_arm_lutong": [
+     "ink",
+     "#18181a",
+     0,
+     0
+    ]
+   },
+   "bodies": {
+    "body_lutong": "#dcd889"
+   }
+  },
+  "lutong_phone_lo": {
+   "file": "lutong_phone_lo.glb",
+   "character": "lutong",
+   "description": "低模（远景用）：路通：细圆框眼镜",
+   "pose": "phone",
+   "pose_desc": "右手把手机举到嘴边",
+   "props": [
+    "phone"
+   ],
+   "nodes": {
+    "line_mouth_lutong": [
+     "ink",
+     "#111111",
+     0,
+     0
+    ],
+    "prop_glasses_rim_lutong": [
+     "ink",
+     "#18181a",
+     0,
+     0
+    ],
+    "prop_glasses_arm_lutong": [
+     "ink",
+     "#18181a",
+     0,
+     0
+    ],
+    "prop_phone_lutong": [
+     "dark",
+     "#1b1d24",
+     0,
+     0
+    ],
+    "prop_phone_screen_lutong": [
+     "glow",
+     "#cfe8ff",
+     1,
+     0
+    ]
+   },
+   "bodies": {
+    "body_lutong": "#dcd889"
+   }
+  },
+  "lutong_sit_lo": {
+   "file": "lutong_sit_lo.glb",
+   "character": "lutong",
+   "description": "低模（远景用）：路通：细圆框眼镜",
+   "pose": "sit_lutong",
+   "pose_desc": "场景C Lutong：坐在放倒的行李箱上，驼背，肩下沉，低头，腿向前伸，手放在大腿上",
+   "props": [],
+   "nodes": {
+    "line_mouth_lutong": [
+     "ink",
+     "#111111",
+     0,
+     0
+    ],
+    "prop_glasses_rim_lutong": [
+     "ink",
+     "#18181a",
+     0,
+     0
+    ],
+    "prop_glasses_arm_lutong": [
+     "ink",
+     "#18181a",
+     0,
+     0
+    ]
+   },
+   "bodies": {
+    "body_lutong": "#dcd889"
+   }
+  },
+  "daye_wave_lo": {
+   "file": "daye_wave_lo.glb",
+   "character": "daye",
+   "description": "低模（远景用）：带路大爷：宽檐草帽（红帽带）、脖子上搭白毛巾；身体晒成棕色",
+   "pose": "wave",
+   "pose_desc": "右手举起挥手",
+   "props": [],
+   "nodes": {
+    "line_mouth_daye": [
+     "ink",
+     "#111111",
+     0,
+     0
+    ],
+    "acc_straw_daye": [
+     "kiosk",
+     "#e0c684",
+     0,
+     0.6
+    ],
+    "acc_straw_band_daye": [
+     "dark",
+     "#8a3a2c",
+     0,
+     0.6
+    ],
+    "line_straw_daye": [
+     "ink",
+     "#111111",
+     0,
+     0
+    ],
+    "acc_towel_daye": [
+     "belly",
+     "#f1efe6",
+     0,
+     0.6
+    ],
+    "acc_towel_end0_daye": [
+     "belly",
+     "#f1efe6",
+     0,
+     0.6
+    ],
+    "acc_towel_mark0_daye": [
+     "dark",
+     "#b8402f",
+     0,
+     0
+    ],
+    "acc_towel_end1_daye": [
+     "belly",
+     "#f1efe6",
+     0,
+     0.6
+    ],
+    "acc_towel_mark1_daye": [
+     "dark",
+     "#b8402f",
+     0,
+     0
+    ]
+   },
+   "bodies": {
+    "body_daye": "#c08a4c"
+   }
+  },
+  "daye_stand_lo": {
+   "file": "daye_stand_lo.glb",
+   "character": "daye",
+   "description": "低模（远景用）：带路大爷：宽檐草帽（红帽带）、脖子上搭白毛巾；身体晒成棕色",
+   "pose": "stand",
+   "pose_desc": "站着，两臂自然下垂",
+   "props": [],
+   "nodes": {
+    "line_mouth_daye": [
+     "ink",
+     "#111111",
+     0,
+     0
+    ],
+    "acc_straw_daye": [
+     "kiosk",
+     "#e0c684",
+     0,
+     0.6
+    ],
+    "acc_straw_band_daye": [
+     "dark",
+     "#8a3a2c",
+     0,
+     0.6
+    ],
+    "line_straw_daye": [
+     "ink",
+     "#111111",
+     0,
+     0
+    ],
+    "acc_towel_daye": [
+     "belly",
+     "#f1efe6",
+     0,
+     0.6
+    ],
+    "acc_towel_end0_daye": [
+     "belly",
+     "#f1efe6",
+     0,
+     0.6
+    ],
+    "acc_towel_mark0_daye": [
+     "dark",
+     "#b8402f",
+     0,
+     0
+    ],
+    "acc_towel_end1_daye": [
+     "belly",
+     "#f1efe6",
+     0,
+     0.6
+    ],
+    "acc_towel_mark1_daye": [
+     "dark",
+     "#b8402f",
+     0,
+     0
+    ]
+   },
+   "bodies": {
+    "body_daye": "#c08a4c"
+   }
+  },
+  "parent_baby": {
+   "file": "parent_baby.glb",
+   "character": "parent",
+   "description": "抱孩子的家长：米色渔夫帽（棕帽带）、斜挎的青色背巾（白边），怀里抱着裹在粉红包被里、头上贴退热贴的奶蛙婴儿，包被边插着拨浪鼓",
+   "pose": "front",
+   "pose_desc": "双手在身前捧着东西，直视",
+   "props": [
+    "baby"
+   ],
+   "nodes": {
+    "line_mouth_parent": [
+     "ink",
+     "#111111",
+     0,
+     0
+    ],
+    "acc_bucket_parent": [
+     "kiosk",
+     "#c9b48c",
+     0,
+     0.7
+    ],
+    "acc_bucket_brim_parent": [
+     "kiosk",
+     "#c9b48c",
+     0,
+     0.7
+    ],
+    "acc_bucket_band_parent": [
+     "dark",
+     "#7a4b3a",
+     0,
+     0.6
+    ],
+    "acc_sling_parent": [
+     "kiosk",
+     "#3f8f8c",
+     0,
+     0.8
+    ],
+    "acc_sling_edge0_parent": [
+     "belly",
+     "#f6efdc",
+     0,
+     0.8
+    ],
+    "acc_sling_edge1_parent": [
+     "belly",
+     "#f6efdc",
+     0,
+     0.8
+    ],
+    "line_mouth_baby_parent": [
+     "ink",
+     "#111111",
+     0,
+     0
+    ],
+    "acc_wrap_baby_parent": [
+     "kiosk",
+     "#e58a8f",
+     0,
+     0.8
+    ],
+    "acc_wrap_hem_baby_parent": [
+     "belly",
+     "#f6efdc",
+     0,
+     0.9
+    ],
+    "acc_wrap_fold_baby_parent": [
+     "belly",
+     "#f6efdc",
+     0,
+     0.9
+    ],
+    "line_wrap_fold_baby_parent": [
+     "ink",
+     "#111111",
+     0,
+     0
+    ],
+    "acc_wrap_tie_baby_parent": [
+     "belly",
+     "#f6efdc",
+     0,
+     0.9
+    ],
+    "acc_wrap_bow_baby_parent": [
+     "belly",
+     "#f6efdc",
+     0,
+     0.9
+    ],
+    "acc_bcap_baby_parent": [
+     "kiosk",
+     "#f2b43c",
+     0,
+     0.8
+    ],
+    "acc_bcap_rim_baby_parent": [
+     "belly",
+     "#f6efdc",
+     0,
+     0.9
+    ],
+    "acc_bcap_pom_baby_parent": [
+     "belly",
+     "#f6efdc",
+     0,
+     0.9
+    ],
+    "acc_patch_baby_parent": [
+     "belly",
+     "#8fd3ea",
+     0,
+     1
+    ],
+    "line_patch0_baby_parent": [
+     "ink",
+     "#3a7f98",
+     0,
+     0
+    ],
+    "line_patch1_baby_parent": [
+     "ink",
+     "#3a7f98",
+     0,
+     0
+    ],
+    "line_patch2_baby_parent": [
+     "ink",
+     "#3a7f98",
+     0,
+     0
+    ],
+    "prop_rattle_stick_parent": [
+     "kiosk",
+     "#c08a4c",
+     0,
+     0
+    ],
+    "prop_rattle_knob_parent": [
+     "kiosk",
+     "#c08a4c",
+     0,
+     0
+    ],
+    "prop_rattle_drum_parent": [
+     "kiosk",
+     "#cf3f34",
+     0,
+     0.8
+    ],
+    "prop_rattle_skin_parent": [
+     "belly",
+     "#f7ecd0",
+     0,
+     1
+    ],
+    "prop_rattle_dot_parent": [
+     "kiosk",
+     "#cf3f34",
+     0,
+     0.9
+    ],
+    "prop_rattle_bead_parent": [
+     "glow",
+     "#f2c62e",
+     0.2,
+     0
+    ],
+    "prop_rattle_string_parent": [
+     "ink",
+     "#111111",
+     0,
+     0
+    ]
+   },
+   "bodies": {
+    "body_parent": "#e9b98c",
+    "body_baby_parent": "#f3d27a"
+   }
+  },
+  "parent_stand": {
+   "file": "parent_stand.glb",
+   "character": "parent",
+   "description": "抱孩子的家长：米色渔夫帽（棕帽带）、斜挎的青色背巾（白边），怀里抱着裹在粉红包被里、头上贴退热贴的奶蛙婴儿，包被边插着拨浪鼓",
+   "pose": "stand",
+   "pose_desc": "站着，两臂自然下垂",
+   "props": [],
+   "nodes": {
+    "line_mouth_parent": [
+     "ink",
+     "#111111",
+     0,
+     0
+    ],
+    "acc_bucket_parent": [
+     "kiosk",
+     "#c9b48c",
+     0,
+     0.7
+    ],
+    "acc_bucket_brim_parent": [
+     "kiosk",
+     "#c9b48c",
+     0,
+     0.7
+    ],
+    "acc_bucket_band_parent": [
+     "dark",
+     "#7a4b3a",
+     0,
+     0.6
+    ],
+    "acc_sling_parent": [
+     "kiosk",
+     "#3f8f8c",
+     0,
+     0.8
+    ],
+    "acc_sling_edge0_parent": [
+     "belly",
+     "#f6efdc",
+     0,
+     0.8
+    ],
+    "acc_sling_edge1_parent": [
+     "belly",
+     "#f6efdc",
+     0,
+     0.8
+    ]
+   },
+   "bodies": {
+    "body_parent": "#e9b98c"
+   }
+  },
+  "baby_a": {
+   "file": "baby_a.glb",
+   "character": "baby_a",
+   "description": "生病的奶蛙婴儿（包被 + 小毛线帽，额头退热贴）",
+   "pose": "",
+   "pose_desc": "",
+   "props": [],
+   "nodes": {
+    "line_mouth_baby": [
+     "ink",
+     "#111111",
+     0,
+     0
+    ],
+    "acc_wrap_baby": [
+     "kiosk",
+     "#e58a8f",
+     0,
+     0.8
+    ],
+    "acc_wrap_hem_baby": [
+     "belly",
+     "#f6efdc",
+     0,
+     0.9
+    ],
+    "acc_wrap_fold_baby": [
+     "belly",
+     "#f6efdc",
+     0,
+     0.9
+    ],
+    "line_wrap_fold_baby": [
+     "ink",
+     "#111111",
+     0,
+     0
+    ],
+    "acc_wrap_tie_baby": [
+     "belly",
+     "#f6efdc",
+     0,
+     0.9
+    ],
+    "acc_wrap_bow_baby": [
+     "belly",
+     "#f6efdc",
+     0,
+     0.9
+    ],
+    "acc_bcap_baby": [
+     "kiosk",
+     "#f2b43c",
+     0,
+     0.8
+    ],
+    "acc_bcap_rim_baby": [
+     "belly",
+     "#f6efdc",
+     0,
+     0.9
+    ],
+    "acc_bcap_pom_baby": [
+     "belly",
+     "#f6efdc",
+     0,
+     0.9
+    ],
+    "acc_patch_baby": [
+     "belly",
+     "#8fd3ea",
+     0,
+     1
+    ],
+    "line_patch0_baby": [
+     "ink",
+     "#3a7f98",
+     0,
+     0
+    ],
+    "line_patch1_baby": [
+     "ink",
+     "#3a7f98",
+     0,
+     0
+    ],
+    "line_patch2_baby": [
+     "ink",
+     "#3a7f98",
+     0,
+     0
+    ]
+   },
+   "bodies": {
+    "body_baby": "#f3d27a"
+   }
+  },
+  "baby_b": {
+   "file": "baby_b.glb",
+   "character": "baby_b",
+   "description": "生病的奶蛙婴儿（露身子 + 虎头帽 + 围嘴，额头退热贴）",
+   "pose": "",
+   "pose_desc": "",
+   "props": [],
+   "nodes": {
+    "line_mouth_baby": [
+     "ink",
+     "#111111",
+     0,
+     0
+    ],
+    "acc_tiger_baby": [
+     "kiosk",
+     "#d2463e",
+     0,
+     0.8
+    ],
+    "acc_tiger_rim_baby": [
+     "belly",
+     "#f2c62e",
+     0,
+     0.9
+    ],
+    "acc_tiger_ear_baby": [
+     "kiosk",
+     "#d2463e",
+     0,
+     0.8
+    ],
+    "acc_tiger_earin_baby": [
+     "belly",
+     "#f2c62e",
+     0,
+     0.9
+    ],
+    "acc_bib_baby": [
+     "belly",
+     "#f6efdc",
+     0,
+     0.9
+    ],
+    "acc_bib_edge_baby": [
+     "kiosk",
+     "#d2463e",
+     0,
+     0.9
+    ],
+    "acc_patch_baby": [
+     "belly",
+     "#8fd3ea",
+     0,
+     1
+    ],
+    "line_patch0_baby": [
+     "ink",
+     "#3a7f98",
+     0,
+     0
+    ],
+    "line_patch1_baby": [
+     "ink",
+     "#3a7f98",
+     0,
+     0
+    ],
+    "line_patch2_baby": [
+     "ink",
+     "#3a7f98",
+     0,
+     0
+    ]
+   },
+   "bodies": {
+    "body_baby": "#f3d27a"
+   }
+  },
+  "baby_c": {
+   "file": "baby_c.glb",
+   "character": "baby_c",
+   "description": "生病的奶蛙婴儿（带尖角的抱毯，额头退热贴）",
+   "pose": "",
+   "pose_desc": "",
+   "props": [],
+   "nodes": {
+    "line_mouth_baby": [
+     "ink",
+     "#111111",
+     0,
+     0
+    ],
+    "acc_wrap_baby": [
+     "kiosk",
+     "#7fae6a",
+     0,
+     0.8
+    ],
+    "acc_wrap_hem_baby": [
+     "belly",
+     "#f6efdc",
+     0,
+     0.9
+    ],
+    "acc_wrap_fold_baby": [
+     "belly",
+     "#f6efdc",
+     0,
+     0.9
+    ],
+    "line_wrap_fold_baby": [
+     "ink",
+     "#111111",
+     0,
+     0
+    ],
+    "acc_wrap_tie_baby": [
+     "belly",
+     "#f6efdc",
+     0,
+     0.9
+    ],
+    "acc_wrap_bow_baby": [
+     "belly",
+     "#f6efdc",
+     0,
+     0.9
+    ],
+    "acc_hood_baby": [
+     "kiosk",
+     "#7fae6a",
+     0,
+     0.8
+    ],
+    "acc_hood_tip_baby": [
+     "kiosk",
+     "#7fae6a",
+     0,
+     0.8
+    ],
+    "acc_patch_baby": [
+     "belly",
+     "#8fd3ea",
+     0,
+     1
+    ],
+    "line_patch0_baby": [
+     "ink",
+     "#3a7f98",
+     0,
+     0
+    ],
+    "line_patch1_baby": [
+     "ink",
+     "#3a7f98",
+     0,
+     0
+    ],
+    "line_patch2_baby": [
+     "ink",
+     "#3a7f98",
+     0,
+     0
+    ]
+   },
+   "bodies": {
+    "body_baby": "#f3d27a"
+   }
+  },
+  "rattle": {
+   "file": "rattle.glb",
+   "character": "rattle",
+   "description": "拨浪鼓",
+   "pose": "",
+   "pose_desc": "",
+   "props": [],
+   "nodes": {
+    "prop_rattle_stick_rattle": [
+     "kiosk",
+     "#c08a4c",
+     0,
+     0
+    ],
+    "prop_rattle_knob_rattle": [
+     "kiosk",
+     "#c08a4c",
+     0,
+     0
+    ],
+    "prop_rattle_drum_rattle": [
+     "kiosk",
+     "#cf3f34",
+     0,
+     0.8
+    ],
+    "prop_rattle_skin_rattle": [
+     "belly",
+     "#f7ecd0",
+     0,
+     1
+    ],
+    "prop_rattle_dot_rattle": [
+     "kiosk",
+     "#cf3f34",
+     0,
+     0.9
+    ],
+    "prop_rattle_bead_rattle": [
+     "glow",
+     "#f2c62e",
+     0.2,
+     0
+    ],
+    "prop_rattle_string_rattle": [
+     "ink",
+     "#111111",
+     0,
+     0
+    ]
+   },
+   "bodies": {}
+  },
+  "herder_stand": {
+   "file": "herder_stand.glb",
+   "character": "herder",
+   "description": "赶鹅的人：尖顶竹编斗笠（三圈墨线）、靛蓝围裙，手里一根带红布条的长竹竿；身体偏橄榄绿",
+   "pose": "stand",
+   "pose_desc": "站着，两臂自然下垂",
+   "props": [
+    "pole"
+   ],
+   "nodes": {
+    "line_mouth_herder": [
+     "ink",
+     "#111111",
+     0,
+     0
+    ],
+    "acc_dou_herder": [
+     "kiosk",
+     "#d9c07a",
+     0,
+     0.6
+    ],
+    "line_dou_herder": [
+     "ink",
+     "#111111",
+     0,
+     0
+    ],
+    "acc_apron_herder": [
+     "kiosk",
+     "#3f5f8a",
+     0,
+     0.8
+    ],
+    "acc_apron_pocket_herder": [
+     "belly",
+     "#9db4d2",
+     0,
+     0.8
+    ],
+    "acc_apron_hem_herder": [
+     "dark",
+     "#2c4568",
+     0,
+     0.8
+    ],
+    "acc_apron_strap1_herder": [
+     "kiosk",
+     "#3f5f8a",
+     0,
+     0.8
+    ],
+    "acc_apron_strap-1_herder": [
+     "kiosk",
+     "#3f5f8a",
+     0,
+     0.8
+    ],
+    "acc_apron_belt_herder": [
+     "dark",
+     "#2c4568",
+     0,
+     0.8
+    ],
+    "prop_pole_herder": [
+     "kiosk",
+     "#c9a75a",
+     0,
+     0.7
+    ],
+    "prop_pole_node_herder": [
+     "dark",
+     "#5e4719",
+     0,
+     0
+    ],
+    "prop_pole_cloth_herder": [
+     "kiosk",
+     "#d8322a",
+     0,
+     0.9
+    ]
+   },
+   "bodies": {
+    "body_herder": "#b9b24a"
+   }
+  },
+  "herder_stop": {
+   "file": "herder_stop.glb",
+   "character": "herder",
+   "description": "赶鹅的人：尖顶竹编斗笠（三圈墨线）、靛蓝围裙，手里一根带红布条的长竹竿；身体偏橄榄绿",
+   "pose": "herd_stop",
+   "pose_desc": "右手平举向身体右侧、横握竿，左手举起掌心向前（停）",
+   "props": [
+    "pole"
+   ],
+   "nodes": {
+    "line_mouth_herder": [
+     "ink",
+     "#111111",
+     0,
+     0
+    ],
+    "acc_dou_herder": [
+     "kiosk",
+     "#d9c07a",
+     0,
+     0.6
+    ],
+    "line_dou_herder": [
+     "ink",
+     "#111111",
+     0,
+     0
+    ],
+    "acc_apron_herder": [
+     "kiosk",
+     "#3f5f8a",
+     0,
+     0.8
+    ],
+    "acc_apron_pocket_herder": [
+     "belly",
+     "#9db4d2",
+     0,
+     0.8
+    ],
+    "acc_apron_hem_herder": [
+     "dark",
+     "#2c4568",
+     0,
+     0.8
+    ],
+    "acc_apron_strap1_herder": [
+     "kiosk",
+     "#3f5f8a",
+     0,
+     0.8
+    ],
+    "acc_apron_strap-1_herder": [
+     "kiosk",
+     "#3f5f8a",
+     0,
+     0.8
+    ],
+    "acc_apron_belt_herder": [
+     "dark",
+     "#2c4568",
+     0,
+     0.8
+    ],
+    "prop_pole_herder": [
+     "kiosk",
+     "#c9a75a",
+     0,
+     0.7
+    ],
+    "prop_pole_node_herder": [
+     "dark",
+     "#5e4719",
+     0,
+     0
+    ],
+    "prop_pole_cloth_herder": [
+     "kiosk",
+     "#d8322a",
+     0,
+     0.9
+    ]
+   },
+   "bodies": {
+    "body_herder": "#b9b24a"
+   }
+  },
+  "herder_shoo": {
+   "file": "herder_shoo.glb",
+   "character": "herder",
+   "description": "赶鹅的人：尖顶竹编斗笠（三圈墨线）、靛蓝围裙，手里一根带红布条的长竹竿；身体偏橄榄绿",
+   "pose": "herd_shoo",
+   "pose_desc": "身体前倾，右手把竿斜着伸向前下方",
+   "props": [
+    "pole"
+   ],
+   "nodes": {
+    "line_mouth_herder": [
+     "ink",
+     "#111111",
+     0,
+     0
+    ],
+    "acc_dou_herder": [
+     "kiosk",
+     "#d9c07a",
+     0,
+     0.6
+    ],
+    "line_dou_herder": [
+     "ink",
+     "#111111",
+     0,
+     0
+    ],
+    "acc_apron_herder": [
+     "kiosk",
+     "#3f5f8a",
+     0,
+     0.8
+    ],
+    "acc_apron_pocket_herder": [
+     "belly",
+     "#9db4d2",
+     0,
+     0.8
+    ],
+    "acc_apron_hem_herder": [
+     "dark",
+     "#2c4568",
+     0,
+     0.8
+    ],
+    "acc_apron_strap1_herder": [
+     "kiosk",
+     "#3f5f8a",
+     0,
+     0.8
+    ],
+    "acc_apron_strap-1_herder": [
+     "kiosk",
+     "#3f5f8a",
+     0,
+     0.8
+    ],
+    "acc_apron_belt_herder": [
+     "dark",
+     "#2c4568",
+     0,
+     0.8
+    ],
+    "prop_pole_herder": [
+     "kiosk",
+     "#c9a75a",
+     0,
+     0.7
+    ],
+    "prop_pole_node_herder": [
+     "dark",
+     "#5e4719",
+     0,
+     0
+    ],
+    "prop_pole_cloth_herder": [
+     "kiosk",
+     "#d8322a",
+     0,
+     0.9
+    ]
+   },
+   "bodies": {
+    "body_herder": "#b9b24a"
+   }
+  },
+  "herder_walk": {
+   "file": "herder_walk.glb",
+   "character": "herder",
+   "description": "赶鹅的人：尖顶竹编斗笠（三圈墨线）、靛蓝围裙，手里一根带红布条的长竹竿；身体偏橄榄绿",
+   "pose": "herd_walk",
+   "pose_desc": "迈步走，右手把竿扛在右肩上",
+   "props": [
+    "pole"
+   ],
+   "nodes": {
+    "line_mouth_herder": [
+     "ink",
+     "#111111",
+     0,
+     0
+    ],
+    "acc_dou_herder": [
+     "kiosk",
+     "#d9c07a",
+     0,
+     0.6
+    ],
+    "line_dou_herder": [
+     "ink",
+     "#111111",
+     0,
+     0
+    ],
+    "acc_apron_herder": [
+     "kiosk",
+     "#3f5f8a",
+     0,
+     0.8
+    ],
+    "acc_apron_pocket_herder": [
+     "belly",
+     "#9db4d2",
+     0,
+     0.8
+    ],
+    "acc_apron_hem_herder": [
+     "dark",
+     "#2c4568",
+     0,
+     0.8
+    ],
+    "acc_apron_strap1_herder": [
+     "kiosk",
+     "#3f5f8a",
+     0,
+     0.8
+    ],
+    "acc_apron_strap-1_herder": [
+     "kiosk",
+     "#3f5f8a",
+     0,
+     0.8
+    ],
+    "acc_apron_belt_herder": [
+     "dark",
+     "#2c4568",
+     0,
+     0.8
+    ],
+    "prop_pole_herder": [
+     "kiosk",
+     "#c9a75a",
+     0,
+     0.7
+    ],
+    "prop_pole_node_herder": [
+     "dark",
+     "#5e4719",
+     0,
+     0
+    ],
+    "prop_pole_cloth_herder": [
+     "kiosk",
+     "#d8322a",
+     0,
+     0.9
+    ]
+   },
+   "bodies": {
+    "body_herder": "#b9b24a"
+   }
+  },
+  "goose_walk1": {
+   "file": "goose_walk1.glb",
+   "character": "goose_walk1",
+   "description": "鹅（低面数）：走路，左脚在前",
+   "pose": "",
+   "pose_desc": "",
+   "props": [],
+   "nodes": {
+    "goose_body_goose": [
+     "belly",
+     "#f7f5ec",
+     0,
+     0.8
+    ],
+    "goose_head_goose": [
+     "belly",
+     "#f7f5ec",
+     0,
+     0.8
+    ],
+    "goose_eye1_goose": [
+     "ink",
+     "#111111",
+     0,
+     0
+    ],
+    "goose_eye-1_goose": [
+     "ink",
+     "#111111",
+     0,
+     0
+    ],
+    "goose_beak_goose": [
+     "kiosk",
+     "#ee8a2a",
+     0,
+     0.7
+    ],
+    "goose_knob_goose": [
+     "kiosk",
+     "#ee8a2a",
+     0,
+     0.7
+    ],
+    "goose_wing1_goose": [
+     "belly",
+     "#e6e2d4",
+     0,
+     0.8
+    ],
+    "goose_wing-1_goose": [
+     "belly",
+     "#e6e2d4",
+     0,
+     0.8
+    ],
+    "goose_legs_goose": [
+     "kiosk",
+     "#ee8a2a",
+     0,
+     0.7
+    ]
+   },
+   "bodies": {}
+  },
+  "goose_walk2": {
+   "file": "goose_walk2.glb",
+   "character": "goose_walk2",
+   "description": "鹅（低面数）：走路，右脚在前",
+   "pose": "",
+   "pose_desc": "",
+   "props": [],
+   "nodes": {
+    "goose_body_goose": [
+     "belly",
+     "#f7f5ec",
+     0,
+     0.8
+    ],
+    "goose_head_goose": [
+     "belly",
+     "#f7f5ec",
+     0,
+     0.8
+    ],
+    "goose_eye1_goose": [
+     "ink",
+     "#111111",
+     0,
+     0
+    ],
+    "goose_eye-1_goose": [
+     "ink",
+     "#111111",
+     0,
+     0
+    ],
+    "goose_beak_goose": [
+     "kiosk",
+     "#ee8a2a",
+     0,
+     0.7
+    ],
+    "goose_knob_goose": [
+     "kiosk",
+     "#ee8a2a",
+     0,
+     0.7
+    ],
+    "goose_wing1_goose": [
+     "belly",
+     "#e6e2d4",
+     0,
+     0.8
+    ],
+    "goose_wing-1_goose": [
+     "belly",
+     "#e6e2d4",
+     0,
+     0.8
+    ],
+    "goose_legs_goose": [
+     "kiosk",
+     "#ee8a2a",
+     0,
+     0.7
+    ]
+   },
+   "bodies": {}
+  },
+  "goose_look": {
+   "file": "goose_look.glb",
+   "character": "goose_look",
+   "description": "鹅（低面数）：站着，头向自己的左边转 80 度",
+   "pose": "",
+   "pose_desc": "",
+   "props": [],
+   "nodes": {
+    "goose_body_goose": [
+     "belly",
+     "#f7f5ec",
+     0,
+     0.8
+    ],
+    "goose_head_goose": [
+     "belly",
+     "#f7f5ec",
+     0,
+     0.8
+    ],
+    "goose_eye1_goose": [
+     "ink",
+     "#111111",
+     0,
+     0
+    ],
+    "goose_eye-1_goose": [
+     "ink",
+     "#111111",
+     0,
+     0
+    ],
+    "goose_beak_goose": [
+     "kiosk",
+     "#ee8a2a",
+     0,
+     0.7
+    ],
+    "goose_knob_goose": [
+     "kiosk",
+     "#ee8a2a",
+     0,
+     0.7
+    ],
+    "goose_wing1_goose": [
+     "belly",
+     "#e6e2d4",
+     0,
+     0.8
+    ],
+    "goose_wing-1_goose": [
+     "belly",
+     "#e6e2d4",
+     0,
+     0.8
+    ],
+    "goose_legs_goose": [
+     "kiosk",
+     "#ee8a2a",
+     0,
+     0.7
+    ]
+   },
+   "bodies": {}
+  },
+  "goose_hiss": {
+   "file": "goose_hiss.glb",
+   "character": "goose_hiss",
+   "description": "鹅（低面数）：脖子前伸压低，张嘴，翅膀半张",
+   "pose": "",
+   "pose_desc": "",
+   "props": [],
+   "nodes": {
+    "goose_body_goose": [
+     "belly",
+     "#f7f5ec",
+     0,
+     0.8
+    ],
+    "goose_head_goose": [
+     "belly",
+     "#f7f5ec",
+     0,
+     0.8
+    ],
+    "goose_eye1_goose": [
+     "ink",
+     "#111111",
+     0,
+     0
+    ],
+    "goose_eye-1_goose": [
+     "ink",
+     "#111111",
+     0,
+     0
+    ],
+    "goose_beak_goose": [
+     "kiosk",
+     "#ee8a2a",
+     0,
+     0.7
+    ],
+    "goose_beak_lo_goose": [
+     "kiosk",
+     "#ee8a2a",
+     0,
+     0.7
+    ],
+    "goose_knob_goose": [
+     "kiosk",
+     "#ee8a2a",
+     0,
+     0.7
+    ],
+    "goose_wing1_goose": [
+     "belly",
+     "#e6e2d4",
+     0,
+     0.8
+    ],
+    "goose_wing-1_goose": [
+     "belly",
+     "#e6e2d4",
+     0,
+     0.8
+    ],
+    "goose_legs_goose": [
+     "kiosk",
+     "#ee8a2a",
+     0,
+     0.7
+    ]
+   },
+   "bodies": {}
+  },
+  "goose_flap": {
+   "file": "goose_flap.glb",
+   "character": "goose_flap",
+   "description": "鹅（低面数）：受惊，身体抬起，翅膀全张，脖子向上",
+   "pose": "",
+   "pose_desc": "",
+   "props": [],
+   "nodes": {
+    "goose_body_goose": [
+     "belly",
+     "#f7f5ec",
+     0,
+     0.8
+    ],
+    "goose_head_goose": [
+     "belly",
+     "#f7f5ec",
+     0,
+     0.8
+    ],
+    "goose_eye1_goose": [
+     "ink",
+     "#111111",
+     0,
+     0
+    ],
+    "goose_eye-1_goose": [
+     "ink",
+     "#111111",
+     0,
+     0
+    ],
+    "goose_beak_goose": [
+     "kiosk",
+     "#ee8a2a",
+     0,
+     0.7
+    ],
+    "goose_knob_goose": [
+     "kiosk",
+     "#ee8a2a",
+     0,
+     0.7
+    ],
+    "goose_wing1_goose": [
+     "belly",
+     "#e6e2d4",
+     0,
+     0.8
+    ],
+    "goose_wing-1_goose": [
+     "belly",
+     "#e6e2d4",
+     0,
+     0.8
+    ],
+    "goose_legs_goose": [
+     "kiosk",
+     "#ee8a2a",
+     0,
+     0.7
+    ]
+   },
+   "bodies": {}
+  },
+  "gosling": {
+   "file": "gosling.glb",
+   "character": "gosling",
+   "description": "小鹅（低面数）：绒黄，圆身大头，站高 0.30",
+   "pose": "",
+   "pose_desc": "",
+   "props": [],
+   "nodes": {
+    "goose_body_goose": [
+     "belly",
+     "#f2d95c",
+     0,
+     0.8
+    ],
+    "goose_head_goose": [
+     "belly",
+     "#f2d95c",
+     0,
+     0.8
+    ],
+    "goose_wing1_goose": [
+     "belly",
+     "#e8c94a",
+     0,
+     0.8
+    ],
+    "goose_eye1_goose": [
+     "ink",
+     "#111111",
+     0,
+     0
+    ],
+    "goose_wing-1_goose": [
+     "belly",
+     "#e8c94a",
+     0,
+     0.8
+    ],
+    "goose_eye-1_goose": [
+     "ink",
+     "#111111",
+     0,
+     0
+    ],
+    "goose_beak_goose": [
+     "kiosk",
+     "#e59a3a",
+     0,
+     0.7
+    ],
+    "goose_legs_goose": [
+     "kiosk",
+     "#e59a3a",
+     0,
+     0.7
+    ]
+   },
+   "bodies": {}
+  },
+  "goose_lead": {
+   "file": "goose_lead.glb",
+   "character": "goose_lead",
+   "description": "领头的公鹅（低面数）：走路，额头的包大一倍、深橙色，体型 1.15 倍",
+   "pose": "",
+   "pose_desc": "",
+   "props": [],
+   "nodes": {
+    "goose_body_goose": [
+     "belly",
+     "#f7f5ec",
+     0,
+     0.8
+    ],
+    "goose_head_goose": [
+     "belly",
+     "#f7f5ec",
+     0,
+     0.8
+    ],
+    "goose_eye1_goose": [
+     "ink",
+     "#111111",
+     0,
+     0
+    ],
+    "goose_eye-1_goose": [
+     "ink",
+     "#111111",
+     0,
+     0
+    ],
+    "goose_beak_goose": [
+     "kiosk",
+     "#ee8a2a",
+     0,
+     0.7
+    ],
+    "goose_knob_goose": [
+     "kiosk",
+     "#d8642a",
+     0,
+     0.7
+    ],
+    "goose_wing1_goose": [
+     "belly",
+     "#e6e2d4",
+     0,
+     0.8
+    ],
+    "goose_wing-1_goose": [
+     "belly",
+     "#e6e2d4",
+     0,
+     0.8
+    ],
+    "goose_legs_goose": [
+     "kiosk",
+     "#ee8a2a",
+     0,
+     0.7
+    ]
+   },
+   "bodies": {}
+  },
+  "laofei_stopup": {
+   "file": "laofei_stopup.glb",
+   "character": "laofei",
+   "description": "交警老费：大盖帽（银边、黄帽徽、黑帽檐）、荧光黄绿反光背心（两横两竖银条）；身体颜色偏深橙",
+   "pose": "signup",
+   "pose_desc": "右手把牌子高高举起",
+   "props": [
+    "stop"
+   ],
+   "nodes": {
+    "line_mouth_laofei": [
+     "ink",
+     "#111111",
+     0,
+     0
+    ],
+    "acc_cap_band_laofei": [
+     "dark",
+     "#1a2342",
+     0,
+     0.6
+    ],
+    "acc_cap_crown_laofei": [
+     "kiosk",
+     "#26335c",
+     0,
+     0.8
+    ],
+    "acc_cap_trim_laofei": [
+     "belly",
+     "#e9edf2",
+     0,
+     0.8
+    ],
+    "acc_cap_visor_laofei": [
+     "ink",
+     "#14161c",
+     0,
+     0
+    ],
+    "acc_cap_badge_laofei": [
+     "belly",
+     "#f2d25a",
+     0,
+     1
+    ],
+    "acc_vest_laofei": [
+     "belly",
+     "#c3e83c",
+     0,
+     0.5
+    ],
+    "acc_vest_stripe0_laofei": [
+     "belly",
+     "#e9edf2",
+     0,
+     0.6
+    ],
+    "acc_vest_stripe1_laofei": [
+     "belly",
+     "#e9edf2",
+     0,
+     0.6
+    ],
+    "acc_vest_strap0_laofei": [
+     "belly",
+     "#e9edf2",
+     0,
+     0.6
+    ],
+    "acc_vest_strap1_laofei": [
+     "belly",
+     "#e9edf2",
+     0,
+     0.6
+    ],
+    "prop_stop_stick_laofei": [
+     "belly",
+     "#f4f4ee",
+     0,
+     0
+    ],
+    "prop_stop_disc_laofei": [
+     "kiosk",
+     "#d8322a",
+     0,
+     1
+    ],
+    "prop_stop_bar_f_laofei": [
+     "belly",
+     "#f7f7f2",
+     0,
+     1
+    ],
+    "prop_stop_bar_b_laofei": [
+     "belly",
+     "#f7f7f2",
+     0,
+     1
+    ]
+   },
+   "bodies": {
+    "body_laofei": "#d99a3a"
+   }
+  },
+  "laofei_stopdown": {
+   "file": "laofei_stopdown.glb",
+   "character": "laofei",
+   "description": "交警老费：大盖帽（银边、黄帽徽、黑帽檐）、荧光黄绿反光背心（两横两竖银条）；身体颜色偏深橙",
+   "pose": "stand",
+   "pose_desc": "站着，两臂自然下垂",
+   "props": [
+    "stop"
+   ],
+   "nodes": {
+    "line_mouth_laofei": [
+     "ink",
+     "#111111",
+     0,
+     0
+    ],
+    "acc_cap_band_laofei": [
+     "dark",
+     "#1a2342",
+     0,
+     0.6
+    ],
+    "acc_cap_crown_laofei": [
+     "kiosk",
+     "#26335c",
+     0,
+     0.8
+    ],
+    "acc_cap_trim_laofei": [
+     "belly",
+     "#e9edf2",
+     0,
+     0.8
+    ],
+    "acc_cap_visor_laofei": [
+     "ink",
+     "#14161c",
+     0,
+     0
+    ],
+    "acc_cap_badge_laofei": [
+     "belly",
+     "#f2d25a",
+     0,
+     1
+    ],
+    "acc_vest_laofei": [
+     "belly",
+     "#c3e83c",
+     0,
+     0.5
+    ],
+    "acc_vest_stripe0_laofei": [
+     "belly",
+     "#e9edf2",
+     0,
+     0.6
+    ],
+    "acc_vest_stripe1_laofei": [
+     "belly",
+     "#e9edf2",
+     0,
+     0.6
+    ],
+    "acc_vest_strap0_laofei": [
+     "belly",
+     "#e9edf2",
+     0,
+     0.6
+    ],
+    "acc_vest_strap1_laofei": [
+     "belly",
+     "#e9edf2",
+     0,
+     0.6
+    ],
+    "prop_stop_stick_laofei": [
+     "belly",
+     "#f4f4ee",
+     0,
+     0
+    ],
+    "prop_stop_disc_laofei": [
+     "kiosk",
+     "#d8322a",
+     0,
+     1
+    ],
+    "prop_stop_bar_f_laofei": [
+     "belly",
+     "#f7f7f2",
+     0,
+     1
+    ],
+    "prop_stop_bar_b_laofei": [
+     "belly",
+     "#f7f7f2",
+     0,
+     1
+    ]
+   },
+   "bodies": {
+    "body_laofei": "#d99a3a"
+   }
+  },
+  "laofei_wave": {
+   "file": "laofei_wave.glb",
+   "character": "laofei",
+   "description": "交警老费：大盖帽（银边、黄帽徽、黑帽檐）、荧光黄绿反光背心（两横两竖银条）；身体颜色偏深橙",
+   "pose": "wave",
+   "pose_desc": "右手举起挥手",
+   "props": [],
+   "nodes": {
+    "line_mouth_laofei": [
+     "ink",
+     "#111111",
+     0,
+     0
+    ],
+    "acc_cap_band_laofei": [
+     "dark",
+     "#1a2342",
+     0,
+     0.6
+    ],
+    "acc_cap_crown_laofei": [
+     "kiosk",
+     "#26335c",
+     0,
+     0.8
+    ],
+    "acc_cap_trim_laofei": [
+     "belly",
+     "#e9edf2",
+     0,
+     0.8
+    ],
+    "acc_cap_visor_laofei": [
+     "ink",
+     "#14161c",
+     0,
+     0
+    ],
+    "acc_cap_badge_laofei": [
+     "belly",
+     "#f2d25a",
+     0,
+     1
+    ],
+    "acc_vest_laofei": [
+     "belly",
+     "#c3e83c",
+     0,
+     0.5
+    ],
+    "acc_vest_stripe0_laofei": [
+     "belly",
+     "#e9edf2",
+     0,
+     0.6
+    ],
+    "acc_vest_stripe1_laofei": [
+     "belly",
+     "#e9edf2",
+     0,
+     0.6
+    ],
+    "acc_vest_strap0_laofei": [
+     "belly",
+     "#e9edf2",
+     0,
+     0.6
+    ],
+    "acc_vest_strap1_laofei": [
+     "belly",
+     "#e9edf2",
+     0,
+     0.6
+    ]
+   },
+   "bodies": {
+    "body_laofei": "#d99a3a"
+   }
+  },
+  "daye_orange": {
+   "file": "daye_orange.glb",
+   "character": "daye",
+   "description": "带路大爷：宽檐草帽（红帽带）、脖子上搭白毛巾；身体晒成棕色",
+   "pose": "holdup",
+   "pose_desc": "双手把东西举到脸前",
+   "props": [
+    "oranges"
+   ],
+   "nodes": {
+    "line_mouth_daye": [
+     "ink",
+     "#111111",
+     0,
+     0
+    ],
+    "acc_straw_daye": [
+     "kiosk",
+     "#e0c684",
+     0,
+     0.6
+    ],
+    "acc_straw_band_daye": [
+     "dark",
+     "#8a3a2c",
+     0,
+     0.6
+    ],
+    "line_straw_daye": [
+     "ink",
+     "#111111",
+     0,
+     0
+    ],
+    "acc_towel_daye": [
+     "belly",
+     "#f1efe6",
+     0,
+     0.6
+    ],
+    "acc_towel_end0_daye": [
+     "belly",
+     "#f1efe6",
+     0,
+     0.6
+    ],
+    "acc_towel_mark0_daye": [
+     "dark",
+     "#b8402f",
+     0,
+     0
+    ],
+    "acc_towel_end1_daye": [
+     "belly",
+     "#f1efe6",
+     0,
+     0.6
+    ],
+    "acc_towel_mark1_daye": [
+     "dark",
+     "#b8402f",
+     0,
+     0
+    ],
+    "prop_orange_daye": [
+     "kiosk",
+     "#ee8a2a",
+     0,
+     0.9
+    ],
+    "prop_orange_net_daye": [
+     "kiosk",
+     "#cf3f34",
+     0,
+     0.7
+    ]
+   },
+   "bodies": {
+    "body_daye": "#c08a4c"
+   }
+  },
+  "mama_broom": {
+   "file": "mama_broom.glb",
+   "character": "mama",
+   "description": "路通他妈：小卷发、红围裙（米色口袋）；身体颜色和路通一样",
+   "pose": "front",
+   "pose_desc": "双手在身前捧着东西，直视",
+   "props": [
+    "broom"
+   ],
+   "nodes": {
+    "line_mouth_mama": [
+     "ink",
+     "#111111",
+     0,
+     0
+    ],
+    "acc_perm_mama": [
+     "dark",
+     "#3a2a26",
+     0,
+     0.5
+    ],
+    "acc_apron_mama": [
+     "kiosk",
+     "#d2463e",
+     0,
+     0.8
+    ],
+    "acc_apron_pocket_mama": [
+     "belly",
+     "#f6e7c8",
+     0,
+     0.8
+    ],
+    "acc_apron_hem_mama": [
+     "belly",
+     "#f6e7c8",
+     0,
+     0.8
+    ],
+    "acc_apron_strap1_mama": [
+     "kiosk",
+     "#d2463e",
+     0,
+     0.8
+    ],
+    "acc_apron_strap-1_mama": [
+     "kiosk",
+     "#d2463e",
+     0,
+     0.8
+    ],
+    "acc_apron_belt_mama": [
+     "kiosk",
+     "#d2463e",
+     0,
+     0.8
+    ],
+    "prop_broom_mama": [
+     "kiosk",
+     "#b98a5c",
+     0,
+     0
+    ],
+    "prop_broom_head_mama": [
+     "kiosk",
+     "#d9b45a",
+     0,
+     0.8
+    ]
+   },
+   "bodies": {
+    "body_mama": "#dcd889"
+   }
+  },
+  "shepherd_stand": {
+   "file": "shepherd_stand.glb",
+   "character": "shepherd",
+   "description": "放羊的：翻边毡帽、羊皮坎肩（白毛边），手里一根弯头羊鞭",
+   "pose": "stand",
+   "pose_desc": "站着，两臂自然下垂",
+   "props": [
+    "crook"
+   ],
+   "nodes": {
+    "line_mouth_shepherd": [
+     "ink",
+     "#111111",
+     0,
+     0
+    ],
+    "acc_felt_shepherd": [
+     "dark",
+     "#6b4a34",
+     0,
+     0.6
+    ],
+    "acc_felt_brim_shepherd": [
+     "kiosk",
+     "#8a6a48",
+     0,
+     0.6
+    ],
+    "acc_skin_shepherd": [
+     "kiosk",
+     "#b98a5c",
+     0,
+     0.7
+    ],
+    "acc_skin_hem_shepherd": [
+     "belly",
+     "#f1e6cc",
+     0,
+     0.9
+    ],
+    "acc_skin_neck_shepherd": [
+     "belly",
+     "#f1e6cc",
+     0,
+     0.9
+    ],
+    "prop_crook_shepherd": [
+     "kiosk",
+     "#8a5a34",
+     0,
+     0
+    ]
+   },
+   "bodies": {
+    "body_shepherd": "#d2a25e"
+   }
+  },
+  "shepherd_wave": {
+   "file": "shepherd_wave.glb",
+   "character": "shepherd",
+   "description": "放羊的：翻边毡帽、羊皮坎肩（白毛边），手里一根弯头羊鞭",
+   "pose": "wave",
+   "pose_desc": "右手举起挥手",
+   "props": [
+    "crook"
+   ],
+   "nodes": {
+    "line_mouth_shepherd": [
+     "ink",
+     "#111111",
+     0,
+     0
+    ],
+    "acc_felt_shepherd": [
+     "dark",
+     "#6b4a34",
+     0,
+     0.6
+    ],
+    "acc_felt_brim_shepherd": [
+     "kiosk",
+     "#8a6a48",
+     0,
+     0.6
+    ],
+    "acc_skin_shepherd": [
+     "kiosk",
+     "#b98a5c",
+     0,
+     0.7
+    ],
+    "acc_skin_hem_shepherd": [
+     "belly",
+     "#f1e6cc",
+     0,
+     0.9
+    ],
+    "acc_skin_neck_shepherd": [
+     "belly",
+     "#f1e6cc",
+     0,
+     0.9
+    ],
+    "prop_crook_shepherd": [
+     "kiosk",
+     "#8a5a34",
+     0,
+     0
+    ]
+   },
+   "bodies": {
+    "body_shepherd": "#d2a25e"
+   }
+  },
+  "auntie_noodle": {
+   "file": "auntie_noodle.glb",
+   "character": "auntie",
+   "description": "雾里卖泡面的大妈：红花头巾、蓝围裙，手里一桶泡面",
+   "pose": "noodle",
+   "pose_desc": "双手在身前捧着面桶，低头",
+   "props": [
+    "noodle"
+   ],
+   "nodes": {
+    "line_mouth_auntie": [
+     "ink",
+     "#111111",
+     0,
+     0
+    ],
+    "acc_kerchief_auntie": [
+     "kiosk",
+     "#c8413a",
+     0,
+     0.8
+    ],
+    "acc_kerchief_dot_auntie": [
+     "belly",
+     "#f1e6cc",
+     0,
+     0.9
+    ],
+    "acc_kerchief_tie_auntie": [
+     "kiosk",
+     "#c8413a",
+     0,
+     0.8
+    ],
+    "acc_bapron_auntie": [
+     "kiosk",
+     "#3f6ea8",
+     0,
+     0.8
+    ],
+    "acc_bapron_pocket_auntie": [
+     "belly",
+     "#f1e6cc",
+     0,
+     0.8
+    ],
+    "prop_bowl_auntie": [
+     "kiosk",
+     "#c8372c",
+     0,
+     0.7
+    ],
+    "prop_bowl_band_auntie": [
+     "belly",
+     "#f8eccb",
+     0,
+     0.8
+    ],
+    "prop_bowl_soup_auntie": [
+     "glow",
+     "#e0a24a",
+     0.2,
+     0
+    ],
+    "prop_bowl_noodle_auntie": [
+     "belly",
+     "#f6dd8e",
+     0,
+     0.8
+    ],
+    "prop_fork_auntie": [
+     "belly",
+     "#f4f4ee",
+     0,
+     0.8
+    ]
+   },
+   "bodies": {
+    "body_auntie": "#e2b070"
+   }
+  },
+  "auntie_up": {
+   "file": "auntie_up.glb",
+   "character": "auntie",
+   "description": "雾里卖泡面的大妈：红花头巾、蓝围裙，手里一桶泡面",
+   "pose": "holdup",
+   "pose_desc": "双手把东西举到脸前",
+   "props": [
+    "noodle"
+   ],
+   "nodes": {
+    "line_mouth_auntie": [
+     "ink",
+     "#111111",
+     0,
+     0
+    ],
+    "acc_kerchief_auntie": [
+     "kiosk",
+     "#c8413a",
+     0,
+     0.8
+    ],
+    "acc_kerchief_dot_auntie": [
+     "belly",
+     "#f1e6cc",
+     0,
+     0.9
+    ],
+    "acc_kerchief_tie_auntie": [
+     "kiosk",
+     "#c8413a",
+     0,
+     0.8
+    ],
+    "acc_bapron_auntie": [
+     "kiosk",
+     "#3f6ea8",
+     0,
+     0.8
+    ],
+    "acc_bapron_pocket_auntie": [
+     "belly",
+     "#f1e6cc",
+     0,
+     0.8
+    ],
+    "prop_bowl_auntie": [
+     "kiosk",
+     "#c8372c",
+     0,
+     0.7
+    ],
+    "prop_bowl_band_auntie": [
+     "belly",
+     "#f8eccb",
+     0,
+     0.8
+    ],
+    "prop_bowl_soup_auntie": [
+     "glow",
+     "#e0a24a",
+     0.2,
+     0
+    ],
+    "prop_bowl_noodle_auntie": [
+     "belly",
+     "#f6dd8e",
+     0,
+     0.8
+    ],
+    "prop_fork_auntie": [
+     "belly",
+     "#f4f4ee",
+     0,
+     0.8
+    ]
+   },
+   "bodies": {
+    "body_auntie": "#e2b070"
+   }
+  },
+  "doctor_wave": {
+   "file": "doctor_wave.glb",
+   "character": "doctor",
+   "description": "医生：浅蓝口罩、白大褂、听诊器；身体浅黄绿",
+   "pose": "wave",
+   "pose_desc": "右手举起挥手",
+   "props": [],
+   "nodes": {
+    "line_mouth_doctor": [
+     "ink",
+     "#111111",
+     0,
+     0
+    ],
+    "acc_coat_doctor": [
+     "belly",
+     "#f4f6f4",
+     0,
+     0.8
+    ],
+    "acc_coat_pocket_doctor": [
+     "belly",
+     "#dfe6e6",
+     0,
+     0.8
+    ],
+    "acc_steth_doctor": [
+     "ink",
+     "#1c1c20",
+     0,
+     0
+    ],
+    "acc_steth_disc_doctor": [
+     "belly",
+     "#cfd6da",
+     0,
+     0
+    ],
+    "acc_mask_doctor": [
+     "belly",
+     "#a9d6e0",
+     0,
+     0.9
+    ],
+    "acc_mask_fold0_doctor": [
+     "ink",
+     "#30484e",
+     0,
+     0
+    ],
+    "acc_mask_fold1_doctor": [
+     "ink",
+     "#30484e",
+     0,
+     0
+    ]
+   },
+   "bodies": {
+    "body_doctor": "#cfd89a"
+   }
+  },
+  "toller_stand": {
+   "file": "toller_stand.glb",
+   "character": "toller",
+   "description": "收费亭里的人：深蓝短檐帽（黄帽带）、浅蓝制服、领带、胸牌",
+   "pose": "stand",
+   "pose_desc": "站着，两臂自然下垂",
+   "props": [],
+   "nodes": {
+    "line_mouth_toller": [
+     "ink",
+     "#111111",
+     0,
+     0
+    ],
+    "acc_tcap_toller": [
+     "kiosk",
+     "#2f4a7c",
+     0,
+     0.7
+    ],
+    "acc_tcap_band_toller": [
+     "belly",
+     "#f2d25a",
+     0,
+     0.9
+    ],
+    "acc_tcap_visor_toller": [
+     "ink",
+     "#14161c",
+     0,
+     0
+    ],
+    "acc_shirt_toller": [
+     "belly",
+     "#b9d3ea",
+     0,
+     0.8
+    ],
+    "acc_tie_toller": [
+     "kiosk",
+     "#2f4a7c",
+     0,
+     0.8
+    ],
+    "acc_tag_toller": [
+     "belly",
+     "#fbf8ea",
+     0,
+     0.9
+    ]
+   },
+   "bodies": {
+    "body_toller": "#e6cf86"
+   }
+  },
+  "toller_wave": {
+   "file": "toller_wave.glb",
+   "character": "toller",
+   "description": "收费亭里的人：深蓝短檐帽（黄帽带）、浅蓝制服、领带、胸牌",
+   "pose": "wave",
+   "pose_desc": "右手举起挥手",
+   "props": [],
+   "nodes": {
+    "line_mouth_toller": [
+     "ink",
+     "#111111",
+     0,
+     0
+    ],
+    "acc_tcap_toller": [
+     "kiosk",
+     "#2f4a7c",
+     0,
+     0.7
+    ],
+    "acc_tcap_band_toller": [
+     "belly",
+     "#f2d25a",
+     0,
+     0.9
+    ],
+    "acc_tcap_visor_toller": [
+     "ink",
+     "#14161c",
+     0,
+     0
+    ],
+    "acc_shirt_toller": [
+     "belly",
+     "#b9d3ea",
+     0,
+     0.8
+    ],
+    "acc_tie_toller": [
+     "kiosk",
+     "#2f4a7c",
+     0,
+     0.8
+    ],
+    "acc_tag_toller": [
+     "belly",
+     "#fbf8ea",
+     0,
+     0.9
+    ]
+   },
+   "bodies": {
+    "body_toller": "#e6cf86"
+   }
+  },
+  "hiker_stand": {
+   "file": "hiker_stand.glb",
+   "character": "hiker",
+   "description": "招手搭车的人：绿毛线护耳帽、红色大背包（卷着垫子）",
+   "pose": "stand",
+   "pose_desc": "站着，两臂自然下垂",
+   "props": [],
+   "nodes": {
+    "line_mouth_hiker": [
+     "ink",
+     "#111111",
+     0,
+     0
+    ],
+    "acc_bob_hiker": [
+     "kiosk",
+     "#4f9a5a",
+     0,
+     0.8
+    ],
+    "acc_bob_rim_hiker": [
+     "belly",
+     "#f1e6cc",
+     0,
+     0.8
+    ],
+    "acc_bob_flap_hiker": [
+     "kiosk",
+     "#4f9a5a",
+     0,
+     0.8
+    ],
+    "acc_pack_strap1_hiker": [
+     "dark",
+     "#7a241e",
+     0,
+     0.7
+    ],
+    "acc_pack_strap-1_hiker": [
+     "dark",
+     "#7a241e",
+     0,
+     0.7
+    ],
+    "acc_pack_hiker": [
+     "kiosk",
+     "#cf3f34",
+     0,
+     0.8
+    ],
+    "acc_pack_mat_hiker": [
+     "belly",
+     "#8fb4c8",
+     0,
+     0.8
+    ]
+   },
+   "bodies": {
+    "body_hiker": "#c59c86"
+   }
+  },
+  "hiker_wave": {
+   "file": "hiker_wave.glb",
+   "character": "hiker",
+   "description": "招手搭车的人：绿毛线护耳帽、红色大背包（卷着垫子）",
+   "pose": "wave",
+   "pose_desc": "右手举起挥手",
+   "props": [],
+   "nodes": {
+    "line_mouth_hiker": [
+     "ink",
+     "#111111",
+     0,
+     0
+    ],
+    "acc_bob_hiker": [
+     "kiosk",
+     "#4f9a5a",
+     0,
+     0.8
+    ],
+    "acc_bob_rim_hiker": [
+     "belly",
+     "#f1e6cc",
+     0,
+     0.8
+    ],
+    "acc_bob_flap_hiker": [
+     "kiosk",
+     "#4f9a5a",
+     0,
+     0.8
+    ],
+    "acc_pack_strap1_hiker": [
+     "dark",
+     "#7a241e",
+     0,
+     0.7
+    ],
+    "acc_pack_strap-1_hiker": [
+     "dark",
+     "#7a241e",
+     0,
+     0.7
+    ],
+    "acc_pack_hiker": [
+     "kiosk",
+     "#cf3f34",
+     0,
+     0.8
+    ],
+    "acc_pack_mat_hiker": [
+     "belly",
+     "#8fb4c8",
+     0,
+     0.8
+    ]
+   },
+   "bodies": {
+    "body_hiker": "#c59c86"
+   }
+  },
+  "hiker_run": {
+   "file": "hiker_run.glb",
+   "character": "hiker",
+   "description": "招手搭车的人：绿毛线护耳帽、红色大背包（卷着垫子）",
+   "pose": "run",
+   "pose_desc": "追着跑",
+   "props": [],
+   "nodes": {
+    "line_mouth_hiker": [
+     "ink",
+     "#111111",
+     0,
+     0
+    ],
+    "acc_bob_hiker": [
+     "kiosk",
+     "#4f9a5a",
+     0,
+     0.8
+    ],
+    "acc_bob_rim_hiker": [
+     "belly",
+     "#f1e6cc",
+     0,
+     0.8
+    ],
+    "acc_bob_flap_hiker": [
+     "kiosk",
+     "#4f9a5a",
+     0,
+     0.8
+    ],
+    "acc_pack_strap1_hiker": [
+     "dark",
+     "#7a241e",
+     0,
+     0.7
+    ],
+    "acc_pack_strap-1_hiker": [
+     "dark",
+     "#7a241e",
+     0,
+     0.7
+    ],
+    "acc_pack_hiker": [
+     "kiosk",
+     "#cf3f34",
+     0,
+     0.8
+    ],
+    "acc_pack_mat_hiker": [
+     "belly",
+     "#8fb4c8",
+     0,
+     0.8
+    ]
+   },
+   "bodies": {
+    "body_hiker": "#c59c86"
+   }
+  },
+  "orange_sack": {
+   "file": "orange_sack.glb",
+   "character": "sack",
+   "description": "一网兜橘子",
+   "pose": "",
+   "pose_desc": "",
+   "props": [],
+   "nodes": {
+    "prop_orange_sack": [
+     "kiosk",
+     "#ee8a2a",
+     0,
+     0.9
+    ],
+    "prop_orange_net_sack": [
+     "kiosk",
+     "#cf3f34",
+     0,
+     0.7
+    ]
+   },
+   "bodies": {}
+  },
+  "hiker_sit": {
+   "file": "hiker_sit.glb",
+   "character": "hiker",
+   "description": "招手搭车的人：绿毛线护耳帽、红色大背包（卷着垫子）",
+   "pose": "sit_naiwa",
+   "pose_desc": "场景C 奶蛙：坐在花坛边沿，腰背笔直，两脚悬在地面上方一点，手放在大腿上，目光水平",
+   "props": [],
+   "nodes": {
+    "line_mouth_hiker": [
+     "ink",
+     "#111111",
+     0,
+     0
+    ],
+    "acc_bob_hiker": [
+     "kiosk",
+     "#4f9a5a",
+     0,
+     0.8
+    ],
+    "acc_bob_rim_hiker": [
+     "belly",
+     "#f1e6cc",
+     0,
+     0.8
+    ],
+    "acc_bob_flap_hiker": [
+     "kiosk",
+     "#4f9a5a",
+     0,
+     0.8
+    ],
+    "acc_pack_strap1_hiker": [
+     "dark",
+     "#7a241e",
+     0,
+     0.7
+    ],
+    "acc_pack_strap-1_hiker": [
+     "dark",
+     "#7a241e",
+     0,
+     0.7
+    ],
+    "acc_pack_hiker": [
+     "kiosk",
+     "#cf3f34",
+     0,
+     0.8
+    ],
+    "acc_pack_mat_hiker": [
+     "belly",
+     "#8fb4c8",
+     0,
+     0.8
+    ]
+   },
+   "bodies": {
+    "body_hiker": "#c59c86"
+   }
+  },
+  "parent_front": {
+   "file": "parent_front.glb",
+   "character": "parent",
+   "description": "抱孩子的家长：米色渔夫帽（棕帽带）、斜挎的青色背巾（白边），怀里抱着裹在粉红包被里、头上贴退热贴的奶蛙婴儿，包被边插着拨浪鼓",
+   "pose": "front",
+   "pose_desc": "双手在身前捧着东西，直视",
+   "props": [],
+   "nodes": {
+    "line_mouth_parent": [
+     "ink",
+     "#111111",
+     0,
+     0
+    ],
+    "acc_bucket_parent": [
+     "kiosk",
+     "#c9b48c",
+     0,
+     0.7
+    ],
+    "acc_bucket_brim_parent": [
+     "kiosk",
+     "#c9b48c",
+     0,
+     0.7
+    ],
+    "acc_bucket_band_parent": [
+     "dark",
+     "#7a4b3a",
+     0,
+     0.6
+    ],
+    "acc_sling_parent": [
+     "kiosk",
+     "#3f8f8c",
+     0,
+     0.8
+    ],
+    "acc_sling_edge0_parent": [
+     "belly",
+     "#f6efdc",
+     0,
+     0.8
+    ],
+    "acc_sling_edge1_parent": [
+     "belly",
+     "#f6efdc",
+     0,
+     0.8
+    ]
+   },
+   "bodies": {
+    "body_parent": "#e9b98c"
+   }
+  }
+ }
+}
