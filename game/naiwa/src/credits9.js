@@ -3,7 +3,7 @@
 // kind：arch 村口牌坊（left / right 门柱上的春联） · banner 横过路的红布 · road 头顶的蓝路牌（lines 一两行）
 //       shop 小卖部招牌 · shed 大棚的塑料布 · wall 路边墙上的标语（lines 一两行）
 export const CREDITS9 = [
-  { kind: 'arch', at: 95, text: '奶蛙开车', left: '欢喜回家来', right: '平安出门去' },
+  { kind: 'arch', at: 95, text: '逍遥蛙外', left: '欢喜回家来', right: '平安出门去' },
   { kind: 'road', at: 285, lines: ['开发', 'FFFeiya'] },
   { kind: 'shop', at: 428, side: 1, text: '慢走再来' },
   { kind: 'shed', at: 560, side: -1, text: '路还长' },

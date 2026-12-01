@@ -11,6 +11,7 @@ const CSS = `
 #menu * { box-sizing: border-box; }
 #menu .mn-pic { position: absolute; background-color: #cfd8de; background-repeat: no-repeat; background-size: cover; }
 #menu .mn-title { position: absolute; margin: 0; font-weight: 900; line-height: 1.1; white-space: nowrap; }
+#menu .mn-en { display: block; font-size: calc(var(--u) * 2.1); font-weight: 900; line-height: 1.35; letter-spacing: calc(var(--u) * .28); text-indent: 0; white-space: nowrap; }
 #menu .mn-item { font-family: inherit; color: inherit; text-align: left; cursor: pointer; display: block; position: absolute; margin: 0; padding: 0; border: calc(var(--u) * .4) solid var(--ink); background: var(--paper); border-radius: 0; box-shadow: calc(var(--u) * .5) calc(var(--u) * .5) 0 var(--ink); outline: none; }
 #menu .mn-item b { position: absolute; font: calc(var(--u) * 2.2)/calc(var(--u) * 3) var(--num); width: calc(var(--u) * 3); text-align: center; background: var(--ink); color: #fff; left: calc(var(--u) * 1.4); top: calc(var(--u) * 1.6); }
 #menu .mn-name { display: block; font-size: calc(var(--u) * 4.2); font-weight: 900; line-height: 1.25; letter-spacing: calc(var(--u) * .4); white-space: nowrap; }
@@ -36,16 +37,18 @@ const CSS = `
 #menu.mn-b .mn-pic { right: 0; top: 0; bottom: 0; left: 36%; background-position: 18% 50%; }
 #menu.mn-b .mn-cut { position: absolute; inset: 0; background: var(--ink); clip-path: polygon(0 0, 57% 0, 43% 100%, 0 100%); }
 #menu.mn-b .mn-cut::after { content: ''; position: absolute; inset: 0; background: var(--acc) var(--dots); background-size: 5px 5px; clip-path: polygon(0 0, 56% 0, 42% 100%, 0 100%); }
-#menu.mn-b .mn-title { left: calc(var(--u) * 6); top: calc(50% - var(--u) * 31); font-size: calc(var(--u) * 13.5); line-height: 1.08; letter-spacing: calc(var(--u) * .6); color: var(--paper); background: var(--ink); padding: 0 calc(var(--u) * 2) calc(var(--u) * 1.4); white-space: pre; }
+#menu.mn-b .mn-en { white-space: pre; font-size: calc(var(--u) * 2); padding-top: calc(var(--u) * .6); }
+#menu.mn-b .mn-title { left: calc(var(--u) * 6); top: calc(50% - var(--u) * 34); font-size: calc(var(--u) * 13.5); line-height: 1.08; letter-spacing: calc(var(--u) * .6); color: var(--paper); background: var(--ink); padding: 0 calc(var(--u) * 2) calc(var(--u) * 1.4); white-space: pre; }
 #menu.mn-b .mn-item { left: calc(var(--u) * 6); width: calc(var(--u) * 40); height: calc(var(--u) * 10); padding-left: calc(var(--u) * 6.2); background: none; border-color: transparent; box-shadow: none; }
-#menu.mn-b .i0 { top: calc(50% + var(--u) * 3); }
-#menu.mn-b .i1 { top: calc(50% + var(--u) * 14.5); }
+#menu.mn-b .i0 { top: calc(50% + var(--u) * 5); }
+#menu.mn-b .i1 { top: calc(50% + var(--u) * 16); }
 #menu.mn-b .mn-item.sel { background: var(--paper); border-color: var(--ink); box-shadow: calc(var(--u) * .8) calc(var(--u) * .8) 0 var(--ink); }
 #menu.mn-b .mn-hint { left: calc(var(--u) * 6); top: calc(50% + var(--u) * 28); }
 
 /* c：两格漫画，一格一个模式；没选中的那一格是灰的 */
 #menu.mn-c { background: var(--ink); }
-#menu.mn-c .mn-title { left: 0; right: 0; top: 0; height: calc(var(--u) * 15); font-size: calc(var(--u) * 10); line-height: calc(var(--u) * 14.4); text-align: center; letter-spacing: calc(var(--u) * 5); text-indent: calc(var(--u) * 5); background: var(--acc); }
+#menu.mn-c .mn-title { left: 0; right: 0; top: 0; height: calc(var(--u) * 15); font-size: calc(var(--u) * 10); line-height: calc(var(--u) * 11); text-align: center; letter-spacing: calc(var(--u) * 5); text-indent: calc(var(--u) * 5); background: var(--acc); }
+#menu.mn-c .mn-en { font-size: calc(var(--u) * 2.2); line-height: calc(var(--u) * 3); letter-spacing: calc(var(--u) * .9); text-indent: calc(var(--u) * .9); }
 #menu.mn-c .mn-item { top: calc(var(--u) * 16); bottom: calc(var(--u) * 5); border: 0; box-shadow: none; background: var(--ink); overflow: hidden; }
 #menu.mn-c .i0 { left: calc(var(--u) * 1); right: 44%; clip-path: polygon(0 0, 100% 0, 86% 100%, 0 100%); }
 #menu.mn-c .i1 { left: 48.8%; right: calc(var(--u) * 1); clip-path: polygon(15.4% 0, 100% 0, 100% 100%, 0 100%); }
@@ -63,19 +66,22 @@ const CSS = `
 @media (max-aspect-ratio: 1/1) {
   #menu { --u: min(calc(100vw / 48), calc(100vh / 76)); }
   #menu.mn-a .mn-pic { inset: 0 0 auto 0; height: min(56.25vw, 45vh); border-bottom: calc(var(--u) * .4) solid var(--ink); background-position: 50% 0; }
-  #menu.mn-a .mn-title { top: calc(min(56.25vw, 45vh) - var(--u) * 5); font-size: calc(var(--u) * 8.4); }
+  #menu .mn-en { font-size: calc(var(--u) * 1.7); letter-spacing: calc(var(--u) * .2); }
+  #menu.mn-a .mn-title { top: calc(min(56.25vw, 45vh) - var(--u) * 6); font-size: calc(var(--u) * 8.4); }
   #menu.mn-a .i0 { top: calc(50% + var(--u) * 3); }
   #menu.mn-a .i1 { top: calc(50% + var(--u) * 17); }
   #menu.mn-a .mn-hint { top: auto; bottom: calc(var(--u) * 2); }
   #menu.mn-b .mn-pic { inset: 0 0 auto 0; height: 46vh; background-position: 50% 50%; }
   #menu.mn-b .mn-cut { clip-path: polygon(0 40%, 100% 30%, 100% 100%, 0 100%); }
   #menu.mn-b .mn-cut::after { clip-path: polygon(0 40.8%, 100% 30.8%, 100% 100%, 0 100%); }
-  #menu.mn-b .mn-title { left: calc(var(--u) * 3); top: calc(50% - var(--u) * 17); font-size: calc(var(--u) * 10); }
+  #menu.mn-b .mn-en { font-size: calc(var(--u) * 1.6); }
+  #menu.mn-b .mn-title { left: calc(var(--u) * 3); top: calc(50% - var(--u) * 20); font-size: calc(var(--u) * 10); }
   #menu.mn-b .mn-item { left: calc(var(--u) * 3); width: calc(var(--u) * 38); }
   #menu.mn-b .i0 { top: calc(50% + var(--u) * 9); }
   #menu.mn-b .i1 { top: calc(50% + var(--u) * 20.5); }
   #menu.mn-b .mn-hint { left: calc(var(--u) * 3); top: auto; bottom: calc(var(--u) * 2); }
-  #menu.mn-c .mn-title { height: calc(var(--u) * 12); font-size: calc(var(--u) * 7.6); line-height: calc(var(--u) * 11.4); letter-spacing: calc(var(--u) * 2); text-indent: calc(var(--u) * 2); }
+  #menu.mn-c .mn-en { font-size: calc(var(--u) * 1.7); line-height: calc(var(--u) * 2.6); letter-spacing: calc(var(--u) * .4); text-indent: calc(var(--u) * .4); }
+  #menu.mn-c .mn-title { height: calc(var(--u) * 12); font-size: calc(var(--u) * 7.6); line-height: calc(var(--u) * 8.8); letter-spacing: calc(var(--u) * 2); text-indent: calc(var(--u) * 2); }
   #menu.mn-c .mn-item { left: calc(var(--u) * .8); right: calc(var(--u) * .8); }
   #menu.mn-c .i0 { top: calc(var(--u) * 13); bottom: calc(50% - var(--u) * 5); clip-path: polygon(0 0, 100% 0, 100% 88%, 0 100%); }
   #menu.mn-c .i1 { top: calc(50% + var(--u) * 2.6); bottom: calc(var(--u) * 5); clip-path: polygon(0 12%, 100% 0, 100% 100%, 0 100%); }
@@ -103,7 +109,7 @@ const item = (it, i) => {
   return `<button type="button" tabindex="-1" class="mn-item i${i}">${V === 'c' ? pic(i) + `<span class="mn-lab">${body}</span>` : body}</button>`;
 };
 root.innerHTML = (V === 'c' ? '' : pic(0)) + (V === 'b' ? '<div class="mn-cut"></div>' : '')
-  + `<h1 class="mn-title">${V === 'b' ? '奶蛙\n开车' : '奶蛙开车'}</h1>${ITEMS.map(item).join('')}<div class="mn-hint"><i>↑</i><i style="margin-left:0">↓</i>选<i>回车</i>进<i>1</i><i style="margin-left:0">2</i>直接进</div>`;
+  + `<h1 class="mn-title">${V === 'b' ? '逍遥\n蛙外' : '逍遥蛙外'}<small class="mn-en">${V === 'b' ? 'NAIWA:\nOUTLAW ON WHEELS' : 'NAIWA: OUTLAW ON WHEELS'}</small></h1>${ITEMS.map(item).join('')}<div class="mn-hint"><i>↑</i><i style="margin-left:0">↓</i>选<i>回车</i>进<i>1</i><i style="margin-left:0">2</i>直接进</div>`;
 const btns = [...root.querySelectorAll('.mn-item')];
 let sel = 0, gone = false;
 btns.forEach((b, i) => {
@@ -136,5 +142,5 @@ addEventListener('keydown', onKey);
 addEventListener('pageshow', onShow);
 select(0);
 document.body.appendChild(root);
-document.title = '奶蛙开车';
+document.title = '逍遥蛙外 · NAIWA: OUTLAW ON WHEELS';
 window.__menu = { v: V, ready: performance.now(), sel: () => sel };   // 验收工具读：哪一版、打开后多少毫秒可操作

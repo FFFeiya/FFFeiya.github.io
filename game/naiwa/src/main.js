@@ -120,7 +120,7 @@ game.start(true);
 view.setGame(game.G);
 const story = new (pack.Story || Story)(game, document.getElementById('overlay'), document.getElementById('story'), level);   // F1：这一段可以有自己的 Story 子类
 // 网页标题按段取（原来除了第 3、6 段都一直是「送机场」）；测试时后面会被 'ready …' 盖掉，不影响工具
-{ const me = entryOf(level.n); if (me) document.title = '奶蛙开车 · ' + segName(me) /* FIX9 */; }
+{ const me = entryOf(level.n); if (me) document.title = '逍遥蛙外 · ' + segName(me) /* FIX9 */; }
 // F1：段和段连起来：结算卡上「继续：第 N+1 段」（下一段的文件在时）；开到终点就记下下一段开到过了；标题上能选开到过的段（开到过第 2 段以后才有这一行）
 {
   const nx = entryOf(level.n + 1);
