@@ -1,0 +1,347 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="build" content="mx9uc3b3">
+<title>Game Engineering II - Final Project Write-Up: Rooftop Run — 杨飞洋 Feiya Yang</title>
+<meta name="description" content="A short side-view parkour game with crumbling platforms, a moving platform, a timed gate and wall jumps. How it fits into the engine, what it was like to use a classmate&#39;s collision system, and what I learned this semester.">
+<meta name="author" content="杨飞洋 Feiya Yang">
+<link rel="canonical" href="https://fffeiya.github.io/game-essay/final-project-write-up/">
+
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="杨飞洋 Feiya Yang">
+<meta property="og:title" content="Game Engineering II - Final Project Write-Up: Rooftop Run">
+<meta property="og:description" content="A short side-view parkour game with crumbling platforms, a moving platform, a timed gate and wall jumps. How it fits into the engine, what it was like to use a classmate&#39;s collision system, and what I learned this semester.">
+<meta property="og:url" content="https://fffeiya.github.io/game-essay/final-project-write-up/">
+<meta property="og:image" content="https://fffeiya.github.io/images/final-project-write-up/d3d_3_crumbling.png">
+<meta property="og:locale" content="zh_CN">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#fbfbf9" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0e0e0d" media="(prefers-color-scheme: dark)">
+<link rel="icon" type="image/png" href="/brand/favicon.png">
+<link rel="preload" href="/fonts/inter-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<script>
+(function () {
+  try {
+    var t = localStorage.getItem('theme');
+    if (t === 'light' || t === 'dark') document.documentElement.setAttribute('data-theme', t);
+  } catch (e) {}
+})();
+</script>
+<link rel="stylesheet" href="/css/site.css?v=mx9uc3b3">
+
+<link rel="stylesheet" href="/css/essay.css?v=mx9uc3b3">
+</head>
+
+
+<body class="essay-app">
+
+<a class="skip-link" href="#es-main">Skip to content</a>
+<div class="es" data-nv>
+  <aside class="es-side" id="es-side" aria-label="Essays">
+    <div class="es-side__top">
+      <a class="es-brand" href="/game-essay/">
+        <img class="brand__mark brand__mark--light" src="/brand/fffeiya-mark.png" alt="" width="22" height="20">
+        <img class="brand__mark brand__mark--dark" src="/brand/fffeiya-mark-dark.png" alt="" width="22" height="20">
+        <span>Game Essays</span>
+      </a>
+      <button class="es-icon-btn es-close" type="button" data-nv-close aria-label="Close sidebar">
+        <svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true"><path d="M5 5l10 10M15 5L5 15" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+      </button>
+    </div>
+
+    <nav class="es-nav" aria-label="Collection">
+      <a class="es-nav__item" href="/game-essay/">
+        <svg width="16" height="16" viewBox="0 0 20 20" aria-hidden="true"><rect x="3" y="3" width="6" height="6" rx="1.5" fill="none" stroke="currentColor" stroke-width="1.5"/><rect x="11" y="3" width="6" height="6" rx="1.5" fill="none" stroke="currentColor" stroke-width="1.5"/><rect x="3" y="11" width="6" height="6" rx="1.5" fill="none" stroke="currentColor" stroke-width="1.5"/><rect x="11" y="11" width="6" height="6" rx="1.5" fill="none" stroke="currentColor" stroke-width="1.5"/></svg>
+        Overview
+      </a>
+
+      <p class="es-nav__label">GAMES 6320 · Game Engineering II</p>
+      <ol class="es-nav__list">
+        
+        <li><a href="/game-essay/assignment-01/index.html"><span class="es-nav__no">01</span><span class="es-nav__text">Graphics library, a second game project, the asset build</span></a></li>
+        
+        <li><a href="/game-essay/assignment-02/index.html"><span class="es-nav__no">02</span><span class="es-nav__text">Platform-independent mesh and effect interfaces</span></a></li>
+        
+        <li><a href="/game-essay/assignment-03/index.html"><span class="es-nav__no">03</span><span class="es-nav__text">Removing per-platform Graphics files; index buffers</span></a></li>
+        
+        <li><a href="/game-essay/assignment-04/index.html"><span class="es-nav__no">04</span><span class="es-nav__text">Reference-counted assets and render submission</span></a></li>
+        
+        <li><a href="/game-essay/assignment-05/index.html"><span class="es-nav__no">05</span><span class="es-nav__text">Cameras, game objects, platform-independent shaders</span></a></li>
+        
+        <li><a href="/game-essay/assignment-06/index.html"><span class="es-nav__no">06</span><span class="es-nav__text">A human-readable mesh format and a MeshBuilder</span></a></li>
+        
+        <li><a href="/game-essay/assignment-07/index.html"><span class="es-nav__no">07</span><span class="es-nav__text">A Maya exporter, depth buffering, vertex colors</span></a></li>
+        
+        <li><a href="/game-essay/assignment-08/index.html"><span class="es-nav__no">08</span><span class="es-nav__text">Binary mesh files built by MeshBuilder</span></a></li>
+        
+        <li><a href="/game-essay/engine-system-proposal/index.html"><span class="es-nav__no">ES</span><span class="es-nav__text">Engine System proposal: data-driven AI state machines</span></a></li>
+        
+        <li><a href="/game-essay/engine-system-update-1/index.html"><span class="es-nav__no">U1</span><span class="es-nav__text">Engine System update: the .fsm format, a validating builder and binary loading</span></a></li>
+        
+        <li><a href="/game-essay/engine-system-update-2/index.html"><span class="es-nav__no">U2</span><span class="es-nav__text">Engine System update: the state machine run time, debug output and a guard demo</span></a></li>
+        
+        <li><a href="/game-essay/engine-system-presentation/index.html"><span class="es-nav__no">P</span><span class="es-nav__text">Joint presentation: an AI state machine library and a collision system</span></a></li>
+        
+        <li><a href="/game-essay/engine-system-write-up/index.html"><span class="es-nav__no">W</span><span class="es-nav__text">Data-driven AI state machines: the run-time library, the builder and how to use them</span></a></li>
+        
+        <li><a href="/game-essay/final-project-proposal/index.html"><span class="es-nav__no">FP</span><span class="es-nav__text">Rooftop Run: a short parkour game built on a state machine library and a collision system</span></a></li>
+        
+        <li><a href="/game-essay/final-project-write-up/index.html" class="is-active" aria-current="page"><span class="es-nav__no">F</span><span class="es-nav__text">Rooftop Run: a parkour game built with my state machine library and Benjamin Yang&#39;s collision system</span></a></li>
+        
+      </ol>
+    </nav>
+
+    <div class="es-side__foot">
+      <button class="es-side__theme" type="button" data-theme-toggle aria-label="切换深色 / 浅色模式">
+        <span class="theme-toggle__dot" aria-hidden="true"></span><span data-theme-label>Dark</span>
+      </button>
+      <a class="es-side__home" href="/">杨飞洋 Feiya Yang ↗</a>
+    </div>
+  </aside>
+  <div class="es-scrim" data-nv-close></div>
+
+  <div class="es-main">
+    <header class="es-bar">
+      <button class="es-icon-btn es-open" type="button" data-nv-open aria-label="Open sidebar" aria-controls="es-side" aria-expanded="false">
+        <svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true"><path d="M3.5 5.5h13M3.5 10h13M3.5 14.5h13" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+      </button>
+      <nav class="es-crumbs" aria-label="Breadcrumb">
+        <a href="/">Feiya Yang</a><span aria-hidden="true">/</span><a href="/game-essay/">Game Essays</a><span aria-hidden="true">/</span><span aria-current="page">Final Project Write-Up</span>
+      </nav>
+    </header>
+    <main id="es-main" class="es-content">
+      
+<div class="es-doc">
+  <article class="es-article">
+    <header class="es-head">
+      <p class="es-eyebrow">GAMES 6320 · Final Project · Write-Up</p>
+      <h1 class="es-head__title">Rooftop Run: a parkour game built with my state machine library and Benjamin Yang&#39;s collision system</h1>
+      <p class="es-head__lead">A short side-view parkour game with crumbling platforms, a moving platform, a timed gate and wall jumps. How it fits into the engine, what it was like to use a classmate&#39;s collision system, and what I learned this semester.</p>
+      <p class="es-head__meta"><time datetime="2026-12-04T19:00:00.000Z">2026.12.04</time><span>23 min read</span><span>C++ · Direct3D · OpenGL</span></p>
+    </header>
+
+    <div class="prose es-prose"><p><strong>Course:</strong> GAMES 6320-001 Game Engineering II (Fall 2026)<br><br><strong>Author:</strong> Feiyang Yang</p>
+<blockquote>
+<p><strong>Play the game (one click, ZIP):</strong> <a href="/files/RooftopRun_FinalProject_Release_x64.zip">RooftopRun_FinalProject_Release_x64.zip</a></p>
+<p>A Direct3D Release build (x64). Unzip it and run <code>RooftopRun\RooftopRun.exe</code>.<br><strong>Controls:</strong> Left &#x2F; Right arrows (or <code>A</code> &#x2F; <code>D</code>) run; <code>Space</code> jumps (let go early for a lower jump; press it while sliding down a wall to wall-jump); <code>R</code> restarts the run; <code>Esc</code> quits.<br>Your time is written to <code>eae6320.log</code> next to the exe when you reach the goal, together with the best time of the session.</p>
+</blockquote>
+<hr>
+<h2 id="Background"><a href="#Background" class="headerlink" title="Background"></a>Background</h2><p>GAMES 6320 (Game Engineering II) is a graduate course in the Entertainment Arts and Engineering program at the University of Utah. Over the semester each student grows a small C++ game engine out of a framework the instructor provides. The weekly assignments added a renderer that runs on both Direct3D and OpenGL behind one interface, meshes and shaders that are shared and reference-counted, game objects with a simple rigid body, and an asset pipeline that turns human-readable files into binary files at build time, including an exporter for Maya.</p>
+<p>In the second half of the semester every student also writes an “Engine System”: a self-contained library that other students can download and add to their own engine. Mine is a state machine library. A game describes its state machines (the states, the transitions between them, their conditions and timing) in Lua data files with the extension <code>.fsm</code>, and a builder checks them and turns them into binary files at build time. At run time the game sets parameters, and the library calls the game’s callbacks when a state is entered, updated or left. To show it off, I made a small demo with a guard whose color changes with its state.</p>
+<p>The final project is a small game that uses your own Engine System and at least one written by a classmate. I used the Collision System by Benjamin Yang (section 4). Benjamin and I had presented our two systems together in class, and that is where we first sketched how they could work in one game.</p>
+<h2 id="1-Screenshots"><a href="#1-Screenshots" class="headerlink" title="1. Screenshots"></a>1. Screenshots</h2><p>The course has seven sections. These screenshots are all from the Direct3D build; the OpenGL build looks the same (two OpenGL screenshots are at the end of this section).</p>
+<style>table.shots td { vertical-align: top; width: 50%; }</style>
+
+<table class="shots">
+<tr>
+<td><img src="/images/final-project-write-up/d3d_1_start.png" alt="Section 1, the start"><br>1. The start. The green post is a checkpoint.</td>
+<td><img src="/images/final-project-write-up/d3d_2_gap.png" alt="Section 2, jumping the first gap"><br>2. Jumping the first gap (yellow means in the air).</td>
+</tr>
+<tr>
+<td><img src="/images/final-project-write-up/d3d_3_crumbling.png" alt="Section 3, crumbling platforms"><br>3. Crumbling platforms: the one I stand on is shaking (red-orange), the next one is still solid (orange), and the first one has already fallen (dark brown, bottom left).</td>
+<td><img src="/images/final-project-write-up/d3d_4_moving_platform.png" alt="Section 4, the moving platform"><br>4. Riding the moving platform (green while it moves, teal while it waits at an end).</td>
+</tr>
+<tr>
+<td><img src="/images/final-project-write-up/d3d_5_gate_closed.png" alt="Section 5, the gate closed"><br>5. The timed gate is closed (red)...</td>
+<td><img src="/images/final-project-write-up/d3d_5_gate_open.png" alt="Section 5, the gate open"><br>...and open (green, slid up out of the way).</td>
+</tr>
+<tr>
+<td><img src="/images/final-project-write-up/d3d_6_wall_slide.png" alt="Section 6, wall slide"><br>6. Sliding down the chimney wall (purple) before a wall jump. The red block on the left is the gate from section 5, now closed.</td>
+<td><img src="/images/final-project-write-up/d3d_7_goal.png" alt="Section 7, the goal"><br>7. Jumping to the goal (the yellow block).</td>
+</tr>
+<tr>
+<td><img src="/images/final-project-write-up/d3d_respawning.png" alt="Respawning"><br>Red: back at the last checkpoint after falling into the kill zone.</td>
+<td><img src="/images/final-project-write-up/gl_3_crumbling.png" alt="OpenGL build, crumbling platforms"><br>OpenGL build: the crumbling platforms.</td>
+</tr>
+<tr>
+<td><img src="/images/final-project-write-up/gl_6_wall_slide.png" alt="OpenGL build, wall slide"><br>OpenGL build: the same wall slide as picture 6.</td>
+<td></td>
+</tr>
+</table>
+
+<p>This is the course as I built it, drawn from the coordinates in the code:</p>
+<p><img src="/images/final-project-write-up/course_as_built.png" alt="The course as built"></p>
+<h2 id="2-What-the-game-is-and-why-I-made-it"><a href="#2-What-the-game-is-and-why-I-made-it" class="headerlink" title="2. What the game is, and why I made it"></a>2. What the game is, and why I made it</h2><p>Rooftop Run is a short side-view parkour game. You run along a line of rooftops, jump over gaps, cross three platforms that crumble under you, ride a moving platform over a long gap, wait for a gate that opens and closes on its own, wall-jump up a narrow chimney, and reach the goal. The world is 3D, but the camera looks at it from the side and a little above, and the player only moves left, right, up and down, so it plays like a 2D platformer. Falling into the gap below the buildings puts you back at the last checkpoint you touched, and the only cost is time. When you reach the goal, the game writes your time and the best time of the session to the log and starts the run again.</p>
+<p>What the player can do:</p>
+<ul>
+<li>Run, and jump only while standing on something.</li>
+<li>Jump for a short moment after running off an edge (“coyote time”, 0.1 seconds).</li>
+<li>Make a lower jump by letting go of Space early.</li>
+<li>Slide slowly down a wall while pressing toward it, and wall-jump up and away from it.</li>
+</ul>
+<p>There is no text on screen, so every object shows its state with its color: the player is blue on the ground, yellow in the air, purple on a wall and red while respawning; the crumbling platforms go from orange to red-orange to dark brown to pale; the moving platform is green or teal; the gate is red, amber or green; and a checkpoint post turns bright green once you have touched it.</p>
+<p>The game is a new project, <code>RooftopRun</code>, in my solution, next to the course’s ExampleGame and the MyGame project I built during the assignments. Before starting, each of us wrote a short proposal. Everything I promised in mine is in the game, with two changes:</p>
+<ul>
+<li>The player is a small robot made of boxes that my content generator writes (see section 3), not a free model exported with my Maya exporter. Everything else in the course is boxes too, so the robot fits in, and I’d rather spend the time on how the jumping feels than on cleaning up a model and checking its license.</li>
+<li>The player’s state machine has a fifth state, LeftEdge, for coyote time (section 3 explains why that was the cleanest way to do it).</li>
+</ul>
+<p>The proposal also named two features I would drop if I ran out of time, the moving platform and the shorter jump. Both made it in.</p>
+<p>I picked a parkour game because a platformer needs exactly what our two systems do. Something has to decide what the player is doing right now (on the ground, in the air, on a wall), and that is my state machine library. Something else has to keep the player on top of floors and out of walls, and that is Benjamin’s collision system. We had only sketched this combination in our presentation, so the final project was a chance to find out whether the sketch actually works.</p>
+<p>It also suits the state machines well. Every moving part of the course is a small machine whose timing is a number in a data file, so when a platform shook too long or the gate felt unfair, I changed one number and rebuilt the assets instead of touching C++.</p>
+<p>A run is short and falling only costs time, so after a fall you just go again. The crumbling platforms keep you moving: a platform starts to shake when you land on it and falls 0.6 seconds later, so you can’t stop to line up the next jump. My best so far is about 27 seconds without falling, and I expect other people can beat that.</p>
+<h2 id="3-How-it-fits-into-the-engine"><a href="#3-How-it-fits-into-the-engine" class="headerlink" title="3. How it fits into the engine"></a>3. How it fits into the engine</h2><h3 id="The-update-order"><a href="#The-update-order" class="headerlink" title="The update order"></a>The update order</h3><p>Every simulation update does the same four steps in the same order. This is the part of <code>cRooftopRun::UpdateSimulationBasedOnTime()</code> that shows it (shortened):</p>
+<figure class="highlight cpp"><table><tr><td class="code"><pre><code class="hljs cpp"><span class="hljs-comment">// 1. Input and gravity set the player&#x27;s velocity, and the player moves</span><br>m_player.object.<span class="hljs-built_in">SetVelocity</span>( velocity );<br>m_player.object.<span class="hljs-built_in">UpdateBasedOnTime</span>( dt );<br><br><span class="hljs-comment">// 2. The collision system pushes the player out of floors and walls and sends the events</span><br><span class="hljs-comment">//	(the player&#x27;s events fill in what it is touching in this update)</span><br>m_player.isTouchingWall = <span class="hljs-literal">false</span>;<br>Collision::<span class="hljs-built_in">Update</span>();<br><br><span class="hljs-comment">// 3. The state machines&#x27; parameters are set from what the collision system found</span><br>ai.<span class="hljs-built_in">SetBool</span>( m_playerHandles.isOnGround, m_player.isOnGround );<br>ai.<span class="hljs-built_in">SetBool</span>( m_playerHandles.isAgainstWall, m_player.isTouchingWall &amp;&amp; isPressingTowardWall &amp;&amp; !m_player.isOnGround );<br>ai.<span class="hljs-built_in">SetFloat</span>( m_playerHandles.verticalSpeed, m_player.object.<span class="hljs-built_in">GetVelocity</span>().y );<br><br><span class="hljs-comment">// 4. Every state machine is updated</span><br>m_player.ai.<span class="hljs-built_in">Update</span>( dt );<br><span class="hljs-keyword">for</span> ( <span class="hljs-keyword">auto</span>&amp; crumble : m_crumbles )<br>&#123;<br>	crumble.ai.<span class="hljs-built_in">Update</span>( dt );<br>&#125;<br>m_mover.ai.<span class="hljs-built_in">Update</span>( dt );<br>m_gate.ai.<span class="hljs-built_in">Update</span>( dt );<br></code></pre></td></tr></table></figure>
+
+<p>Because the state machines run last, every one of them sees the contacts of this update, not the last one. That is the order I planned in my proposal, and I didn’t have to change it.</p>
+<p>The simulation runs at 60 updates per second instead of the engine’s default of 15. I override <code>GetSimulationUpdatePeriod_inSeconds()</code> in <code>cRooftopRun</code>. The user guide that comes with Benjamin’s collision system warns that objects can pass through thin colliders, because contacts are only checked once per update. At 60 updates per second and a maximum falling speed of 15 units per second the player moves at most 0.25 units per update, which is less than half of the thinnest floor (0.6 units).</p>
+<h3 id="The-four-state-machines"><a href="#The-four-state-machines" class="headerlink" title="The four state machines"></a>The four state machines</h3><table>
+<thead>
+<tr>
+<th><code>.fsm</code> file</th>
+<th>States</th>
+<th>Parameters the game sets</th>
+<th>What the callbacks do</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>player.fsm</code></td>
+<td>Grounded, LeftEdge, Airborne, WallSlide, Respawning</td>
+<td><code>isOnGround</code>, <code>isAgainstWall</code> (bools), <code>verticalSpeed</code> (float), <code>jumpPressed</code>, <code>fellOut</code> (triggers)</td>
+<td>Entering Airborne with <code>jumpPressed</code> set gives the upward speed. WallSlide limits the falling speed. Leaving WallSlide with <code>jumpPressed</code> set pushes the player away from the wall. Entering Respawning moves the player to the last checkpoint. Every enter callback sets the player’s color.</td>
+</tr>
+<tr>
+<td><code>crumble.fsm</code></td>
+<td>Solid, Shaking, Fallen, Returning</td>
+<td><code>playerLanded</code> (trigger)</td>
+<td>Shaking wobbles the platform, harder and harder. Fallen switches its collider off and drops it out of view. Returning raises it back into place, and Solid switches the collider on again. Only the first step needs the game; the other three are timed.</td>
+</tr>
+<tr>
+<td><code>mover.fsm</code></td>
+<td>MovingRight, WaitRight, MovingLeft, WaitLeft</td>
+<td><code>progress</code> (float, 0 to 1 along the path)</td>
+<td>The moving states’ update callbacks move the platform and set <code>progress</code>; the waits are timed.</td>
+</tr>
+<tr>
+<td><code>gate.fsm</code></td>
+<td>Closed, Opening, Open, Closing</td>
+<td>none</td>
+<td>All four transitions are timed, so the gate runs by itself. Opening and Closing move it.</td>
+</tr>
+</tbody></table>
+<p>The three crumbling platforms share one definition and each has its own <code>cStateMachine</code>. The callbacks get the platform itself as their user data, so the same seven callback functions work for all three.</p>
+<p>Coyote time was a good test of whether the library could express what I needed without new code. Letting Airborne accept a jump during its first 0.1 seconds would not work, because Airborne is entered both by jumping and by running off an edge, and a transition can’t say “only if you came from Grounded”. A separate state says it directly, and the 0.1 seconds is a number in the data file:</p>
+<figure class="highlight lua"><table><tr><td class="code"><pre><code class="hljs lua">&#123;<br>	name = <span class="hljs-string">&quot;LeftEdge&quot;</span>,<br>	transitions =<br>	&#123;<br>		&#123; to = <span class="hljs-string">&quot;Airborne&quot;</span>, conditions = &#123; &#123; <span class="hljs-string">&quot;jumpPressed&quot;</span> &#125; &#125; &#125;,<br>		&#123; to = <span class="hljs-string">&quot;Grounded&quot;</span>, conditions = &#123; &#123; <span class="hljs-string">&quot;isOnGround&quot;</span>, <span class="hljs-string">&quot;==&quot;</span>, <span class="hljs-literal">true</span> &#125; &#125; &#125;,<br>		<span class="hljs-comment">-- The coyote time: how long after running off an edge a jump is still allowed</span><br>		&#123; to = <span class="hljs-string">&quot;Airborne&quot;</span>, minimumTimeInState = <span class="hljs-number">0.1</span> &#125;,<br>	&#125;,<br>&#125;,<br></code></pre></td></tr></table></figure>
+
+<p>The Airborne enter callback still has to know whether it was entered by a jump. Here an old decision helped: triggers in my library are reset at the end of <code>Update()</code>, after the enter callback has run, so the callback can simply ask:</p>
+<figure class="highlight cpp"><table><tr><td class="code"><pre><code class="hljs cpp"><span class="hljs-comment">// The triggers are still set while the new state is entered,</span><br><span class="hljs-comment">// so the jump trigger tells a jump apart from walking off an edge or sliding off a wall</span><br><span class="hljs-keyword">if</span> ( io_stateMachine.<span class="hljs-built_in">IsTriggerSet</span>( game.m_playerHandles.jumpPressed ) )<br>&#123;<br>	<span class="hljs-keyword">auto</span> velocity = player.object.<span class="hljs-built_in">GetVelocity</span>();<br>	velocity.y = s_jumpSpeed;<br>	player.object.<span class="hljs-built_in">SetVelocity</span>( velocity );<br>	player.canJumpBeCutShort = <span class="hljs-literal">true</span>;<br>&#125;<br></code></pre></td></tr></table></figure>
+
+<p>The wall jump uses the same trick from the other side: the exit callback of WallSlide sees the trigger and pushes the player sideways, and then the enter callback of Airborne adds the upward speed. Neither callback needs to know about the other.</p>
+<h3 id="What-I-added-to-my-state-machine-library"><a href="#What-I-added-to-my-state-machine-library" class="headerlink" title="What I added to my state machine library"></a>What I added to my state machine library</h3><p>The gate opens in 0.8 seconds, and that number is in <code>gate.fsm</code>. The callback that moves the gate also needs to know it, to work out how far open the gate is. I didn’t want to type 0.8 into the C++ code as well, because then tuning the gate in the data file would quietly break the animation. So I added one function to <code>cStateMachine</code>:</p>
+<figure class="highlight cpp"><table><tr><td class="code"><pre><code class="hljs cpp"><span class="hljs-comment">// How far the machine is through the current state&#x27;s timed transition, from 0 to 1:</span><br><span class="hljs-comment">// the time in the current state divided by the minimumTimeInState of the state&#x27;s first transition</span><br><span class="hljs-comment">// that has a minimum time and no conditions (e.g. &#123; to = &quot;Open&quot;, minimumTimeInState = 0.8 &#125;).</span><br><span class="hljs-comment">// It is 0 if the state has no such transition.</span><br><span class="hljs-function"><span class="hljs-type">float</span> <span class="hljs-title">GetTimedTransitionProgress</span><span class="hljs-params">()</span> <span class="hljs-type">const</span></span>;<br></code></pre></td></tr></table></figure>
+
+<p>The gate’s Opening and Closing, the crumbling platform’s Shaking (the wobble gets stronger) and Returning (it rises back into place) all use it. It went into the library itself, and the README of my Engine System package (the folder the classmate ZIP is made from) has a new section that explains it with the gate as the example.</p>
+<h3 id="Content-generated-boxes-colliders-and-colors"><a href="#Content-generated-boxes-colliders-and-colors" class="headerlink" title="Content: generated boxes, colliders and colors"></a>Content: generated boxes, colliders and colors</h3><p>Our engine can’t scale a mesh: a game object has a position and an orientation and nothing else. Every rooftop has a different size, so every size needs its own mesh, and with Benjamin’s system it also needs its own collider file (a box collider’s size is in the file). Instead of writing 17 meshes and 14 collider files by hand I wrote a small Python script, <code>RooftopRun_/ContentGenerator/GenerateCourseContent.py</code>, that writes all of them from one table of sizes, plus the layers file, <code>AssetsToBuild.lua</code> and one fragment shader per color. The generated files are human-readable and go through the normal asset build like everything else. The game decides where each piece goes.</p>
+<p>Our shaders have no lighting, so every box would look flat. The generator bakes a different brightness into the vertex colors of each side of a box (the top is the brightest, the bottom the darkest), and each “tint” fragment shader multiplies that by one color:</p>
+<figure class="highlight c"><table><tr><td class="code"><pre><code class="hljs c">o_color = float4( i_vertexColor.rgb * float3( <span class="hljs-number">0.85</span>, <span class="hljs-number">0.3</span>, <span class="hljs-number">1</span> ), <span class="hljs-number">1.0</span> );<br></code></pre></td></tr></table></figure>
+
+<p>That gives 20 effects, one per color. Changing the player’s color is then just <code>SetEffect()</code> in an enter callback, the same way the guard in my state machine demo changed color.</p>
+<h3 id="Earlier-decisions-that-made-this-easier"><a href="#Earlier-decisions-that-made-this-easier" class="headerlink" title="Earlier decisions that made this easier"></a>Earlier decisions that made this easier</h3><p>Assignment 04 made meshes and effects reference-counted, so a game can share one mesh between many objects without deciding who deletes it. RooftopRun has twenty effects, one crumbling-platform mesh shared by three platforms and one checkpoint mesh shared by four posts, and all of that was just <code>SetMesh()</code> and <code>SetEffect()</code> calls.</p>
+<p>Assignment 05 gave every game object a rigid body state (position, orientation and velocity) and kept the camera separate. Benjamin’s colliders attach to exactly that kind of <code>Physics::sRigidBodyState</code>, so all I had to add was an accessor that returns it by reference.</p>
+<p>Assignments 06 to 08 built the asset pipeline, with one builder per asset type. Adding Benjamin’s two asset types was a paste into <code>AssetBuildFunctions.lua</code>, exactly as his README said, and my state machines and his colliders both got build-time error checking without any extra work.</p>
+<p>The engine also runs the simulation at a fixed rate and lets rendering predict positions in between. The camera eases toward the player by setting its own velocity, so it looks smooth even though it only moves 60 times a second. And because my own library passes a <code>void*</code> user data to every callback, one set of crumbling-platform callbacks serves all three platforms.</p>
+<h3 id="Earlier-decisions-that-made-it-harder-and-what-I-would-change-in-the-engine"><a href="#Earlier-decisions-that-made-it-harder-and-what-I-would-change-in-the-engine" class="headerlink" title="Earlier decisions that made it harder, and what I would change in the engine"></a>Earlier decisions that made it harder, and what I would change in the engine</h3><ul>
+<li>No scale in a game object’s transform. This is the reason for the content generator. I would add a scale to <code>cGameObject</code> (and a way for a box collider’s size to come from the game), so one unit cube could be every rooftop.</li>
+<li>No lighting. Baking shading into vertex colors works for boxes but would not work for a real model.</li>
+<li>The window is square (512 by 512) unless the game overrides <code>GetDefaultInitialResolution()</code>. A side-scroller wants a wide window, so RooftopRun asks for 960 by 540, and the camera’s aspect ratio is a constant that matches. If someone sets a different resolution in <code>settings.ini</code>, the picture is stretched, because the camera doesn’t read the real window size. I would make the real resolution available to the game.</li>
+<li>In Release builds the log is only written to disk when the game exits, so a crash loses it. That is fine for this game, because the time is written when you finish a run and the file is complete when you quit.</li>
+</ul>
+<p>If I kept working on this engine, the first thing I’d change is the missing scale. It cost me a Python script, 17 meshes and 14 collider files for what should be one cube, and every new rooftop size still means generating new content. Lighting would come second, mostly so that a real character model would be worth adding. The fixed simulation rate was the decision I was most glad to have while making this game. Because every update has the same length, a jump is the same height every time, and at 60 updates per second I could check the tunneling problem with simple arithmetic.</p>
+<h3 id="Problems-I-ran-into-and-how-I-fixed-them"><a href="#Problems-I-ran-into-and-how-I-fixed-them" class="headerlink" title="Problems I ran into and how I fixed them"></a>Problems I ran into and how I fixed them</h3><ul>
+<li>The moving platform didn’t carry the player. Benjamin’s guide says this would happen: moving platforms should be static colliders that the game moves, and they push things but don’t carry them. The ground check already finds the collider under the player, so when that collider is the moving platform, the player is moved by the same distance the platform moved in the last update.</li>
+<li>The gate could close on the player. The gate and the rooftop are both static, so a player under a closing gate would be pushed down into the roof. The Closing callback now pushes a player who is under the gate out to the nearer side.</li>
+<li>Every building side was climbable at first, which would have let the player wall-jump out of any gap. I gave the two chimney walls their own <code>wall</code> layer; only contacts with that layer count for wall sliding.</li>
+<li>The crumbling platforms were too narrow and too close together for a full running jump (4.8 units): a running jump from the end of one platform landed in the gap after the next one. I made them 2.4 units wide and 4.4 units apart, so a jump from the near half of one platform lands on the next.</li>
+<li>Testing sections in the middle of the course took a long time. Debug builds have keys <code>1</code> to <code>4</code> that put the player at a checkpoint. They are not in Release builds.</li>
+</ul>
+<h2 id="4-Using-Benjamin-Yang’s-Collision-System"><a href="#4-Using-Benjamin-Yang’s-Collision-System" class="headerlink" title="4. Using Benjamin Yang’s Collision System"></a>4. Using Benjamin Yang’s Collision System</h2><p>I used the Collision System by Benjamin Yang (<a target="_blank" rel="noopener" href="https://game6320-website.netlify.app/engine-system/">his Engine System page</a>). It gives objects sphere and axis-aligned box colliders described in Lua files, layers that decide which objects touch, a response that pushes moving colliders out of static ones, <code>OnEnter</code> &#x2F; <code>OnStay</code> &#x2F; <code>OnExit</code> events with the contact normal, and raycasts.</p>
+<h3 id="Integration"><a href="#Integration" class="headerlink" title="Integration"></a>Integration</h3><p>I downloaded the code ZIP from his page and followed the setup in his README step by step: copy <code>Engine\Collision</code> and <code>Tools\ColliderBuilder</code> into my solution, add both projects, add a reference from RooftopRun to Collision, make the asset build project depend on ColliderBuilder, paste his two asset types into <code>AssetBuildFunctions.lua</code> after my mesh type, and list the layers file and the colliders in <code>AssetsToBuild.lua</code>. The project references in his <code>.vcxproj</code> files point at the same engine projects (with the same GUIDs) as mine, so nothing had to be fixed by hand. The first build had no errors and no warnings in any configuration, and I didn’t change a single line of his code.</p>
+<p>When the game starts, his system writes the layers and what each of them touches to the log, which was a quick way to check that my layers file said what I meant:</p>
+<figure class="highlight pgsql"><table><tr><td class="code"><pre><code class="hljs pgsql">Collision: initialized <span class="hljs-keyword">with</span> <span class="hljs-number">6</span> layers <span class="hljs-keyword">from</span> &quot;data/collision/game.binlayers&quot;<br>Collision:   layer <span class="hljs-number">2</span> &quot;player&quot; touches: world, wall, <span class="hljs-keyword">checkpoint</span>, goal, killzone<br></code></pre></td></tr></table></figure>
+
+<h3 id="How-Rooftop-Run-uses-it"><a href="#How-Rooftop-Run-uses-it" class="headerlink" title="How Rooftop Run uses it"></a>How Rooftop Run uses it</h3><ul>
+<li>Floors and walls: every rooftop, the chimney walls, the crumbling platforms, the moving platform and the gate are static box colliders. The player is a dynamic sphere. The collision system keeps the player on top of floors and out of walls, so the game has no code for that at all.</li>
+<li>Ground check: three short raycasts straight down (from the center of the player and 0.3 units to each side, because his guide warns that one ray can miss a ledge that only the edge of the sphere rests on). They only look at the <code>world</code> and <code>wall</code> layers:</li>
+</ul>
+<figure class="highlight cpp"><table><tr><td class="code"><pre><code class="hljs cpp"><span class="hljs-keyword">for</span> ( <span class="hljs-type">const</span> <span class="hljs-keyword">auto</span> offset : &#123; <span class="hljs-number">0.0f</span>, -s_groundCheckSideOffset, s_groundCheckSideOffset &#125; )<br>&#123;<br>	Collision::sRaycastHit hit;<br>	<span class="hljs-keyword">if</span> ( Collision::<span class="hljs-built_in">Raycast</span>( position + Math::<span class="hljs-built_in">sVector</span>( offset, <span class="hljs-number">0.0f</span>, <span class="hljs-number">0.0f</span> ), Math::<span class="hljs-built_in">sVector</span>( <span class="hljs-number">0.0f</span>, <span class="hljs-number">-1.0f</span>, <span class="hljs-number">0.0f</span> ), rayLength, hit, groundMask ) )<br>	&#123;<br>		m_player.isOnGround = <span class="hljs-literal">true</span>;<br>		<span class="hljs-keyword">if</span> ( hit.collider == m_mover.collider )<br>		&#123;<br>			m_player.isStandingOnMover = <span class="hljs-literal">true</span>;<br>		&#125;<br>	&#125;<br>&#125;<br></code></pre></td></tr></table></figure>
+
+<ul>
+<li>Walls, landings and triggers all come from the player’s <code>OnEnter</code> and <code>OnStay</code> events. The contact normal points from the other collider toward the player, so a mostly sideways normal means a wall and a normal pointing up means the player is standing on that collider:</li>
+</ul>
+<figure class="highlight cpp"><table><tr><td class="code"><pre><code class="hljs cpp"><span class="hljs-keyword">if</span> ( ( layer == m_layer_wall ) &amp;&amp; ( std::<span class="hljs-built_in">abs</span>( normal.x ) &gt; <span class="hljs-number">0.7f</span> ) )<br>&#123;<br>	<span class="hljs-comment">// The side of a wall: the player can slide down it and jump off it</span><br>	m_player.isTouchingWall = <span class="hljs-literal">true</span>;<br>	m_player.wallNormal = normal;<br>&#125;<br><span class="hljs-keyword">else</span> <span class="hljs-keyword">if</span> ( ( layer == m_layer_world ) &amp;&amp; other-&gt;userData &amp;&amp; ( normal.y &gt; <span class="hljs-number">0.7f</span> ) )<br>&#123;<br>	<span class="hljs-comment">// Standing on top of a crumbling platform</span><br>	<span class="hljs-keyword">auto</span>&amp; crumble = *<span class="hljs-built_in">static_cast</span>&lt;sCrumble*&gt;( other-&gt;userData );<br>	crumble.ai.<span class="hljs-built_in">SetTrigger</span>( m_crumble_playerLanded );<br>&#125;<br></code></pre></td></tr></table></figure>
+
+<p>  Checkpoints, the goal and the kill zone are triggers in their own layers. Touching a checkpoint stores the respawn point, the goal finishes the run, and the kill zone sets the <code>fellOut</code> trigger in the player’s state machine.</p>
+<ul>
+<li>When a crumbling platform falls, its Fallen enter callback calls <code>SetEnabled( false )</code> on its collider, and Solid calls <code>SetEnabled( true )</code> again.</li>
+<li>The moving platform and the gate are static colliders whose rigid bodies my state machine callbacks move, which is what his guide recommends for platforms and doors.</li>
+</ul>
+<p>His events and raycasts set my parameters, and my state machines decide what happens. Neither system knows the other exists.</p>
+<p>The split also told me where to look when something broke. When it turned out that every side of every building could be wall-jumped, the WallSlide state was doing what it was told; it was being told about the wrong walls, and the fix was a new collision layer. When the moving platform slid away under the player, the collision response was working as designed, and the fix went into the game’s ground check. In both cases the state machines didn’t change.</p>
+<h3 id="The-interface"><a href="#The-interface" class="headerlink" title="The interface"></a>The interface</h3><p>The interface is small. A game includes one header, <code>Collision.h</code>, and everything I needed was <code>Initialize()</code>, <code>Update()</code>, <code>CleanUp()</code>, <code>cCollider::Load()</code>, the three event functions, <code>SetEnabled()</code>, <code>Raycast()</code> and the layer functions. The events are <code>std::function</code>s, so a lambda that captures the game was enough, and the <code>userData</code> pointer told me which crumbling platform or checkpoint the player had touched.</p>
+<p>The comments answer the questions I actually had. They say exactly which way the contact normal points and when it is zero, which I needed to tell walls from floors. The one rule that could bite, that a collider keeps a pointer to its rigid body so the rigid body must not move in memory, is stated in the README, the header and the guide. My course objects are fixed arrays in the game class, so it was never a problem. Mistakes in data are caught early too: a typo in a layer name or an unknown key in a collider file is a build error with a file and line, not a crash.</p>
+<p>One detail I only appreciated later: “touching” includes colliders that are only just touching. That is what made wall sliding work. After the response pushes the player out of the wall, the player is still touching it, so <code>OnStay</code> keeps coming every update while the player presses toward the wall.</p>
+<h3 id="Suggestions-for-Benjamin"><a href="#Suggestions-for-Benjamin" class="headerlink" title="Suggestions for Benjamin"></a>Suggestions for Benjamin</h3><ul>
+<li>A way to change a box collider’s size at run time (or a scale on <code>Load()</code>). I ended up with 14 collider files, most of them for boxes that only differ in size.</li>
+<li>Moving platforms that carry what stands on them, or at least a “kinematic” collider with a velocity that the response can use. Every platformer will need the few lines I wrote for this.</li>
+<li>Two static colliders that squeeze a dynamic one (my closing gate and the roof) have no good answer. A note in the guide about this case would help, or an event that says “this collider is being squeezed”.</li>
+<li>A typed alternative to <code>void* userData</code>, or a small example of telling different kinds of objects apart in an event, would make the first use a little easier.</li>
+</ul>
+<p>Getting his system running took less time than any other part of the project. His README is a list of steps you can follow without understanding the whole library first. The guide was even more useful: two of its warnings, about thin colliders and moving platforms, described problems I ran into later, so I recognized them as soon as they happened. Reading it also sent me back to my own README. Someone using a library mostly reads the README and the header, so when I added <code>GetTimedTransitionProgress()</code> I also added a section to my README that explains it with the gate as the example.</p>
+<h2 id="5-What-I-learned-this-semester"><a href="#5-What-I-learned-this-semester" class="headerlink" title="5. What I learned this semester"></a>5. What I learned this semester</h2><h3 id="What-I-think-the-assignments-were-for"><a href="#What-I-think-the-assignments-were-for" class="headerlink" title="What I think the assignments were for"></a>What I think the assignments were for</h3><p>I don’t think drawing things was ever the point. The first assignment asks for a triangle, but most of the work was about how a multi-project engine is put together: which project links against which, where built assets go, and whether the game still runs after a clean build. After that, almost every assignment took code that already worked and asked me to reorganize it. First one graphics interface for Direct3D and OpenGL, then a single platform-independent <code>Graphics.cpp</code>, then assets that count their own references, then a game that only talks to the engine through a few calls, then a pipeline that moves the slow work to build time. My guess is that the goal was to make us keep asking three questions: who owns this, who needs to know about it, and when should this work happen. The code base was small enough that we could change our answers every week. The Engine System and the final project then checked those answers from the other side, as the user of someone else’s interface.</p>
+<h3 id="What-I-got-out-of-it"><a href="#What-I-got-out-of-it" class="headerlink" title="What I got out of it"></a>What I got out of it</h3><p>A few moments changed how I work.</p>
+<p>In Assignment 01 I deleted the <code>temp</code> folder and built only the game, and the game started without its <code>data</code> folder and couldn’t find its shaders. Incremental builds had been hiding a missing dependency on the asset build. Since then I build from a clean <code>temp</code> before I submit, and I did the same for RooftopRun (section 7).</p>
+<p>In Assignment 04, a comment in the course’s reference-counting header says the reference count fits into padding and costs nothing. I checked it with <code>sizeof()</code>. It was only true for <code>cEffect</code> in the 32-bit build; in the 64-bit build it added 8 bytes to both <code>cMesh</code> and <code>cEffect</code>. That isn’t a big cost, but I stopped repeating claims like that without measuring them.</p>
+<p>Assignment 08 is where the build-time idea clicked. To test my binary mesh format I exported a dense helix from Maya with 65,508 vertices. The human-readable Lua file was about 24 MB and took about 446 ms to load; the binary file was about 1.2 MB and loaded in about 0.5 ms. Only part of that gap comes from the smaller file. Most of it comes from the game not parsing anything. Before this class I would have loaded a text file at run time without thinking about it. Now one of my first questions about any data is whether the checking and converting can happen in a builder. RooftopRun depends on that: a typo in an <code>.fsm</code> or collider file is a build error with a line number, not a crash in the middle of a run.</p>
+<p>The Engine System taught me to change a format early. My proposal keyed the states in an <code>.fsm</code> file by name. When I wrote the builder I found that Lua silently keeps only the last of two equal keys, so a duplicated state name could never be reported, and the order of the states was lost as well. I changed the format to a list of states with a <code>name</code> field. That was cheap only because no one else was using the format yet.</p>
+<p>It also taught me how different it is to write for someone else. Before I shipped my library I read my README as if I had never seen the code, which turned up two gaps, and then followed it step by step in a clean copy of an older commit to make sure the steps really work. Then in the final project I was on the other side, following Benjamin’s README, and I could see how much a good one saves.</p>
+<h3 id="What-I-changed-my-mind-about-and-what-I-still-disagree-with"><a href="#What-I-changed-my-mind-about-and-what-I-still-disagree-with" class="headerlink" title="What I changed my mind about, and what I still disagree with"></a>What I changed my mind about, and what I still disagree with</h3><p>In Assignment 08 the built mesh files are different for Direct3D and OpenGL, because the builder swaps the triangle winding for one of them. At first I didn’t like that; one file for both platforms seemed simpler. Once I thought of a built file as data prepared for one specific platform, it made sense. The game shouldn’t fix up at load time what the builder can fix once.</p>
+<p>I also changed my mind about rules like “no warnings in any configuration” and “keep platform-specific code in its own files”. At the start they felt like style. By the end they were the reason I could add Benjamin’s two projects to my solution and get a clean build in all four configurations on the first try, without changing his code or mine.</p>
+<p>The one thing I still disagree with a little is leaving scale out of a game object’s transform. I understand keeping the assignments small, but it was the single biggest source of extra work in a game made of boxes.</p>
+<h2 id="6-Engineering-architecture-and-design"><a href="#6-Engineering-architecture-and-design" class="headerlink" title="6. Engineering, architecture and design"></a>6. Engineering, architecture and design</h2><p>The update order of RooftopRun (input, rigid bodies, <code>Collision::Update()</code>, parameters, state machines) was written into my proposal before any code existed, and the code does exactly that today. If I had gotten it wrong, every state machine would have been reacting one update late, and fixing that afterwards would have touched every system. That is the kind of thing I design up front: the boundaries between systems and the order in which data flows, because those are expensive to change later.</p>
+<p>The details I design as I go, because I usually can’t know them until I play the game. I didn’t plan the LeftEdge state for coyote time, carrying the player on the moving platform, pushing the player out from under the gate, or the content generator. Each one came from something that felt wrong or was missing once the course existed.</p>
+<p>I think good architecture means parts that don’t depend on each other much, and one place for each number. The collision system and my state machine library never call each other; the game is the only place that knows about both, and it is about one screen of code. The gate’s opening time lives in <code>gate.fsm</code>, and instead of copying 0.8 into C++ I added <code>GetTimedTransitionProgress()</code>, so changing the data file can’t quietly break the animation.</p>
+<p>A bad example from this project is the missing scale. It looks like a small engine detail, but it turned into one mesh and one collider file per box size, and a script to generate them. On the good side, keeping triggers set until the end of <code>Update()</code> was a small choice I made when I first wrote the library, and both the wall jump and “did the player jump or fall?” depend on it.</p>
+<h2 id="7-Building-and-testing"><a href="#7-Building-and-testing" class="headerlink" title="7. Building and testing"></a>7. Building and testing</h2><ul>
+<li>All four configurations (Direct3D x64 and OpenGL x86, Debug and Release) build from a clean <code>temp</code> folder with no errors and no warnings.</li>
+<li>I played the whole course from the start to the goal without falling in both the Direct3D and OpenGL Debug builds (27.1 and 27.3 seconds), and checked that both Release builds run the first three sections the same way.</li>
+<li>In Debug builds every state change is written to the log by my library, which is how I checked each section. A run looks like this:</li>
+</ul>
+<figure class="highlight pgsql"><table><tr><td class="code"><pre><code class="hljs pgsql">Crumble <span class="hljs-number">1</span>: Solid -&gt; Shaking (transition: playerLanded <span class="hljs-keyword">is</span> <span class="hljs-keyword">set</span>)<br>Player: Grounded -&gt; Airborne (transition: jumpPressed <span class="hljs-keyword">is</span> <span class="hljs-keyword">set</span>)<br>Crumble <span class="hljs-number">1</span>: Shaking -&gt; Fallen (transition: <span class="hljs-number">0.6</span> s <span class="hljs-keyword">in</span> state)<br>Player: Airborne -&gt; WallSlide (transition: isAgainstWall == <span class="hljs-keyword">true</span> <span class="hljs-keyword">and</span> verticalSpeed &lt; <span class="hljs-number">0</span>)<br>Player: WallSlide -&gt; Airborne (transition: jumpPressed <span class="hljs-keyword">is</span> <span class="hljs-keyword">set</span>)<br>Rooftop Run: <span class="hljs-keyword">checkpoint</span> <span class="hljs-number">3</span> reached at <span class="hljs-number">24.67</span> s<br>Rooftop Run: run <span class="hljs-number">1</span> reached the goal <span class="hljs-keyword">in</span> <span class="hljs-number">27.12</span> s <span class="hljs-keyword">with</span> <span class="hljs-number">0</span> falls (best <span class="hljs-type">time</span> <span class="hljs-keyword">of</span> this <span class="hljs-keyword">session</span>: <span class="hljs-number">27.12</span> s, a <span class="hljs-built_in">new</span> best)<br></code></pre></td></tr></table></figure>
+
+<ul>
+<li>The ZIP contains only the Release build’s install folder. I unzipped it into an empty folder and ran it from there.</li>
+</ul>
+<h2 id="8-Credits"><a href="#8-Credits" class="headerlink" title="8. Credits"></a>8. Credits</h2><ul>
+<li>Benjamin Yang: the Collision System (collision library, ColliderBuilder and user guide), <a target="_blank" rel="noopener" href="https://game6320-website.netlify.app/engine-system/">https://game6320-website.netlify.app/engine-system/</a>.</li>
+<li>Feiyang Yang (me): the state machine library and StateMachineBuilder, <a href="https://fffeiya.github.io/game-essay/engine-system-write-up/">https://fffeiya.github.io/game-essay/engine-system-write-up/</a>, and the game.</li>
+<li>The engine framework, the asset build system and the Lua and mcpp libraries come from the course; their licenses are in the <code>Licenses</code> folder of the ZIP.</li>
+</ul>
+</div>
+
+    <nav class="es-pager" aria-label="Other assignments">
+      <a class="es-pager__link" href="/game-essay/final-project-proposal/index.html"><span class="es-pager__dir">← Previous · FP</span><span class="es-pager__title">Rooftop Run: a short parkour game built on a state machine library and a collision system</span></a>
+      
+    </nav>
+  </article>
+
+  <aside class="es-aside">
+    
+    <nav class="toc es-toc" aria-label="On this page">
+      <p class="es-aside__label">On this page</p>
+      <ol class="toc"><li class="toc-item toc-level-2"><a class="toc-link" href="#Background"><span class="toc-text">Background</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#1-Screenshots"><span class="toc-text">1. Screenshots</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#2-What-the-game-is-and-why-I-made-it"><span class="toc-text">2. What the game is, and why I made it</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#3-How-it-fits-into-the-engine"><span class="toc-text">3. How it fits into the engine</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#4-Using-Benjamin-Yang%E2%80%99s-Collision-System"><span class="toc-text">4. Using Benjamin Yang’s Collision System</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#5-What-I-learned-this-semester"><span class="toc-text">5. What I learned this semester</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#6-Engineering-architecture-and-design"><span class="toc-text">6. Engineering, architecture and design</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#7-Building-and-testing"><span class="toc-text">7. Building and testing</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#8-Credits"><span class="toc-text">8. Credits</span></a></li></ol>
+    </nav>
+    
+  </aside>
+</div>
+
+    </main>
+  </div>
+</div>
+
+<script src="/js/site.js?v=mx9uc3b3" defer></script>
+<script src="/js/novel.js?v=mx9uc3b3" defer></script>
+</body>
+
+</html>
